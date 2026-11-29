@@ -6,6 +6,8 @@ Materiales del módulo de **Programación multimedia y dispositivos móviles (PM
 
 | Fecha | Qué cambia |
 |---|---|
+| 29 nov | Simulacro del examen parcial (P2), con las respuestas debajo de cada pregunta: un banco de preguntas como las del examen para repasar ([programacion/simulacro-P2-PMDM.md](programacion/simulacro-P2-PMDM.md)) |
+| 29 nov | Lo que se trabajó con Julia entra en el examen final (F), no en el examen parcial de esta semana ([repaso-julia/apuntes](repaso-julia/apuntes)) |
 | 27 nov | Los exámenes escritos (P y F) son de **verdadero o falso** (cada acierto suma 1, cada error resta 0,5 y en blanco vale 0; esa parte nunca baja de 0) y de **unir pares** (0,25 por pareja bien unida, sin restar), de 1 punto cada pregunta ([programacion/1a-evaluacion.md](programacion/1a-evaluacion.md#rúbricas)) |
 | 26 nov | La guía de **ValoraFlutter** construye la pantalla en siete pasos, del 4 al 10: cada uno añade una idea, se prueba en el emulador y separa lo que ya se sabe de Dart de lo nuevo de Flutter, con el porqué de cada cosa ([guia-ValoraFlutter.md](2026_11_23-27/actividades/guia-ValoraFlutter.md#cómo-se-construye-la-pantalla-pasos-4-a-10)). El código de cada paso, para abrirlo en el emulador, en [ValoraFlutter-pasos.zip](2026_11_23-27/actividades/ValoraFlutter-pasos.zip) |
 | 23 nov | Soluciones del cuestionario C3 y la app del Centro de Acogida completa ([2026_11_16-20/soluciones](2026_11_16-20/soluciones)) |
@@ -14,8 +16,6 @@ Materiales del módulo de **Programación multimedia y dispositivos móviles (PM
 | 17 nov | Soluciones de los cuestionarios C1 y C2 ([2026_11_02-06/soluciones](2026_11_02-06/soluciones) y [2026_11_09-13/soluciones](2026_11_09-13/soluciones)) |
 | 17 nov | Semana del 23 al 27, de repaso: la guía de **ValoraPMDM**, una app Android con Retrofit y Room, de principio a fin ([2026_11_23-27](2026_11_23-27)) |
 | 16 nov | Los **cuestionarios (C)** son requisito de la **autoevaluación (R)**: sin todos los cuestionarios entregados, la autoevaluación (R) es un 0 |
-| 16 nov | La **autoevaluación (R)**, el 10 % de la nota, pasa a ser una sola, la semana del examen final: una [plantilla](programacion/autoevaluacion-1a.xlsx) en Teams con el nivel y el tipo de fallo de cada tema, los hábitos de estudio y una reflexión sobre qué hacer para mejorar. Sustituye a la revisión de cada cuestionario y examen ([cómo se califica](programacion/1a-evaluacion.md#rúbricas)) |
-| 15 nov | Semana del 16 al 20: apuntes de la UD3 (Internet con Retrofit, segundo plano, sensores, ubicación, Wi-Fi, Bluetooth y NFC), la UD4 (imágenes, audio, vídeo, animaciones, depurar y empaquetar) y Flutter (UD1); la 3.ª parte del proyecto (pasos 11 a 15: la lista desde Internet, agitar para recargar, la distancia al centro, la foto, un sonido y una animación, Logcat, el APK y la documentación), con plantilla para quien no terminó la 2.ª, y el cuestionario C3 ([2026_11_16-20](2026_11_16-20)) |
 
 ## Fechas importantes
 
