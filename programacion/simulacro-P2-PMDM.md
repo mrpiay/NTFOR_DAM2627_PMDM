@@ -53,37 +53,37 @@
 
 ### Kotlin y Compose: estructura de clases e interfaz
 
-**5.** Este código escribe `4 y 4` en Logcat: `copy` cambia también el animal original.
+**5.** `Animal` es una `data class` con los datos `id`, `nombre`, `especie`, `edad`, `imagen` y `urgente`. Este código escribe `4 y 4` en Logcat: `copy` cambia también el animal original.
 
 ```kotlin
-val luna = Animal(1, "Luna", "Perro", 3, R.drawable.ic_launcher_foreground, urgente = true)
-val copia = luna.copy(edad = 4)
-Log.d("Pregunta", "${luna.edad} y ${copia.edad}")
+val toby = Animal(1, "Toby", "Perro", 3, R.drawable.ic_launcher_foreground, urgente = true)
+val copia = toby.copy(edad = 4)
+Log.d("Pregunta", "${toby.edad} y ${copia.edad}")
 ```
 
 **V** ☐ &nbsp;&nbsp;&nbsp; **F** ☒
 
-*Por qué:* Escribe `3 y 4`. En una `data class`, `copy(edad = 4)` crea **otro** objeto igual, con la edad cambiada; `luna` no cambia.
+*Por qué:* Escribe `3 y 4`. En una `data class`, `copy(edad = 4)` crea **otro** objeto igual, con la edad cambiada; `toby` no cambia.
 
-**6.** Este código escribe `Iguales: true, false`.
+**6.** `Animal` es una `data class` con los datos `id`, `nombre`, `especie`, `edad`, `imagen` y `urgente`. Este código escribe `Iguales: true, false`.
 
 ```kotlin
-val luna = Animal(1, "Luna", "Perro", 3, R.drawable.ic_launcher_foreground, urgente = true)
-val copia = luna.copy(edad = 4)
-Log.d("Pregunta", "Iguales: ${luna == luna.copy()}, ${luna == copia}")
+val toby = Animal(1, "Toby", "Perro", 3, R.drawable.ic_launcher_foreground, urgente = true)
+val copia = toby.copy(edad = 4)
+Log.d("Pregunta", "Iguales: ${toby == toby.copy()}, ${toby == copia}")
 ```
 
 **V** ☒ &nbsp;&nbsp;&nbsp; **F** ☐
 
-*Por qué:* En una `data class`, `==` compara los datos: `luna.copy()` tiene los mismos y es igual; `copia` tiene otra edad y no.
+*Por qué:* En una `data class`, `==` compara los datos: `toby.copy()` tiene los mismos y es igual; `copia` tiene otra edad y no.
 
 **7.** Este código escribe `id 7: Desconocido`, y la app no se cierra.
 
 ```kotlin
 val animales = listOf(
-    Animal(1, "Luna", "Perro", 3, R.drawable.ic_launcher_foreground, urgente = true),
-    Animal(2, "Misi", "Gato", 1, R.drawable.ic_launcher_foreground, urgente = false),
-    Animal(3, "Kira", "Perro", 4, R.drawable.ic_launcher_foreground, urgente = true)
+    Animal(1, "Toby", "Perro", 3, R.drawable.ic_launcher_foreground, urgente = true),
+    Animal(2, "Nube", "Gato", 1, R.drawable.ic_launcher_foreground, urgente = false),
+    Animal(3, "Coco", "Perro", 4, R.drawable.ic_launcher_foreground, urgente = true)
 )
 val buscado: Animal? = animales.find { it.id == 7 }
 Log.d("Pregunta", "id 7: ${buscado?.nombre ?: "Desconocido"}")
@@ -107,11 +107,11 @@ Log.d("Pregunta", "id 7: ${buscado?.nombre ?: "Desconocido"}")
 
 *Por qué:* Por eso las solicitudes (en Room) siguen al cerrar la app y el interruptor «Adopciones urgentes» (en el ViewModel) no. La e es un `var` normal, sin `mutableStateOf`.
 
-**9.** En la lista se pulsa en Misi y, en su detalle, «Solicitar adopción». En la pila de navegación están la lista, el detalle de Misi y la solicitud. Con `popBackStack("lista", inclusive = false)` se quitan las pantallas que hay encima de la lista y se vuelve a ella.
+**9.** Desde la lista, cuya ruta es `lista`, se abre el detalle de un animal y, desde el detalle, el formulario de solicitud. En la pila de navegación están la lista, el detalle y la solicitud. Con `popBackStack("lista", inclusive = false)` se quitan las pantallas que hay encima de la lista y se vuelve a ella.
 
 **V** ☒ &nbsp;&nbsp;&nbsp; **F** ☐
 
-*Por qué:* `inclusive = false` quiere decir que la lista no se quita. En cambio, `popBackStack()` solo quita la de arriba: volvería al detalle de Misi.
+*Por qué:* `inclusive = false` quiere decir que la lista no se quita. En cambio, `popBackStack()` solo quita la de arriba: volvería al detalle de Nube.
 
 **10.** En el ViewModel está esta función. Con el formulario vacío, se llama a `cambiarTelefono("612")` y después a `cambiarTelefono("612a")`. Al final, el teléfono del formulario es `612a`.
 
@@ -128,7 +128,7 @@ fun cambiarTelefono(valor: String) {
 
 *Por qué:* Es `612`. `"612a"` tiene una letra, así que el `if` no se cumple y el estado no cambia. El campo de texto no guarda nada: muestra lo que hay en el estado, y por eso no se puede escribir una letra.
 
-**11.** Con este código, en `PantallaSolicitud`, el error «Escribe tu nombre» se ve desde que se abre el formulario vacío.
+**11.** En un formulario, `form.intentadoEnviar` empieza en `false` y pasa a `true` al pulsar «Enviar», y `form.errorNombre` vale «Escribe tu nombre» si el nombre está vacío. El campo del nombre muestra `errorNombre` cuando no es `null`. Con este código, el error «Escribe tu nombre» se ve desde que se abre el formulario vacío.
 
 ```kotlin
 val errorNombre = if (form.intentadoEnviar) form.errorNombre else null
@@ -140,14 +140,14 @@ val errorNombre = if (form.intentadoEnviar) form.errorNombre else null
 
 ### Pruebas en emuladores y documentar
 
-**12.** Esta vista previa dibuja la lista con 840 dp (*density-independent pixels*, píxeles independientes de la densidad) de ancho sin ejecutar la app, y en ella se ve la cuadrícula con varias columnas.
+**12.** `PantallaLista` dibuja los animales en una cuadrícula con `GridCells.Adaptive(minSize = 320.dp)`. Esta vista previa dibuja la lista con 840 dp (*density-independent pixels*, píxeles independientes de la densidad) de ancho sin ejecutar la app, y en ella se ve la cuadrícula con varias columnas.
 
 ```kotlin
 @Preview(name = "Tableta", widthDp = 840, heightDp = 1200, showBackground = true)
 @Composable
 fun ListaTabletaPreview() {
-    CentroAcogidaTheme {
-        PantallaLista(uiState = AcogidaUiState(), onCambiarUrgentes = {}, onAnimalClick = {})
+    AppTheme {
+        PantallaLista(uiState = UiState(), onCambiarUrgentes = {}, onAnimalClick = {})
     }
 }
 ```
@@ -172,9 +172,9 @@ fun ListaTabletaPreview() {
 
 1 → **c** &nbsp;&nbsp;&nbsp; 2 → **a** &nbsp;&nbsp;&nbsp; 3 → **b** &nbsp;&nbsp;&nbsp; 4 → **d**
 
-*Por qué:* En el proyecto, la entidad es `Solicitud.kt`, el DAO es `SolicitudDao.kt` y la base de datos, `AcogidaDatabase.kt`. KSP escribe el código a partir de sus anotaciones. La e es **DataStore**.
+*Por qué:* En el proyecto, la entidad es `Solicitud.kt`, el DAO es `SolicitudDao.kt` y la base de datos, `AppDatabase.kt`. KSP escribe el código a partir de sus anotaciones. La e es **DataStore**.
 
-**14.** «Mis solicitudes» se actualiza sola al guardar una solicitud, sin volver a pedirla, porque `todas()` devuelve un `Flow`. Además, las más recientes salen primero.
+**14.** La pantalla que muestra las solicitudes guardadas, que lee `todas()`, se actualiza sola al guardar una solicitud, sin volver a pedirla, porque `todas()` devuelve un `Flow`. Además, las más recientes salen primero.
 
 ```kotlin
 @Query("SELECT * FROM solicitudes ORDER BY fecha DESC")
@@ -216,7 +216,7 @@ viewModelScope.launch {
         val lista = Red.servicio.animales()
         _uiState.update { it.copy(animales = lista, aviso = "Lista actualizada: ${lista.size} animales") }
     } catch (e: Exception) {
-        Log.e("CentroAcogida", "No se ha podido cargar la lista", e)
+        Log.e("App", "No se ha podido cargar la lista", e)
         _uiState.update { it.copy(aviso = "No se ha podido actualizar la lista: se muestran los animales guardados en la app") }
     } finally {
         _uiState.update { it.copy(cargando = false) }
@@ -245,7 +245,7 @@ if (g > UMBRAL && ahora - ultima > ESPERA_MS) {
 
 ### Bluetooth y desplegar en un móvil real
 
-**19.** Une cada necesidad del centro con la tecnología que se usaría.
+**19.** Une cada necesidad con la tecnología que se usaría.
 
 | | Necesidad | | Tecnología |
 |---|---|---|---|
@@ -306,7 +306,7 @@ fun archivoFoto(context: Context, animalId: Int): File =
 
 ### Reproducción de audio y vídeo, eventos y animaciones
 
-**23.** En `PantallaSolicitud`, el sonido va dentro de `LaunchedEffect(form.enviado)` para que suene una vez, al enviar, y no cada vez que la pantalla se vuelve a dibujar.
+**23.** En `PantallaFormulario`, el sonido va dentro de `LaunchedEffect(form.enviado)` para que suene una vez, al enviar, y no cada vez que la pantalla se vuelve a dibujar.
 
 ```kotlin
 LaunchedEffect(form.enviado) {

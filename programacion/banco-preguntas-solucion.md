@@ -81,7 +81,7 @@ Algunas preguntas usan el código de otra y lo dicen con su número.
 
 *Por qué:* Flutter no usa los controles de Android ni los de iOS: dibuja los suyos con su propio motor gráfico. Por eso la app se ve igual en todos los sistemas. Lo contrario es React Native, que usa los controles nativos de cada sistema. Y en Android nativo, con Compose, quien dibuja es Android. *(Apuntes de la semana del 16 al 20, UD1 multiplataforma, apartados 1 y 2; guía de Hola Flutter, apartado 1.)*
 
-**9.** Une cada pieza de ValoraFlutter con lo que hace lo mismo en Android nativo.
+**9.** Une cada pieza de una app de Flutter con lo que hace lo mismo en Android nativo.
 
 | | Flutter | | Android nativo |
 |---|---|---|---|
@@ -112,7 +112,7 @@ print(7 ~/ 2);
 
 *Por qué:* Hay dos formas de ver un cambio sin compilar de nuevo. El *hot reload* (tecla `r`) aplica el cambio a la app en marcha **sin perder el estado**: si el contador estaba en 4, sigue en 4. El *hot restart* (tecla `R`) vuelve a arrancar la app con el código nuevo y **pierde el estado**: el contador vuelve a 0. La pregunta describe el *hot restart*. *(Guía de Hola Flutter, apartado 5 y paso 7.)*
 
-**12.** En ValoraFlutter, la descarga empieza en `initState`, y no en `build`, porque `initState` se ejecuta una sola vez y `build`, cada vez que hay que redibujar la pantalla.
+**12.** En una pantalla de Flutter que descarga datos de internet, la descarga empieza en `initState`, y no en `build`, porque `initState` se ejecuta una sola vez y `build`, cada vez que hay que redibujar la pantalla.
 
 ```dart
 @override
@@ -130,37 +130,37 @@ void initState() {
 
 ### Kotlin y Compose: estructura de clases e interfaz
 
-**13.** Este código escribe `4 y 4` en Logcat: `copy` cambia también el animal original.
+**13.** `Animal` es una `data class` con los datos `id`, `nombre`, `especie`, `edad`, `imagen` y `urgente`. Este código escribe `4 y 4` en Logcat: `copy` cambia también el animal original.
 
 ```kotlin
-val luna = Animal(1, "Luna", "Perro", 3, R.drawable.ic_launcher_foreground, urgente = true)
-val copia = luna.copy(edad = 4)
-Log.d("Pregunta", "${luna.edad} y ${copia.edad}")
+val toby = Animal(1, "Toby", "Perro", 3, R.drawable.ic_launcher_foreground, urgente = true)
+val copia = toby.copy(edad = 4)
+Log.d("Pregunta", "${toby.edad} y ${copia.edad}")
 ```
 
 **V** ☐ &nbsp;&nbsp;&nbsp; **F** ☒
 
-*Por qué:* `luna.copy(edad = 4)` crea **otro** `Animal` con los mismos datos y la edad cambiada; `luna` no se toca, porque sus propiedades son `val`. Escribe `3 y 4`. Lo que se suele confundir es pensar que `copy` modifica el original: en el proyecto, por eso el estado se cambia con `_uiState.update { it.copy(…) }`, que crea un estado nuevo en lugar de modificar el que hay. *(Apuntes de la UD2, apartado 1; cuestionario C1, pregunta 9.)*
+*Por qué:* `toby.copy(edad = 4)` crea **otro** `Animal` con los mismos datos y la edad cambiada; `toby` no se toca, porque sus propiedades son `val`. Escribe `3 y 4`. Lo que se suele confundir es pensar que `copy` modifica el original: en el proyecto, por eso el estado se cambia con `_uiState.update { it.copy(…) }`, que crea un estado nuevo en lugar de modificar el que hay. *(Apuntes de la UD2, apartado 1; cuestionario C1, pregunta 9.)*
 
-**14.** Este código escribe `Iguales: true, false`.
+**14.** `Animal` es una `data class` con los datos `id`, `nombre`, `especie`, `edad`, `imagen` y `urgente`. Este código escribe `Iguales: true, false`.
 
 ```kotlin
-val luna = Animal(1, "Luna", "Perro", 3, R.drawable.ic_launcher_foreground, urgente = true)
-val copia = luna.copy(edad = 4)
-Log.d("Pregunta", "Iguales: ${luna == luna.copy()}, ${luna == copia}")
+val toby = Animal(1, "Toby", "Perro", 3, R.drawable.ic_launcher_foreground, urgente = true)
+val copia = toby.copy(edad = 4)
+Log.d("Pregunta", "Iguales: ${toby == toby.copy()}, ${toby == copia}")
 ```
 
 **V** ☒ &nbsp;&nbsp;&nbsp; **F** ☐
 
-*Por qué:* En una `data class`, `==` compara los **datos**, no si es el mismo objeto. `luna.copy()` sin argumentos tiene todos los datos iguales, así que `luna == luna.copy()` es `true`. `copia` tiene la edad 4, y `luna == copia` es `false`. Si `copia` se creara con `copy(edad = 3)`, sería igual a `luna` y saldría `true, true`. *(Apuntes de la UD2, apartado 1; cuestionario C1, pregunta 9.)*
+*Por qué:* En una `data class`, `==` compara los **datos**, no si es el mismo objeto. `toby.copy()` sin argumentos tiene todos los datos iguales, así que `toby == toby.copy()` es `true`. `copia` tiene la edad 4, y `toby == copia` es `false`. Si `copia` se creara con `copy(edad = 3)`, sería igual a `toby` y saldría `true, true`. *(Apuntes de la UD2, apartado 1; cuestionario C1, pregunta 9.)*
 
 **15.** Este código escribe `id 7: Desconocido`, y la app no se cierra.
 
 ```kotlin
 val animales = listOf(
-    Animal(1, "Luna", "Perro", 3, R.drawable.ic_launcher_foreground, urgente = true),
-    Animal(2, "Misi", "Gato", 1, R.drawable.ic_launcher_foreground, urgente = false),
-    Animal(3, "Kira", "Perro", 4, R.drawable.ic_launcher_foreground, urgente = true)
+    Animal(1, "Toby", "Perro", 3, R.drawable.ic_launcher_foreground, urgente = true),
+    Animal(2, "Nube", "Gato", 1, R.drawable.ic_launcher_foreground, urgente = false),
+    Animal(3, "Coco", "Perro", 4, R.drawable.ic_launcher_foreground, urgente = true)
 )
 val buscado: Animal? = animales.find { it.id == 7 }
 Log.d("Pregunta", "id 7: ${buscado?.nombre ?: "Desconocido"}")
@@ -168,21 +168,21 @@ Log.d("Pregunta", "id 7: ${buscado?.nombre ?: "Desconocido"}")
 
 **V** ☒ &nbsp;&nbsp;&nbsp; **F** ☐
 
-*Por qué:* `find { it.id == 7 }` busca el primer animal con id 7. Como no hay ninguno, devuelve `null`, y por eso `buscado` es `Animal?`. Con `null`, la llamada segura `?.nombre` da `null` en lugar de fallar, y el operador Elvis `?:` da el valor de la derecha, `"Desconocido"`. Con `find { it.id == 2 }` encontraría a Misi y escribiría `id 2: Misi`: el `?:` solo actúa si lo de la izquierda es `null`. *(Apuntes de la UD2, apartado 1; cuestionario C1, pregunta 10.)*
+*Por qué:* `find { it.id == 7 }` busca el primer animal con id 7. Como no hay ninguno, devuelve `null`, y por eso `buscado` es `Animal?`. Con `null`, la llamada segura `?.nombre` da `null` en lugar de fallar, y el operador Elvis `?:` da el valor de la derecha, `"Desconocido"`. Con `find { it.id == 2 }` encontraría a Nube y escribiría `id 2: Nube`: el `?:` solo actúa si lo de la izquierda es `null`. *(Apuntes de la UD2, apartado 1; cuestionario C1, pregunta 10.)*
 
-**16.** Con la lista de la pregunta 15, `animales.filter { it.urgente }` devuelve el primer animal urgente, Luna, de tipo `Animal?`.
+**16.** Con la lista de la pregunta 15, `animales.filter { it.urgente }` devuelve el primer animal urgente, Toby, de tipo `Animal?`.
 
 **V** ☐ &nbsp;&nbsp;&nbsp; **F** ☒
 
-*Por qué:* `filter` y `find` se confunden mucho. `filter { it.urgente }` devuelve una **lista** con **todos** los que cumplen la condición, de tipo `List<Animal>`: aquí, Luna y Kira. Si no cumple ninguno, da una lista vacía, no `null`. `find` devuelve **el primero** que la cumple, o `null` si no hay ninguno, de tipo `Animal?`. *(Apuntes de la UD2, apartado 1, tabla «Compara».)*
+*Por qué:* `filter` y `find` se confunden mucho. `filter { it.urgente }` devuelve una **lista** con **todos** los que cumplen la condición, de tipo `List<Animal>`: aquí, Toby y Coco. Si no cumple ninguno, da una lista vacía, no `null`. `find` devuelve **el primero** que la cumple, o `null` si no hay ninguno, de tipo `Animal?`. *(Apuntes de la UD2, apartado 1, tabla «Compara».)*
 
-**17.** Este código escribe `1 y 1`: al activar el filtro, Misi se borra de la lista de animales.
+**17.** En `UiState`, `animalesVisibles` es una propiedad calculada con `get()`: cada vez que se lee, da los animales de `animales` que pasan el filtro (con `soloUrgentes = true`, solo los urgentes). Este código escribe `1 y 1`: al activar el filtro, Nube se borra de la lista de animales.
 
 ```kotlin
-val estado = AcogidaUiState(
+val estado = UiState(
     animales = listOf(
-        Animal(1, "Luna", "Perro", 3, R.drawable.ic_launcher_foreground, urgente = true),
-        Animal(2, "Misi", "Gato", 1, R.drawable.ic_launcher_foreground, urgente = false)
+        Animal(1, "Toby", "Perro", 3, R.drawable.ic_launcher_foreground, urgente = true),
+        Animal(2, "Nube", "Gato", 1, R.drawable.ic_launcher_foreground, urgente = false)
     )
 )
 val urgente = estado.copy(soloUrgentes = true)
@@ -191,18 +191,18 @@ Log.d("Pregunta", "${urgente.animales.size} y ${urgente.animalesVisibles.size}")
 
 **V** ☐ &nbsp;&nbsp;&nbsp; **F** ☒
 
-*Por qué:* `estado.copy(soloUrgentes = true)` solo cambia el filtro: la lista `animales` sigue con Luna y Misi, así que `urgente.animales.size` es 2. `animalesVisibles` no se guarda: es una propiedad calculada (`get()`) que, cada vez que se lee, filtra `animales` según `soloUrgentes` y el texto de búsqueda; con el filtro activado, solo queda Luna. Escribe `2 y 1`. Filtrar no borra animales: al desactivar el interruptor vuelven a verse todos. *(Cuestionario C1, pregunta 13; `AcogidaUiState.kt`.)*
+*Por qué:* `estado.copy(soloUrgentes = true)` solo cambia el filtro: la lista `animales` sigue con Toby y Nube, así que `urgente.animales.size` es 2. `animalesVisibles` no se guarda: es una propiedad calculada (`get()`) que, cada vez que se lee, filtra `animales` según `soloUrgentes` y el texto de búsqueda; con el filtro activado, solo queda Toby. Escribe `2 y 1`. Filtrar no borra animales: al desactivar el interruptor vuelven a verse todos. *(Cuestionario C1, pregunta 13; `UiState.kt`.)*
 
-**18.** En `AcogidaViewModel` hay dos variables para el estado de la lista. Así solo el ViewModel puede cambiar el estado, y las pantallas leen `uiState`, de solo lectura, con `collectAsState()`.
+**18.** Un ViewModel tiene dos variables para el estado de la lista. Así solo el ViewModel puede cambiar el estado, y las pantallas leen `uiState`, de solo lectura, con `collectAsState()`.
 
 ```kotlin
-private val _uiState = MutableStateFlow(AcogidaUiState())
-val uiState: StateFlow<AcogidaUiState> = _uiState.asStateFlow()
+private val _uiState = MutableStateFlow(UiState())
+val uiState: StateFlow<UiState> = _uiState.asStateFlow()
 ```
 
 **V** ☒ &nbsp;&nbsp;&nbsp; **F** ☐
 
-*Por qué:* `_uiState` es un `MutableStateFlow`: se puede cambiar, pero es **privado**, y solo el ViewModel lo toca, con `_uiState.update { it.copy(…) }`. `uiState` es la misma información como `StateFlow` **público y de solo lectura** (`asStateFlow()`). `AcogidaApp` lo lee con `collectAsState()` y Compose recompone cada vez que cambia. Así ninguna pantalla puede cambiar el estado por su cuenta: tiene que pedírselo al ViewModel con una función. *(Apuntes de la UD2, apartado 4; cuestionario C1, pregunta 12.)*
+*Por qué:* `_uiState` es un `MutableStateFlow`: se puede cambiar, pero es **privado**, y solo el ViewModel lo toca, con `_uiState.update { it.copy(…) }`. `uiState` es la misma información como `StateFlow` **público y de solo lectura** (`asStateFlow()`). `MiApp` lo lee con `collectAsState()` y Compose recompone cada vez que cambia. Así ninguna pantalla puede cambiar el estado por su cuenta: tiene que pedírselo al ViewModel con una función. *(Apuntes de la UD2, apartado 4; cuestionario C1, pregunta 12.)*
 
 **19.** Une cada forma de guardar un dato con lo que aguanta.
 
@@ -218,19 +218,28 @@ val uiState: StateFlow<AcogidaUiState> = _uiState.asStateFlow()
 
 *Por qué:* Cada forma aguanta más que la anterior. `remember` conserva el valor entre recomposiciones, pero vive dentro de la actividad y se pierde al girar. `rememberSaveable` lo conserva también al girar. El **ViewModel** sobrevive al giro y guarda el estado de la pantalla y su lógica, pero está en memoria y se pierde al cerrar la app. **Room** lo guarda en un archivo del móvil (`acogida.db`), que sigue ahí al cerrar y volver a abrir la app. Por eso las solicitudes siguen y el interruptor «Adopciones urgentes» no. La e es un `var` normal, sin `mutableStateOf`: no es observable y vuelve a su valor inicial en cada recomposición. *(Apuntes de la UD2, apartado 3; cuestionario C2, pregunta 19.)*
 
-**20.** `PantallaLista` recibe el ViewModel y el `navController`, y con ellos cambia el filtro y abre el detalle de un animal.
+**20.** Con esta firma, `PantallaLista` recibe el ViewModel y el `navController`, y con ellos cambia el filtro y abre el detalle de un animal.
+
+```kotlin
+@Composable
+fun PantallaLista(
+    uiState: UiState,
+    onCambiarUrgentes: (Boolean) -> Unit,
+    onAnimalClick: (Animal) -> Unit
+)
+```
 
 **V** ☐ &nbsp;&nbsp;&nbsp; **F** ☒
 
-*Por qué:* Es el **flujo unidireccional de datos**: el estado **baja** (del ViewModel a las pantallas) y los eventos **suben** (las pantallas avisan con lambdas). `PantallaLista` recibe `uiState` y lambdas como `onCambiarUrgentes` y `onAnimalClick`; no conoce el ViewModel ni el `navController`. Es `AcogidaApp` quien conecta cada lambda: `onCambiarUrgentes = viewModel::cambiarSoloUrgentes` y `onAnimalClick = { animal -> navController.navigate("detalle/${animal.id}") }`. Así la pantalla se puede previsualizar y probar por separado, pasándole un estado cualquiera. *(Apuntes de la UD2, apartado 4; cuestionario C1, pregunta 14.)*
+*Por qué:* Es el **flujo unidireccional de datos**: el estado **baja** (del ViewModel a las pantallas) y los eventos **suben** (las pantallas avisan con lambdas). `PantallaLista` recibe `uiState` y lambdas como `onCambiarUrgentes` y `onAnimalClick`; no conoce el ViewModel ni el `navController`. Es `MiApp` quien conecta cada lambda: `onCambiarUrgentes = viewModel::cambiarSoloUrgentes` y `onAnimalClick = { animal -> navController.navigate("detalle/${animal.id}") }`. Así la pantalla se puede previsualizar y probar por separado, pasándole un estado cualquiera. *(Apuntes de la UD2, apartado 4; cuestionario C1, pregunta 14.)*
 
-**21.** En la lista se pulsa en Misi y, en su detalle, «Solicitar adopción». En la pila de navegación están la lista, el detalle de Misi y la solicitud. Con `popBackStack("lista", inclusive = false)` se quitan las pantallas que hay encima de la lista y se vuelve a ella.
+**21.** Desde la lista, cuya ruta es `lista`, se abre el detalle de un animal y, desde el detalle, el formulario de solicitud. En la pila de navegación están la lista, el detalle y la solicitud. Con `popBackStack("lista", inclusive = false)` se quitan las pantallas que hay encima de la lista y se vuelve a ella.
 
 **V** ☒ &nbsp;&nbsp;&nbsp; **F** ☐
 
-*Por qué:* El `NavController` guarda las pantallas en una **pila**: abajo la lista, encima el detalle de Misi y arriba la solicitud. `popBackStack("lista", inclusive = false)` quita todas las que hay encima de la lista y deja la lista, porque `inclusive = false` quiere decir «sin incluirla». Es lo que hace el botón «Volver a la lista». En cambio, `popBackStack()` sin argumentos solo quita la de arriba, como la flecha de volver o el botón Atrás: volvería al detalle de Misi. *(Apuntes de la UD2, apartado 5; cuestionario C1, pregunta 16.)*
+*Por qué:* El `NavController` guarda las pantallas en una **pila**: abajo la lista, encima el detalle de Nube y arriba la solicitud. `popBackStack("lista", inclusive = false)` quita todas las que hay encima de la lista y deja la lista, porque `inclusive = false` quiere decir «sin incluirla». Es lo que hace el botón «Volver a la lista». En cambio, `popBackStack()` sin argumentos solo quita la de arriba, como la flecha de volver o el botón Atrás: volvería al detalle de Nube. *(Apuntes de la UD2, apartado 5; cuestionario C1, pregunta 16.)*
 
-**22.** Con este destino, si se navega a `detalle/99` y no hay ningún animal con ese id, la app se cierra.
+**22.** `buscarAnimal(id)` devuelve `animales.find { it.id == id }`, y el parámetro `animal` de `PantallaDetalle` es de tipo `Animal?`. Con este destino, si se navega a `detalle/99` y no hay ningún animal con ese id, la app se cierra.
 
 ```kotlin
 composable(
@@ -274,7 +283,7 @@ LazyVerticalGrid(
 
 *Por qué:* `key = { it.id }` identifica cada elemento de la lista por su id. Así, cuando la lista cambia (al filtrar o buscar), Compose sabe qué tarjeta es cada una y no las confunde. Por eso las claves tienen que ser **únicas**: si dos animales tienen el mismo id, la app se cierra. `LazyColumn` y `LazyVerticalGrid` solo dibujan lo que se ve. *(Apuntes de la UD2, apartado 2; cuestionario C1, pregunta 11.)*
 
-**25.** Con este estado del formulario, `form.esValido` vale `true`.
+**25.** En `FormularioUiState`, `esValido` es `true` si el nombre no está vacío, el correo tiene algo, una `@`, algo, un punto y algo, el teléfono tiene exactamente 9 cifras y se aceptan las condiciones. Con este estado del formulario, `form.esValido` vale `true`.
 
 ```kotlin
 val form = FormularioUiState(
@@ -302,7 +311,7 @@ fun cambiarTelefono(valor: String) {
 
 *Por qué:* `cambiarTelefono` **filtra** lo que entra: solo guarda el valor si son todo cifras (`all { it.isDigit() }`) y como mucho 9. `"612"` cumple y se guarda; `"612a"` tiene una letra, el `if` no se cumple y el estado no cambia: sigue en `612`. Tampoco se guardaría `"6123456789"`, de 10 cifras. El `OutlinedTextField` no guarda nada por sí mismo: muestra `value = form.telefono` y avisa con `onValueChange`. Como el estado no cambia, el campo sigue mostrando el teléfono anterior, y por eso no se puede escribir una letra. *(Apuntes de la UD2, apartados 3 y 6; cuestionario C1, preguntas 18 y 19.)*
 
-**27.** Con este código, en `PantallaSolicitud`, el error «Escribe tu nombre» se ve desde que se abre el formulario vacío.
+**27.** En un formulario, `form.intentadoEnviar` empieza en `false` y pasa a `true` al pulsar «Enviar», y `form.errorNombre` vale «Escribe tu nombre» si el nombre está vacío. El campo del nombre muestra `errorNombre` cuando no es `null`. Con este código, el error «Escribe tu nombre» se ve desde que se abre el formulario vacío.
 
 ```kotlin
 val errorNombre = if (form.intentadoEnviar) form.errorNombre else null
@@ -310,24 +319,24 @@ val errorNombre = if (form.intentadoEnviar) form.errorNombre else null
 
 **V** ☐ &nbsp;&nbsp;&nbsp; **F** ☒
 
-*Por qué:* Los errores están siempre calculados en el estado, pero `PantallaSolicitud` solo los muestra si `form.intentadoEnviar` es `true`. Al abrir el formulario vale `false`, así que `errorNombre` es `null` y no se ve nada en rojo. Al pulsar «Enviar», `enviarSolicitud()` pone `intentadoEnviar = true`, la pantalla se recompone y salen los errores junto a cada campo (`isError` y `supportingText`). Es lo que dicen los apuntes: los errores se muestran **después** de intentar enviar. *(Apuntes de la UD2, apartado 6; cuestionario C1, pregunta 20.)*
+*Por qué:* Los errores están siempre calculados en el estado, pero `PantallaFormulario` solo los muestra si `form.intentadoEnviar` es `true`. Al abrir el formulario vale `false`, así que `errorNombre` es `null` y no se ve nada en rojo. Al pulsar «Enviar», `enviarSolicitud()` pone `intentadoEnviar = true`, la pantalla se recompone y salen los errores junto a cada campo (`isError` y `supportingText`). Es lo que dicen los apuntes: los errores se muestran **después** de intentar enviar. *(Apuntes de la UD2, apartado 6; cuestionario C1, pregunta 20.)*
 
-**28.** Antes de abrir el formulario se llama a `viewModel.reiniciarFormulario()` porque el ViewModel es el mismo para toda la app: sin ello, al abrir el formulario de otro animal saldrían los datos del anterior.
+**28.** Una app crea un solo ViewModel fuera del `NavHost`, y en él guarda también el formulario de solicitud. Antes de abrir el formulario se llama a `viewModel.reiniciarFormulario()` porque el ViewModel es el mismo para toda la app: sin ello, al abrir el formulario de otro animal saldrían los datos del anterior.
 
 **V** ☒ &nbsp;&nbsp;&nbsp; **F** ☐
 
-*Por qué:* El ViewModel se crea en `AcogidaApp`, fuera del `NavHost`, así que todas las pantallas comparten el mismo, y con él el mismo `formulario`. Si no se reiniciara, al abrir el formulario de otro animal saldrían los datos escritos antes, e incluso la confirmación «Solicitud enviada». Por eso `onSolicitar` llama a `viewModel.reiniciarFormulario()` antes de `navigate("solicitud/$id")`. *(Apuntes de la UD2, apartado 5; cuestionario C1, pregunta 20.)*
+*Por qué:* El ViewModel se crea en `MiApp`, fuera del `NavHost`, así que todas las pantallas comparten el mismo, y con él el mismo `formulario`. Si no se reiniciara, al abrir el formulario de otro animal saldrían los datos escritos antes, e incluso la confirmación «Solicitud enviada». Por eso `onSolicitar` llama a `viewModel.reiniciarFormulario()` antes de `navigate("solicitud/$id")`. *(Apuntes de la UD2, apartado 5; cuestionario C1, pregunta 20.)*
 
 ### Pruebas en emuladores y documentar
 
-**29.** Esta vista previa dibuja la lista con 840 dp de ancho sin ejecutar la app, y en ella se ve la cuadrícula con varias columnas.
+**29.** `PantallaLista` dibuja los animales en una cuadrícula con `GridCells.Adaptive(minSize = 320.dp)`. Esta vista previa dibuja la lista con 840 dp de ancho sin ejecutar la app, y en ella se ve la cuadrícula con varias columnas.
 
 ```kotlin
 @Preview(name = "Tableta", widthDp = 840, heightDp = 1200, showBackground = true)
 @Composable
 fun ListaTabletaPreview() {
-    CentroAcogidaTheme {
-        PantallaLista(uiState = AcogidaUiState(), onCambiarUrgentes = {}, onAnimalClick = {})
+    AppTheme {
+        PantallaLista(uiState = UiState(), onCambiarUrgentes = {}, onAnimalClick = {})
     }
 }
 ```
@@ -399,7 +408,7 @@ data class Solicitud(
 
 *Por qué:* `autoGenerate = true` hace que sea la **base de datos** quien pone el id al insertar la fila: 1, 2, 3… El `= 0` es el valor por defecto, para poder crear una `Solicitud` sin inventarse un id; Room entiende el 0 como «sin id todavía». Por eso, en el cuestionario, una `Solicitud` recién creada tiene `id: 0`, y las guardadas tienen los ids 1 y 2. Los ids nunca se repiten. *(Cuestionario C2, preguntas 8, 9 y 13.)*
 
-**37.** «Mis solicitudes» se actualiza sola al guardar una solicitud, sin volver a pedirla, porque `todas()` devuelve un `Flow`. Además, las más recientes salen primero.
+**37.** La pantalla que muestra las solicitudes guardadas, que lee `todas()`, se actualiza sola al guardar una solicitud, sin volver a pedirla, porque `todas()` devuelve un `Flow`. Además, las más recientes salen primero.
 
 ```kotlin
 @Query("SELECT * FROM solicitudes ORDER BY fecha DESC")
@@ -424,7 +433,7 @@ fun todas(): Flow<List<Solicitud>>
 |---|---|---|---|
 | 1 | Cargar la lista de animales al abrir la pantalla | a | Un servicio de primer plano, con su notificación |
 | 2 | Recordar mañana una solicitud pendiente, aunque se cierre la app o se reinicie el móvil | b | Una corrutina (`viewModelScope.launch`) |
-| 3 | Una audioguía del centro que sigue sonando con la pantalla apagada | c | WorkManager |
+| 3 | Una audioguía que sigue sonando con la pantalla apagada | c | WorkManager |
 | 4 | Responder cuando se conecta el cargador | d | Un receptor de difusión (`BroadcastReceiver`) |
 | | | e | Un `SensorEventListener` |
 
@@ -432,7 +441,7 @@ fun todas(): Flow<List<Solicitud>>
 
 *Por qué:* Cada mecanismo sirve para un caso. La **corrutina** es para lo que tarda mientras se usa la pantalla, y se cancela sola si se sale: cargar la lista. **WorkManager** hace un trabajo que tiene que hacerse aunque se cierre la app o se reinicie el móvil, cuando se cumplan sus condiciones, y lo reintenta si falla: el recordatorio. El **servicio de primer plano** sigue con la app cerrada y una notificación visible: la audioguía, como un reproductor de música. El **receptor de difusión** responde a avisos del sistema, como que se ha conectado el cargador. La e recibe los valores de un sensor. *(Apuntes de la semana del 16 al 20, UD3, apartado 2; cuestionario C3, pregunta 7.)*
 
-**40.** Desde Android 12, aunque la app pida la ubicación precisa, la persona puede dar solo la aproximada, y la app tiene que funcionar igual. Por eso el proyecto pide a la vez `ACCESS_FINE_LOCATION` y `ACCESS_COARSE_LOCATION`.
+**40.** Desde Android 12, aunque la app pida la ubicación precisa, la persona puede dar solo la aproximada, y la app tiene que funcionar igual. Por eso una app que calcula a qué distancia está la persona de un lugar pide a la vez `ACCESS_FINE_LOCATION` y `ACCESS_COARSE_LOCATION`.
 
 **V** ☒ &nbsp;&nbsp;&nbsp; **F** ☐
 
@@ -461,7 +470,7 @@ viewModelScope.launch {
         val lista = Red.servicio.animales()
         _uiState.update { it.copy(animales = lista, aviso = "Lista actualizada: ${lista.size} animales") }
     } catch (e: Exception) {
-        Log.e("CentroAcogida", "No se ha podido cargar la lista", e)
+        Log.e("App", "No se ha podido cargar la lista", e)
         _uiState.update { it.copy(aviso = "No se ha podido actualizar la lista: se muestran los animales guardados en la app") }
     } finally {
         _uiState.update { it.copy(cargando = false) }
@@ -520,7 +529,7 @@ if (g > UMBRAL && ahora - ultima > ESPERA_MS) {
 
 ### Bluetooth y desplegar en un móvil real
 
-**48.** Une cada necesidad del centro con la tecnología que se usaría.
+**48.** Une cada necesidad con la tecnología que se usaría.
 
 | | Necesidad | | Tecnología |
 |---|---|---|---|
@@ -650,7 +659,7 @@ val hacerFoto = rememberLauncherForActivityResult(ActivityResultContracts.TakePi
 
 *Por qué:* **`SoundPool`** es para **efectos cortos** que tienen que sonar al instante, varias veces y a la vez: se cargan antes en memoria (`load`) y se lanzan con `play`. **`MediaPlayer`** es para **audio largo**, uno por reproductor, con su ciclo de vida: `create`, `start`, `pause`, `stop` y, al terminar, `release()`. **Media3 (ExoPlayer)** es la librería actual de Google para reproducir audio y vídeo, también por *streaming*. **`MediaRecorder`** graba del micrófono, con el permiso `RECORD_AUDIO`. La e es `TakePicturePreview`. *(Apuntes de la UD4, apartado 3.)*
 
-**59.** En `PantallaSolicitud`, el sonido va dentro de `LaunchedEffect(form.enviado)` para que suene una vez, al enviar, y no cada vez que la pantalla se vuelve a dibujar.
+**59.** En `PantallaFormulario`, el sonido va dentro de `LaunchedEffect(form.enviado)` para que suene una vez, al enviar, y no cada vez que la pantalla se vuelve a dibujar.
 
 ```kotlin
 LaunchedEffect(form.enviado) {
@@ -662,7 +671,7 @@ LaunchedEffect(form.enviado) {
 
 *Por qué:* Una función `@Composable` se vuelve a ejecutar en cada recomposición: al escribir una letra, al cambiar un estado… Si el sonido estuviera suelto en la función, sonaría cada vez. `LaunchedEffect(form.enviado)` ejecuta su bloque **solo cuando cambia** `form.enviado`. Al enviar, pasa a `true` y suena una vez; al escribir, `form.enviado` no cambia y no suena. `reproducirSonido` libera el reproductor al terminar, en `setOnCompletionListener { it.release() }`. *(Cuestionario C3, pregunta 5; apuntes de la UD4, apartado 3.)*
 
-**60.** En `TarjetaAnimal`, la transparencia de «Adopción urgente» va de 1 a 0,3 y vuelve, sin parar, y cada ida o vuelta dura 800 ms.
+**60.** En `TarjetaAnimal`, la transparencia del aviso de animal urgente va de 1 a 0,3 y vuelve, sin parar, y cada ida o vuelta dura 800 ms.
 
 ```kotlin
 val latido = rememberInfiniteTransition(label = "urgente")
@@ -698,13 +707,13 @@ val transparencia by latido.animateFloat(
 
 1 → **b** &nbsp;&nbsp;&nbsp; 2 → **c** &nbsp;&nbsp;&nbsp; 3 → **d** &nbsp;&nbsp;&nbsp; 4 → **a**
 
-*Por qué:* Cada mensaje de Logcat tiene una **etiqueta** (para filtrar) y un **nivel**: `Log.v`, detalle; `Log.d`, depuración; `Log.i`, información; `Log.w`, aviso; `Log.e`, error. En el proyecto, `Log.d("CentroAcogida", "Animales cargados de Internet: …")` informa de la carga, y `Log.e("CentroAcogida", "No se ha podido cargar la lista", e)` escribe el error con la excepción. La e es `Log.i`. *(Apuntes de la UD4, apartado 6; cuestionario C3, pregunta 6.)*
+*Por qué:* Cada mensaje de Logcat tiene una **etiqueta** (para filtrar) y un **nivel**: `Log.v`, detalle; `Log.d`, depuración; `Log.i`, información; `Log.w`, aviso; `Log.e`, error. En el proyecto, `Log.d("App", "Animales cargados de Internet: …")` informa de la carga, y `Log.e("App", "No se ha podido cargar la lista", e)` escribe el error con la excepción. La e es `Log.i`. *(Apuntes de la UD4, apartado 6; cuestionario C3, pregunta 6.)*
 
-**63.** En Logcat, el filtro `tag:CentroAcogida` muestra solo los mensajes cuya etiqueta es exactamente `CentroAcogida`.
+**63.** En Logcat, el filtro `tag:App` muestra solo los mensajes cuya etiqueta es exactamente `App`.
 
 **V** ☐ &nbsp;&nbsp;&nbsp; **F** ☒
 
-*Por qué:* `tag:CentroAcogida` muestra los mensajes cuya etiqueta **contiene** ese texto, y también salen los que el sistema escribe sobre la app, como los de la memoria («GC freed…»). Para que la etiqueta sea **exactamente** `CentroAcogida` se usa una expresión regular: `tag~:^CentroAcogida$`, donde `^` es el principio y `$` el final. *(Proyecto, paso 15.1.)*
+*Por qué:* `tag:App` muestra los mensajes cuya etiqueta **contiene** ese texto, y también salen los que el sistema escribe sobre la app, como los de la memoria («GC freed…»). Para que la etiqueta sea **exactamente** `App` se usa una expresión regular: `tag~:^App$`, donde `^` es el principio y `$` el final. *(Proyecto, paso 15.1.)*
 
 **64.** Para publicar en Google Play se sube un AAB (*Android App Bundle*) de la versión *release*, firmado con la clave propia, que hay que guardar: sin ella no se puede actualizar la app.
 

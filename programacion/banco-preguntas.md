@@ -65,7 +65,7 @@ Algunas preguntas usan el código de otra y lo dicen con su número.
 
 **V** ☐ &nbsp;&nbsp;&nbsp; **F** ☐
 
-**9.** Une cada pieza de ValoraFlutter con lo que hace lo mismo en Android nativo.
+**9.** Une cada pieza de una app de Flutter con lo que hace lo mismo en Android nativo.
 
 | | Flutter | | Android nativo |
 |---|---|---|---|
@@ -90,7 +90,7 @@ print(7 ~/ 2);
 
 **V** ☐ &nbsp;&nbsp;&nbsp; **F** ☐
 
-**12.** En ValoraFlutter, la descarga empieza en `initState`, y no en `build`, porque `initState` se ejecuta una sola vez y `build`, cada vez que hay que redibujar la pantalla.
+**12.** En una pantalla de Flutter que descarga datos de internet, la descarga empieza en `initState`, y no en `build`, porque `initState` se ejecuta una sola vez y `build`, cada vez que hay que redibujar la pantalla.
 
 ```dart
 @override
@@ -106,22 +106,22 @@ void initState() {
 
 ### Kotlin y Compose: estructura de clases e interfaz
 
-**13.** Este código escribe `4 y 4` en Logcat: `copy` cambia también el animal original.
+**13.** `Animal` es una `data class` con los datos `id`, `nombre`, `especie`, `edad`, `imagen` y `urgente`. Este código escribe `4 y 4` en Logcat: `copy` cambia también el animal original.
 
 ```kotlin
-val luna = Animal(1, "Luna", "Perro", 3, R.drawable.ic_launcher_foreground, urgente = true)
-val copia = luna.copy(edad = 4)
-Log.d("Pregunta", "${luna.edad} y ${copia.edad}")
+val toby = Animal(1, "Toby", "Perro", 3, R.drawable.ic_launcher_foreground, urgente = true)
+val copia = toby.copy(edad = 4)
+Log.d("Pregunta", "${toby.edad} y ${copia.edad}")
 ```
 
 **V** ☐ &nbsp;&nbsp;&nbsp; **F** ☐
 
-**14.** Este código escribe `Iguales: true, false`.
+**14.** `Animal` es una `data class` con los datos `id`, `nombre`, `especie`, `edad`, `imagen` y `urgente`. Este código escribe `Iguales: true, false`.
 
 ```kotlin
-val luna = Animal(1, "Luna", "Perro", 3, R.drawable.ic_launcher_foreground, urgente = true)
-val copia = luna.copy(edad = 4)
-Log.d("Pregunta", "Iguales: ${luna == luna.copy()}, ${luna == copia}")
+val toby = Animal(1, "Toby", "Perro", 3, R.drawable.ic_launcher_foreground, urgente = true)
+val copia = toby.copy(edad = 4)
+Log.d("Pregunta", "Iguales: ${toby == toby.copy()}, ${toby == copia}")
 ```
 
 **V** ☐ &nbsp;&nbsp;&nbsp; **F** ☐
@@ -130,9 +130,9 @@ Log.d("Pregunta", "Iguales: ${luna == luna.copy()}, ${luna == copia}")
 
 ```kotlin
 val animales = listOf(
-    Animal(1, "Luna", "Perro", 3, R.drawable.ic_launcher_foreground, urgente = true),
-    Animal(2, "Misi", "Gato", 1, R.drawable.ic_launcher_foreground, urgente = false),
-    Animal(3, "Kira", "Perro", 4, R.drawable.ic_launcher_foreground, urgente = true)
+    Animal(1, "Toby", "Perro", 3, R.drawable.ic_launcher_foreground, urgente = true),
+    Animal(2, "Nube", "Gato", 1, R.drawable.ic_launcher_foreground, urgente = false),
+    Animal(3, "Coco", "Perro", 4, R.drawable.ic_launcher_foreground, urgente = true)
 )
 val buscado: Animal? = animales.find { it.id == 7 }
 Log.d("Pregunta", "id 7: ${buscado?.nombre ?: "Desconocido"}")
@@ -140,17 +140,17 @@ Log.d("Pregunta", "id 7: ${buscado?.nombre ?: "Desconocido"}")
 
 **V** ☐ &nbsp;&nbsp;&nbsp; **F** ☐
 
-**16.** Con la lista de la pregunta 15, `animales.filter { it.urgente }` devuelve el primer animal urgente, Luna, de tipo `Animal?`.
+**16.** Con la lista de la pregunta 15, `animales.filter { it.urgente }` devuelve el primer animal urgente, Toby, de tipo `Animal?`.
 
 **V** ☐ &nbsp;&nbsp;&nbsp; **F** ☐
 
-**17.** Este código escribe `1 y 1`: al activar el filtro, Misi se borra de la lista de animales.
+**17.** En `UiState`, `animalesVisibles` es una propiedad calculada con `get()`: cada vez que se lee, da los animales de `animales` que pasan el filtro (con `soloUrgentes = true`, solo los urgentes). Este código escribe `1 y 1`: al activar el filtro, Nube se borra de la lista de animales.
 
 ```kotlin
-val estado = AcogidaUiState(
+val estado = UiState(
     animales = listOf(
-        Animal(1, "Luna", "Perro", 3, R.drawable.ic_launcher_foreground, urgente = true),
-        Animal(2, "Misi", "Gato", 1, R.drawable.ic_launcher_foreground, urgente = false)
+        Animal(1, "Toby", "Perro", 3, R.drawable.ic_launcher_foreground, urgente = true),
+        Animal(2, "Nube", "Gato", 1, R.drawable.ic_launcher_foreground, urgente = false)
     )
 )
 val urgente = estado.copy(soloUrgentes = true)
@@ -159,11 +159,11 @@ Log.d("Pregunta", "${urgente.animales.size} y ${urgente.animalesVisibles.size}")
 
 **V** ☐ &nbsp;&nbsp;&nbsp; **F** ☐
 
-**18.** En `AcogidaViewModel` hay dos variables para el estado de la lista. Así solo el ViewModel puede cambiar el estado, y las pantallas leen `uiState`, de solo lectura, con `collectAsState()`.
+**18.** Un ViewModel tiene dos variables para el estado de la lista. Así solo el ViewModel puede cambiar el estado, y las pantallas leen `uiState`, de solo lectura, con `collectAsState()`.
 
 ```kotlin
-private val _uiState = MutableStateFlow(AcogidaUiState())
-val uiState: StateFlow<AcogidaUiState> = _uiState.asStateFlow()
+private val _uiState = MutableStateFlow(UiState())
+val uiState: StateFlow<UiState> = _uiState.asStateFlow()
 ```
 
 **V** ☐ &nbsp;&nbsp;&nbsp; **F** ☐
@@ -180,15 +180,24 @@ val uiState: StateFlow<AcogidaUiState> = _uiState.asStateFlow()
 
 1 → ☐ &nbsp;&nbsp;&nbsp; 2 → ☐ &nbsp;&nbsp;&nbsp; 3 → ☐ &nbsp;&nbsp;&nbsp; 4 → ☐
 
-**20.** `PantallaLista` recibe el ViewModel y el `navController`, y con ellos cambia el filtro y abre el detalle de un animal.
+**20.** Con esta firma, `PantallaLista` recibe el ViewModel y el `navController`, y con ellos cambia el filtro y abre el detalle de un animal.
+
+```kotlin
+@Composable
+fun PantallaLista(
+    uiState: UiState,
+    onCambiarUrgentes: (Boolean) -> Unit,
+    onAnimalClick: (Animal) -> Unit
+)
+```
 
 **V** ☐ &nbsp;&nbsp;&nbsp; **F** ☐
 
-**21.** En la lista se pulsa en Misi y, en su detalle, «Solicitar adopción». En la pila de navegación están la lista, el detalle de Misi y la solicitud. Con `popBackStack("lista", inclusive = false)` se quitan las pantallas que hay encima de la lista y se vuelve a ella.
+**21.** Desde la lista, cuya ruta es `lista`, se abre el detalle de un animal y, desde el detalle, el formulario de solicitud. En la pila de navegación están la lista, el detalle y la solicitud. Con `popBackStack("lista", inclusive = false)` se quitan las pantallas que hay encima de la lista y se vuelve a ella.
 
 **V** ☐ &nbsp;&nbsp;&nbsp; **F** ☐
 
-**22.** Con este destino, si se navega a `detalle/99` y no hay ningún animal con ese id, la app se cierra.
+**22.** `buscarAnimal(id)` devuelve `animales.find { it.id == id }`, y el parámetro `animal` de `PantallaDetalle` es de tipo `Animal?`. Con este destino, si se navega a `detalle/99` y no hay ningún animal con ese id, la app se cierra.
 
 ```kotlin
 composable(
@@ -226,7 +235,7 @@ LazyVerticalGrid(
 
 **V** ☐ &nbsp;&nbsp;&nbsp; **F** ☐
 
-**25.** Con este estado del formulario, `form.esValido` vale `true`.
+**25.** En `FormularioUiState`, `esValido` es `true` si el nombre no está vacío, el correo tiene algo, una `@`, algo, un punto y algo, el teléfono tiene exactamente 9 cifras y se aceptan las condiciones. Con este estado del formulario, `form.esValido` vale `true`.
 
 ```kotlin
 val form = FormularioUiState(
@@ -250,7 +259,7 @@ fun cambiarTelefono(valor: String) {
 
 **V** ☐ &nbsp;&nbsp;&nbsp; **F** ☐
 
-**27.** Con este código, en `PantallaSolicitud`, el error «Escribe tu nombre» se ve desde que se abre el formulario vacío.
+**27.** En un formulario, `form.intentadoEnviar` empieza en `false` y pasa a `true` al pulsar «Enviar», y `form.errorNombre` vale «Escribe tu nombre» si el nombre está vacío. El campo del nombre muestra `errorNombre` cuando no es `null`. Con este código, el error «Escribe tu nombre» se ve desde que se abre el formulario vacío.
 
 ```kotlin
 val errorNombre = if (form.intentadoEnviar) form.errorNombre else null
@@ -258,20 +267,20 @@ val errorNombre = if (form.intentadoEnviar) form.errorNombre else null
 
 **V** ☐ &nbsp;&nbsp;&nbsp; **F** ☐
 
-**28.** Antes de abrir el formulario se llama a `viewModel.reiniciarFormulario()` porque el ViewModel es el mismo para toda la app: sin ello, al abrir el formulario de otro animal saldrían los datos del anterior.
+**28.** Una app crea un solo ViewModel fuera del `NavHost`, y en él guarda también el formulario de solicitud. Antes de abrir el formulario se llama a `viewModel.reiniciarFormulario()` porque el ViewModel es el mismo para toda la app: sin ello, al abrir el formulario de otro animal saldrían los datos del anterior.
 
 **V** ☐ &nbsp;&nbsp;&nbsp; **F** ☐
 
 ### Pruebas en emuladores y documentar
 
-**29.** Esta vista previa dibuja la lista con 840 dp de ancho sin ejecutar la app, y en ella se ve la cuadrícula con varias columnas.
+**29.** `PantallaLista` dibuja los animales en una cuadrícula con `GridCells.Adaptive(minSize = 320.dp)`. Esta vista previa dibuja la lista con 840 dp de ancho sin ejecutar la app, y en ella se ve la cuadrícula con varias columnas.
 
 ```kotlin
 @Preview(name = "Tableta", widthDp = 840, heightDp = 1200, showBackground = true)
 @Composable
 fun ListaTabletaPreview() {
-    CentroAcogidaTheme {
-        PantallaLista(uiState = AcogidaUiState(), onCambiarUrgentes = {}, onAnimalClick = {})
+    AppTheme {
+        PantallaLista(uiState = UiState(), onCambiarUrgentes = {}, onAnimalClick = {})
     }
 }
 ```
@@ -327,7 +336,7 @@ data class Solicitud(
 
 **V** ☐ &nbsp;&nbsp;&nbsp; **F** ☐
 
-**37.** «Mis solicitudes» se actualiza sola al guardar una solicitud, sin volver a pedirla, porque `todas()` devuelve un `Flow`. Además, las más recientes salen primero.
+**37.** La pantalla que muestra las solicitudes guardadas, que lee `todas()`, se actualiza sola al guardar una solicitud, sin volver a pedirla, porque `todas()` devuelve un `Flow`. Además, las más recientes salen primero.
 
 ```kotlin
 @Query("SELECT * FROM solicitudes ORDER BY fecha DESC")
@@ -348,13 +357,13 @@ fun todas(): Flow<List<Solicitud>>
 |---|---|---|---|
 | 1 | Cargar la lista de animales al abrir la pantalla | a | Un servicio de primer plano, con su notificación |
 | 2 | Recordar mañana una solicitud pendiente, aunque se cierre la app o se reinicie el móvil | b | Una corrutina (`viewModelScope.launch`) |
-| 3 | Una audioguía del centro que sigue sonando con la pantalla apagada | c | WorkManager |
+| 3 | Una audioguía que sigue sonando con la pantalla apagada | c | WorkManager |
 | 4 | Responder cuando se conecta el cargador | d | Un receptor de difusión (`BroadcastReceiver`) |
 | | | e | Un `SensorEventListener` |
 
 1 → ☐ &nbsp;&nbsp;&nbsp; 2 → ☐ &nbsp;&nbsp;&nbsp; 3 → ☐ &nbsp;&nbsp;&nbsp; 4 → ☐
 
-**40.** Desde Android 12, aunque la app pida la ubicación precisa, la persona puede dar solo la aproximada, y la app tiene que funcionar igual. Por eso el proyecto pide a la vez `ACCESS_FINE_LOCATION` y `ACCESS_COARSE_LOCATION`.
+**40.** Desde Android 12, aunque la app pida la ubicación precisa, la persona puede dar solo la aproximada, y la app tiene que funcionar igual. Por eso una app que calcula a qué distancia está la persona de un lugar pide a la vez `ACCESS_FINE_LOCATION` y `ACCESS_COARSE_LOCATION`.
 
 **V** ☐ &nbsp;&nbsp;&nbsp; **F** ☐
 
@@ -379,7 +388,7 @@ viewModelScope.launch {
         val lista = Red.servicio.animales()
         _uiState.update { it.copy(animales = lista, aviso = "Lista actualizada: ${lista.size} animales") }
     } catch (e: Exception) {
-        Log.e("CentroAcogida", "No se ha podido cargar la lista", e)
+        Log.e("App", "No se ha podido cargar la lista", e)
         _uiState.update { it.copy(aviso = "No se ha podido actualizar la lista: se muestran los animales guardados en la app") }
     } finally {
         _uiState.update { it.copy(cargando = false) }
@@ -426,7 +435,7 @@ if (g > UMBRAL && ahora - ultima > ESPERA_MS) {
 
 ### Bluetooth y desplegar en un móvil real
 
-**48.** Une cada necesidad del centro con la tecnología que se usaría.
+**48.** Une cada necesidad con la tecnología que se usaría.
 
 | | Necesidad | | Tecnología |
 |---|---|---|---|
@@ -534,7 +543,7 @@ val hacerFoto = rememberLauncherForActivityResult(ActivityResultContracts.TakePi
 
 1 → ☐ &nbsp;&nbsp;&nbsp; 2 → ☐ &nbsp;&nbsp;&nbsp; 3 → ☐ &nbsp;&nbsp;&nbsp; 4 → ☐
 
-**59.** En `PantallaSolicitud`, el sonido va dentro de `LaunchedEffect(form.enviado)` para que suene una vez, al enviar, y no cada vez que la pantalla se vuelve a dibujar.
+**59.** En `PantallaFormulario`, el sonido va dentro de `LaunchedEffect(form.enviado)` para que suene una vez, al enviar, y no cada vez que la pantalla se vuelve a dibujar.
 
 ```kotlin
 LaunchedEffect(form.enviado) {
@@ -544,7 +553,7 @@ LaunchedEffect(form.enviado) {
 
 **V** ☐ &nbsp;&nbsp;&nbsp; **F** ☐
 
-**60.** En `TarjetaAnimal`, la transparencia de «Adopción urgente» va de 1 a 0,3 y vuelve, sin parar, y cada ida o vuelta dura 800 ms.
+**60.** En `TarjetaAnimal`, la transparencia del aviso de animal urgente va de 1 a 0,3 y vuelve, sin parar, y cada ida o vuelta dura 800 ms.
 
 ```kotlin
 val latido = rememberInfiniteTransition(label = "urgente")
@@ -576,7 +585,7 @@ val transparencia by latido.animateFloat(
 
 1 → ☐ &nbsp;&nbsp;&nbsp; 2 → ☐ &nbsp;&nbsp;&nbsp; 3 → ☐ &nbsp;&nbsp;&nbsp; 4 → ☐
 
-**63.** En Logcat, el filtro `tag:CentroAcogida` muestra solo los mensajes cuya etiqueta es exactamente `CentroAcogida`.
+**63.** En Logcat, el filtro `tag:App` muestra solo los mensajes cuya etiqueta es exactamente `App`.
 
 **V** ☐ &nbsp;&nbsp;&nbsp; **F** ☐
 
