@@ -129,7 +129,7 @@ La autoevaluación (R) se hace una sola vez, la semana del examen final, con la 
 | [9–13 nov](../2026_11_09-13)<br>[apuntes](../2026_11_09-13/apuntes) · [actividades](../2026_11_09-13/actividades) | UD3 · Persistencia: Room y preferencias<br>UD3 · Permisos, tareas en segundo plano y localización<br>UD3 · Conexiones HTTP y sensores: la teoría<br>UD3 · Bluetooth y desplegar en un móvil real: la teoría<br>UD4 · Un permiso y la cámara | A2 (6,7 %), C2 | — |
 | [16–20 nov](../2026_11_16-20)<br>[apuntes](../2026_11_16-20/apuntes) · [actividades](../2026_11_16-20/actividades) | UD1 · Multiplataforma (Flutter): la teoría<br>UD2 · Probar la app y documentarla<br>UD3 · La ubicación, con su permiso; el segundo plano (WorkManager) y los mapas, en teoría<br>UD3 · Cargar los animales desde Internet (Retrofit) y un sensor: agitar para refrescar<br>UD3 · Generar el APK de la app; Bluetooth, en teoría<br>UD4 · La foto del animal: reducirla a JPEG y mostrarla; los formatos, en teoría<br>UD4 · Un sonido al adoptar y una animación en la tarjeta; el vídeo, en teoría<br>UD4 · Generar el APK, depurar con Logcat, probar y documentar | A3 (6,7 %), C3 | — |
 | [23–27 nov](../2026_11_23-27)<br>[actividades](../2026_11_23-27/actividades) | UD2 · Flutter en la práctica (actividad 7 de la programación): instalarlo, el lenguaje Dart y una app (ValoraFlutter) | — | — |
-| 30 nov–4 dic | Repaso (mar 1 y mié 2) | — | **P2** (24,8 %), vie 4 dic |
+| [30 nov–4 dic](../2026_11_30-12_04)<br>[actividades](../2026_11_30-12_04/actividades) | Repaso (mar 1 y mié 2) | — | **P2** (24,8 %), vie 4 dic |
 | 7–11 dic | Repaso (mié 9) | R (10 %) | **F** (30 %), vie 11 dic |
 | 14–18 dic | UD5 · Arquitectura y motores de juegos | Cierre de la 1ª evaluación · jue 17 | — |
 
