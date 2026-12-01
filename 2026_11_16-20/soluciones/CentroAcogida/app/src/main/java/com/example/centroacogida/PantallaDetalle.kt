@@ -104,9 +104,10 @@ fun PantallaDetalle(
 @Composable
 fun FotoDelAnimal(animal: Animal) {
     val context = LocalContext.current
-    // rememberSaveable: la foto y el aviso no se pierden al girar la pantalla
-    // Al abrir el detalle, la foto guardada del animal, si tiene
+    // Al abrir el detalle, la foto guardada del animal, si tiene. Con remember basta:
+    // al girar la pantalla, la foto se vuelve a leer de su archivo
     var foto by remember { mutableStateOf(cargarFoto(context, animal.id)) }
+    // rememberSaveable: el aviso no se pierde al girar la pantalla
     var aviso by rememberSaveable { mutableStateOf<String?>(null) }
 
     // Abre la cámara del sistema y devuelve una foto pequeña (o null si se cancela)
