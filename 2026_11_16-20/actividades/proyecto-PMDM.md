@@ -528,7 +528,7 @@ Y que sabes explicar la diferencia entre la ubicación aproximada y la precisa, 
 
 ## Paso 14 · Multimedia: la foto, un sonido y una animación
 
-**Objetivo.** Que la foto del animal se recorte en un cuadrado, se guarde como JPEG y siga ahí al volver; que suene un sonido al enviar una solicitud; y que el aviso «Adopción urgente» de las tarjetas parpadee suavemente.
+**Objetivo.** Que la foto del animal se recorte en un cuadrado, se guarde como JPEG, siga ahí al volver y se vea también en la lista; que suene un sonido al enviar una solicitud; y que el aviso «Adopción urgente» de las tarjetas parpadee suavemente.
 
 **Mini-explicación.** **Procesar** es cambiar el contenido de la imagen (recortarla, escalarla); **convertir** es cambiar su formato (de `Bitmap` en memoria a un archivo JPEG). Los sonidos cortos van en `res/raw` y se reproducen con `MediaPlayer`, que hay que **liberar** al terminar. Y una animación tiene que ayudar: aquí, que el aviso de urgencia se note más. [Apuntes de la UD4, apartados 2, 3 y 5](../apuntes/UD4-multimedia.md).
 
@@ -598,12 +598,17 @@ Invoke-WebRequest https://github.com/mrpiay/NTFOR_DAM2627_PMDM/raw/main/2026_11_
 
 En el panel *Project* (vista *Android*) aparece `res/raw/adoptado.wav`. Desde el código se usa como `R.raw.adoptado`.
 
-**14.2 · La foto, procesada y guardada.** En `PantallaDetalle.kt`, dentro de `FotoDelAnimal`, cambia la línea de `foto` para que, al abrir el detalle, cargue la foto guardada:
+**14.2 · La foto, procesada y guardada.** En `PantallaDetalle.kt`, dentro de `FotoDelAnimal`, cambia la línea de `foto` para que, al abrir el detalle, cargue la foto guardada. El comentario de encima («rememberSaveable: la foto y el aviso…») ya no vale para la foto, así que las líneas de `foto` y `aviso`, con sus comentarios, quedan así:
 
 ```kotlin
-// Al abrir el detalle, la foto guardada del animal, si tiene
+// Al abrir el detalle, la foto guardada del animal, si tiene. Con remember basta:
+// al girar la pantalla, la foto se vuelve a leer de su archivo
 var foto by remember { mutableStateOf(cargarFoto(context, animal.id)) }
+// rememberSaveable: el aviso no se pierde al girar la pantalla
+var aviso by rememberSaveable { mutableStateOf<String?>(null) }
 ```
+
+`rememberSaveable` guarda el valor aparte cuando Android destruye la pantalla al girarla, y lo recupera; `remember` no, y al girar vuelve a ejecutar su bloque. El aviso solo está en memoria, así que necesita `rememberSaveable`; la foto ya está en un archivo, y volver a ejecutar `cargarFoto` la recupera.
 
 Y cambia el lanzador `hacerFoto` para que recorte, guarde y avise:
 
@@ -655,10 +660,35 @@ if (animal.urgente) {
 
 Imports (con Alt + Intro): los de `androidx.compose.animation.core` (`rememberInfiniteTransition`, `animateFloat`, `infiniteRepeatable`, `tween`, `RepeatMode`), `androidx.compose.runtime.getValue` y `androidx.compose.ui.draw.alpha`.
 
+**14.5 · La foto en la lista.** En `TarjetaAnimal.kt`, cambia el `Image` de la tarjeta para que muestre la foto hecha con la cámara, si el animal tiene, y si no, su imagen de siempre:
+
+```kotlin
+// LocalContext.current: el Context de Android (la actividad) en la que se dibuja esta pantalla.
+// Una función @Composable no lo recibe como parámetro; se lo pide a Compose así.
+// cargarFoto lo necesita para saber dónde está la carpeta privada de la app (context.filesDir).
+val context = LocalContext.current
+// La foto hecha con la cámara, si el animal tiene; si no, su imagen de siempre.
+// remember(animal.id): el archivo se lee una vez por tarjeta, no en cada redibujado
+val foto = remember(animal.id) { cargarFoto(context, animal.id) }
+val imagen = if (foto != null) BitmapPainter(foto.asImageBitmap())
+             else painterResource(animal.imagen)
+Image(
+    painter = imagen,
+    contentDescription = animal.nombre,
+    contentScale = ContentScale.Crop,
+    modifier = Modifier
+        .size(72.dp)
+        .clip(MaterialTheme.shapes.small)
+)
+```
+
+`Image` dibuja un `Painter`: `painterResource` lo hace a partir de una imagen de `res/drawable`, y `BitmapPainter`, a partir del `Bitmap` que devuelve `cargarFoto`. `cargarFoto` está en `Multimedia.kt` (14.1); como está en el mismo paquete, se llama sin importar nada. Al abrir la ficha, la lista sale de la pantalla y su `remember` se pierde; al volver, se crea de nuevo y lee el archivo, así que la foto recién hecha ya aparece. Leer el archivo al dibujar la tarjeta no se nota porque cada foto ocupa pocos KB (300 × 300 en JPEG); con fotos grandes habría que leerlas en segundo plano. Imports: `androidx.compose.runtime.remember`, `androidx.compose.ui.graphics.asImageBitmap`, `androidx.compose.ui.graphics.painter.BitmapPainter` y `androidx.compose.ui.platform.LocalContext`.
+
 **Comprueba que…**
 
 - al hacer la foto de un animal sale «**Foto guardada: foto_1.jpg, 4 KB**» (el número y el tamaño dependen del animal y de la foto) y la foto se ve cuadrada;
 - al volver a la lista y entrar otra vez en ese animal, **y también después de cerrar la app**, la foto sigue ahí;
+- en la lista, la tarjeta de ese animal muestra la foto hecha, y las de los demás, su imagen de siempre;
 - el archivo está en el dispositivo: *View > Tool Windows > Device Explorer* → `data/data/com.example.centroacogida/files/foto_1.jpg`;
 - al enviar una solicitud **suena** el sonido una vez (sube el volumen del emulador con los botones de su barra);
 - en la lista, el texto «Adopción urgente» se desvanece y vuelve sin parar, y el resto de la tarjeta no se mueve;

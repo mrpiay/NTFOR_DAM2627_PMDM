@@ -27,6 +27,10 @@ import androidx.compose.animation.core.rememberInfiniteTransition
 import androidx.compose.animation.core.tween
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.draw.alpha
+import androidx.compose.runtime.remember
+import androidx.compose.ui.graphics.asImageBitmap
+import androidx.compose.ui.graphics.painter.BitmapPainter
+import androidx.compose.ui.platform.LocalContext
 import com.example.centroacogida.ui.theme.CentroAcogidaTheme
 
 // TarjetaAnimal.kt
@@ -46,8 +50,17 @@ fun TarjetaAnimal(
             modifier = Modifier.padding(12.dp),
             verticalAlignment = Alignment.CenterVertically
         ) {
+            // LocalContext.current: el Context de Android (la actividad) en la que se dibuja esta pantalla.
+            // Una función @Composable no lo recibe como parámetro; se lo pide a Compose así.
+            // cargarFoto lo necesita para saber dónde está la carpeta privada de la app (context.filesDir).
+            val context = LocalContext.current
+            // La foto hecha con la cámara, si el animal tiene; si no, su imagen de siempre.
+            // remember(animal.id): el archivo se lee una vez por tarjeta, no en cada redibujado
+            val foto = remember(animal.id) { cargarFoto(context, animal.id) }
+            val imagen = if (foto != null) BitmapPainter(foto.asImageBitmap())
+                         else painterResource(animal.imagen)
             Image(
-                painter = painterResource(animal.imagen),
+                painter = imagen,
                 contentDescription = animal.nombre,
                 contentScale = ContentScale.Crop,
                 modifier = Modifier
