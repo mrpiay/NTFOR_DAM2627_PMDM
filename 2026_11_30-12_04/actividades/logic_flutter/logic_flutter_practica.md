@@ -346,17 +346,13 @@ La pantalla guarda primero el circuito ella misma, con [`setState`](logic_flutte
   | Pieza | Qué dice |
   |---|---|
   | `flutter create` | Crea un proyecto nuevo, copiando la plantilla de Flutter |
-  | `--project-name puertas_logicas` | El nombre del paquete de Dart: es el que va en los `import` y en `pubspec.yaml` |
-  | `--org com.example` | El principio del identificador de la app en Android, que queda `com.example.puertas_logicas` |
+  | `--project-name puertas_logicas` | El nombre del **paquete**: el proyecto es un [paquete de Dart](logic_flutter_teoria.md#el-proyecto-también-es-un-paquete), y este es su nombre. Queda en la primera línea de `pubspec.yaml` (`name: puertas_logicas`), en los `import` de los archivos de `lib/` (`package:puertas_logicas/puerta.dart`) y en el identificador de la app. Solo admite minúsculas, cifras y `_` |
+  | `--org com.example` | La organización: el principio del identificador de la app en Android. Con el nombre del paquete detrás, queda `com.example.puertas_logicas`, que distingue la app de cualquier otra en el móvil |
   | `--platforms android,web` | Para qué sistemas se crea: Android y la web, la de Chrome. Van separados por una coma, **sin espacios** |
   | `puertas-logicas-flutter` | La carpeta que se crea, dentro de la carpeta en la que está la terminal |
 
 - **Las opciones empiezan por `--`** y van antes de la carpeta. Su orden entre ellas da igual ([la orden flutter](logic_flutter_teoria.md#la-terminal-y-la-orden-flutter)).
-- **El proyecto es un [paquete de Dart](logic_flutter_teoria.md#el-proyecto-también-es-un-paquete)**, y `puertas_logicas` es su nombre. Se queda en tres sitios:
-  - en la primera línea de `pubspec.yaml`: `name: puertas_logicas`;
-  - en los `import` que escribe VS Code para traer un archivo de `lib/`, como `import 'package:puertas_logicas/puerta.dart';`;
-  - en el identificador de la app en Android, detrás de la organización: `com.example.puertas_logicas`.
-- **La carpeta y el nombre del paquete no son iguales.** El nombre de un paquete solo admite minúsculas, cifras y `_`, así que es `puertas_logicas`; la carpeta es `puertas-logicas-flutter`, como el programa. Sin `--project-name`, Flutter tomaría el nombre de la carpeta, que lleva `-`, y no podría crear el proyecto.
+- **La carpeta y el nombre del paquete no son iguales.** El paquete es `puertas_logicas`, con `_`; la carpeta es `puertas-logicas-flutter`, como el programa. Sin `--project-name`, Flutter tomaría el nombre de la carpeta, que lleva `-`, y no podría crear el proyecto.
 - **Mientras la app está en marcha, basta con guardar**: el cambio llega solo al emulador (se ve en el paso 7). **Mayús + F5**, o el cuadrado rojo de la barra, para la app.
 - El código está en `lib/`. La plantilla trae un único archivo, `main.dart`, con una app de ejemplo: un contador.
 

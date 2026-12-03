@@ -59,8 +59,8 @@ Una **terminal** es una ventana donde se escriben órdenes. **`flutter`** es la 
 
 Al crear un proyecto se le dan opciones, que empiezan por `--`:
 
-- **`--project-name puertas_logicas`**: el nombre del paquete de Dart. Solo admite minúsculas, cifras y `_`.
-- **`--org com.example`**: el principio del identificador de la app en Android, que queda `com.example.puertas_logicas`.
+- **`--project-name puertas_logicas`**: el nombre del paquete de Dart que es el proyecto ([el proyecto también es un paquete](#el-proyecto-también-es-un-paquete)). Queda en `pubspec.yaml`, en los `import` y en el identificador de la app. Solo admite minúsculas, cifras y `_`.
+- **`--org com.example`**: la organización, el principio del identificador de la app en Android. Con el nombre del paquete detrás, queda `com.example.puertas_logicas`.
 - **`--platforms android,web`**: para qué sistemas se crea: Android y la web. Flutter también sirve para iOS o el escritorio.
 - Al final va el nombre de la **carpeta**, que puede llevar `-`: `puertas-logicas-flutter`.
 
