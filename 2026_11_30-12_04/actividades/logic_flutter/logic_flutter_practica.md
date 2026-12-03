@@ -312,31 +312,47 @@ La pantalla guarda primero el circuito ella misma, con [`setState`](logic_flutte
 
 ## Paso 0 · Crear el proyecto
 
-**Qué se quiere.** Un proyecto nuevo de Flutter, que se ejecute en el emulador.
+**Qué se quiere.** Un proyecto nuevo de Flutter, que se ejecute en el emulador y en Chrome.
 
-**Dónde.** En una [terminal](logic_flutter_teoria.md#la-terminal-y-la-orden-flutter), dentro de la carpeta donde se guardan los proyectos ([el proyecto y sus carpetas](logic_flutter_teoria.md#el-proyecto-y-sus-carpetas)).
+**Dónde.** En una [terminal](logic_flutter_teoria.md#la-terminal-y-la-orden-flutter), dentro de `C:\dam2627\pmdm`, la carpeta de los proyectos de PMDM.
 
 **Cómo.**
 
-1. Crea el proyecto:
+1. Abre una terminal en VS Code, con *Terminal > New Terminal*, y entra en la carpeta de los proyectos:
+
+   ```
+   cd C:\dam2627\pmdm
+   ```
+
+2. Crea el proyecto:
 
    ```
    flutter create --project-name puertas_logicas --org com.example --platforms android,web puertas-logicas-flutter
    ```
 
-2. Ábrelo en VS Code: *File > Open Folder* y la carpeta `puertas-logicas-flutter`.
-3. Elige el emulador como dispositivo:
+3. Ábrelo en VS Code: *File > Open Folder* y la carpeta `puertas-logicas-flutter`.
+4. Elige el emulador como dispositivo:
    - Abajo a la derecha, en la barra de estado, se ve el dispositivo elegido. Al pulsarlo se abre la lista: elige el emulador. Si está apagado, al elegirlo arranca.
    - Si no hay ninguno, se crea en el *Device Manager* de Android Studio ([el emulador](logic_flutter_teoria.md#el-emulador)).
    - También se puede elegir **Chrome**: la app se abre en una ventana del navegador, sin emulador ([Flutter en Chrome](logic_flutter_teoria.md#flutter-en-chrome)).
-4. Ejecuta la app con *Run > Start Debugging* (**F5**). La primera vez tarda: Flutter compila y la app se instala.
+5. Ejecuta la app con *Run > Start Debugging* (**F5**). La primera vez tarda: Flutter compila y la app se instala.
    - La app se ve en la ventana del emulador.
    - Arriba aparece una barra pequeña con los botones de la app en marcha: recargar, reiniciar y parar.
 
 **Lo importante.**
 
+- **La orden de crear, pieza a pieza**, de izquierda a derecha:
+
+  | Pieza | Qué dice |
+  |---|---|
+  | `flutter create` | Crea un proyecto nuevo, copiando la plantilla de Flutter |
+  | `--project-name puertas_logicas` | El nombre del paquete de Dart: es el que va en los `import` y en `pubspec.yaml` |
+  | `--org com.example` | El principio del identificador de la app en Android, que queda `com.example.puertas_logicas` |
+  | `--platforms android,web` | Para qué sistemas se crea: Android y la web, la de Chrome. Van separados por una coma, **sin espacios** |
+  | `puertas-logicas-flutter` | La carpeta que se crea, dentro de la carpeta en la que está la terminal |
+
+- **Las opciones empiezan por `--`** y van antes de la carpeta. Su orden entre ellas da igual ([la orden flutter](logic_flutter_teoria.md#la-terminal-y-la-orden-flutter)).
 - **La carpeta y el nombre del paquete no son iguales.** El nombre de un paquete de Dart solo admite minúsculas, cifras y `_`, así que es `puertas_logicas`; la carpeta es `puertas-logicas-flutter`, como el programa.
-- **`--org com.example`** forma el identificador de la app en Android, `com.example.puertas_logicas`, y **`--platforms android,web`** crea la parte de Android y la de la web, para probarla también en Chrome.
 - **Mientras la app está en marcha, basta con guardar**: el cambio llega solo al emulador (se ve en el paso 7). **Mayús + F5**, o el cuadrado rojo de la barra, para la app.
 - El código está en `lib/`. La plantilla trae un único archivo, `main.dart`, con una app de ejemplo: un contador.
 
