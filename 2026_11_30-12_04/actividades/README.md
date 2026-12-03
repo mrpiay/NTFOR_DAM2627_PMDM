@@ -41,3 +41,23 @@ El [simulacro](../../programacion/simulacro-P2-PMDM.md) tiene el tamaño y las r
 1. Contestar el [banco de preguntas sin las respuestas](../../programacion/banco-preguntas.md), unidad por unidad.
 2. Corregirlo con las [respuestas y su explicación](../../programacion/banco-preguntas-solucion.md).
 3. De cada fallo, leer el apartado de los apuntes que cita la explicación.
+
+## 5. Puertas lógicas
+
+**Puertas lógicas** es una calculadora de puertas lógicas. Tiene dos entradas, A y B, que valen 0 o 1, y una puerta que se elige deslizando: AND, OR, NOT o XOR. Abajo muestra la salida, 0 o 1, encendida o apagada, como un LED. Se puede [probar en el navegador](https://mrpiay.github.io/FPDAM/PMDM/1a-evaluacion/repaso/puertas-logicas/app/).
+
+La misma app está hecha dos veces, con los mismos archivos y los mismos pasos: en **Android**, con Kotlin y Jetpack Compose, y en **Flutter**, con Dart. En siete archivos reúne lo esencial de una app bien organizada: clases y `enum`, objetos que no cambian y se copian con un valor distinto, el estado de la pantalla, el ViewModel y cómo se conectan las capas, desde que se pulsa un panel hasta que cambia lo que se ve.
+
+| Versión | Práctica | Teoría | Proyecto inicial | Proyecto terminado |
+|---|---|---|---|---|
+| Android | [logic_android_practica.md](logic_android/logic_android_practica.md) | [logic_android_teoria.md](logic_android/logic_android_teoria.md) | [puertas-logicas-android-inicio.zip](logic_android/puertas-logicas-android-inicio.zip) | [puertas-logicas-android.zip](logic_android/puertas-logicas-android.zip) |
+| Flutter | [logic_flutter_practica.md](logic_flutter/logic_flutter_practica.md) | [logic_flutter_teoria.md](logic_flutter/logic_flutter_teoria.md) | [puertas-logicas-flutter-inicio.zip](logic_flutter/puertas-logicas-flutter-inicio.zip) | [puertas-logicas-flutter.zip](logic_flutter/puertas-logicas-flutter.zip) |
+
+La práctica explica qué hace la app, sus capas y cómo se conectan, y da los pasos para construirla desde cero. La teoría explica todo lo que aparece en la práctica, en orden. El proyecto inicial tiene todos los archivos y las firmas de cada pieza, sin el código de dentro: cada hueco lleva el paso de la práctica que lo rellena.
+
+1. Probar la app en el navegador.
+2. Leer la primera parte de la práctica: qué hace la app, sus capas y cómo se conectan.
+3. Construir la app desde el proyecto inicial, siguiendo los pasos de la práctica en orden, y consultar la teoría cuando la práctica enlaza a ella.
+4. Comparar el resultado con el proyecto terminado.
+
+Las dos versiones se pueden hacer por separado. Al hacer las dos, cada pieza de una tiene su equivalente en la otra: `enum class` y `enum`, `copy` y `copyWith`, `HorizontalPager` y `PageView`, y `StateFlow` y `ChangeNotifier`.
