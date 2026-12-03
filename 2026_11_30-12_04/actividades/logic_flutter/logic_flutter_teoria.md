@@ -61,7 +61,7 @@ Al crear un proyecto se le dan opciones, que empiezan por `--`:
 
 - **`--project-name puertas_logicas`**: el nombre del paquete de Dart. Solo admite minúsculas, cifras y `_`.
 - **`--org com.example`**: el principio del identificador de la app en Android, que queda `com.example.puertas_logicas`.
-- **`--platforms android`**: para qué sistemas se crea. Flutter también sirve para iOS, la web o el escritorio.
+- **`--platforms android,web`**: para qué sistemas se crea: Android y la web. Flutter también sirve para iOS o el escritorio.
 - Al final va el nombre de la **carpeta**, que puede llevar `-`: `puertas-logicas-flutter`.
 
 ### El proyecto y sus carpetas
@@ -71,6 +71,7 @@ Al crear un proyecto se le dan opciones, que empiezan por `--`:
 | `lib/` | El código de la app, en archivos `.dart`. La app empieza en `lib/main.dart` |
 | `pubspec.yaml` | La configuración del proyecto: su nombre y sus paquetes |
 | `android/` | Un proyecto de Android que hace de envoltorio: arranca Flutter y le deja toda la pantalla ([Flutter en Android](#5-flutter-en-android)). Casi nunca se toca |
+| `web/` | La parte de la web: la página `index.html` en la que se carga la app en el navegador. No se toca |
 | `android/app/src/main/AndroidManifest.xml` | El manifiesto: describe la app ante Android. Su `android:label` es el nombre que se ve debajo del icono |
 | `test/` | Pruebas automáticas. La plantilla trae una del contador de ejemplo |
 | `build/` | Lo que genera la compilación, como el APK. Se crea solo |
@@ -115,6 +116,14 @@ El emulador se maneja como un móvil, con el ratón:
 - **Deslizar** es arrastrar con el botón pulsado.
 - **Para girarlo**, se usan los botones de girar de su barra.
 - **Para desinstalar una app**, se mantiene pulsado su icono y se elige *App info* y luego **Uninstall**.
+
+### Flutter en Chrome
+
+Si el proyecto tiene la parte de la web (la carpeta `web/`), en la lista de dispositivos de la barra de estado sale **Chrome**. Al elegirlo y ejecutar con **F5**, la app se abre en una ventana de Chrome, sin emulador: es la forma más rápida de probarla en el ordenador.
+
+- Es la misma app, con el mismo código: lo que cambia es dónde se dibuja.
+- En el ordenador no hay dedo: se pulsa con el ratón. Para que lo que se desliza se arrastre también con el ratón hace falta `scrollBehavior` ([arrastrar con el ratón](#scrollbehavior-arrastrar-con-el-ratón)).
+- El giro de pantalla, el APK y todo lo de [Flutter en Android](#5-flutter-en-android) se prueban en el emulador o en el móvil.
 
 ### La recarga en caliente
 
@@ -880,6 +889,26 @@ late final PageController carrusel = PageController(
 - **`initialPage`**: la página en la que empieza.
 - **`viewportFraction`**: cuánto del ancho ocupa cada página. Con `0.4`, el 40 %, y se ven trozos de las vecinas.
 - Tiene que durar entre una reconstrucción y la siguiente, así que se guarda en el estado de un `StatefulWidget`, y se libera en su `dispose`: `carrusel.dispose()`.
+
+### ScrollBehavior: arrastrar con el ratón
+
+Flutter, de serie, deja arrastrar lo que se desliza (un `PageView`, una lista) con el dedo, el lápiz y el touchpad, pero **no con el ratón**: en el ordenador, la rueda o la barra de desplazamiento hacen ese trabajo. En un carrusel sin barra, como el de las puertas, en Chrome no habría forma cómoda de cambiar de página.
+
+Se cambia para toda la app en el `MaterialApp`, con `scrollBehavior`:
+
+```dart
+MaterialApp(
+  scrollBehavior: const MaterialScrollBehavior().copyWith(
+    dragDevices: PointerDeviceKind.values.toSet(),
+  ),
+  home: const PantallaPuertas(),
+)
+```
+
+- **`MaterialScrollBehavior`** es el comportamiento de serie, y **`copyWith`** lo copia con un cambio, como el [`copyWith`](#copias-copywith) de `Circuito`.
+- **`dragDevices`** es el conjunto de dispositivos con los que se puede arrastrar. `PointerDeviceKind.values` es la lista de todos (dedo, ratón, lápiz, touchpad…), y **`toSet()`** la convierte en conjunto.
+- **El `const` pasa de `MaterialApp` a la pantalla**: `copyWith` crea el objeto al ejecutarse, así que `MaterialApp` ya no puede ser `const`.
+- En el móvil no cambia nada: con el dedo ya se arrastraba.
 
 ---
 

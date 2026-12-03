@@ -6,6 +6,7 @@ Semana de repaso, sin actividad guiada nueva. El viernes 4 es el examen parcial 
 |---|---|
 | Martes 1 | [1. Terminar las actividades guiadas](#1-terminar-las-actividades-guiadas) y [2. ValoraPMDM y Flutter](#2-valorapmdm-y-flutter) |
 | Miércoles 2 | [3. El simulacro](#3-el-simulacro) y [4. El banco de preguntas](#4-el-banco-de-preguntas) |
+| Jueves 3 | [5. Puertas lógicas](#5-puertas-lógicas) |
 | Viernes 4 (13:00 y 13:50) | Examen parcial **P2** |
 
 ## 1. Terminar las actividades guiadas
@@ -44,18 +45,18 @@ El [simulacro](../../programacion/simulacro-P2-PMDM.md) tiene el tamaño y las r
 
 ## 5. Puertas lógicas
 
-**Puertas lógicas** es una calculadora de puertas lógicas. Tiene dos entradas, A y B, que valen 0 o 1, y una puerta que se elige deslizando: AND, OR, NOT o XOR. Abajo muestra la salida, 0 o 1, encendida o apagada, como un LED. Se puede [probar en el navegador](https://mrpiay.github.io/FPDAM/PMDM/1a-evaluacion/repaso/puertas-logicas/app/).
+**Puertas lógicas** es una calculadora de puertas lógicas. Tiene dos entradas, A y B, que valen 0 o 1, y una puerta que se elige deslizando: AND, OR, NOT o XOR. Abajo muestra la salida, 0 o 1, encendida o apagada, como un LED.
 
 La misma app está hecha dos veces, con los mismos archivos y los mismos pasos: en **Android**, con Kotlin y Jetpack Compose, y en **Flutter**, con Dart. En siete archivos reúne lo esencial de una app bien organizada: clases y `enum`, objetos que no cambian y se copian con un valor distinto, el estado de la pantalla, el ViewModel y cómo se conectan las capas, desde que se pulsa un panel hasta que cambia lo que se ve.
 
 | Versión | Práctica | Teoría | Proyecto inicial | Proyecto terminado |
 |---|---|---|---|---|
-| Android | [logic_android_practica.md](logic_android/logic_android_practica.md) | [logic_android_teoria.md](logic_android/logic_android_teoria.md) | [puertas-logicas-android-inicio.zip](logic_android/puertas-logicas-android-inicio.zip) | [puertas-logicas-android.zip](logic_android/puertas-logicas-android.zip) |
-| Flutter | [logic_flutter_practica.md](logic_flutter/logic_flutter_practica.md) | [logic_flutter_teoria.md](logic_flutter/logic_flutter_teoria.md) | [puertas-logicas-flutter-inicio.zip](logic_flutter/puertas-logicas-flutter-inicio.zip) | [puertas-logicas-flutter.zip](logic_flutter/puertas-logicas-flutter.zip) |
+| Android | [logic_android_practica.md](logic_android/logic_android_practica.md) | [logic_android_teoria.md](logic_android/logic_android_teoria.md) | [puertas-logicas-android-inicio.zip](logic_android/puertas-logicas-android-inicio.zip) | [puertas-logicas-android-final.zip](logic_android/puertas-logicas-android-final.zip) |
+| Flutter | [logic_flutter_practica.md](logic_flutter/logic_flutter_practica.md) | [logic_flutter_teoria.md](logic_flutter/logic_flutter_teoria.md) | [puertas-logicas-flutter-inicio.zip](logic_flutter/puertas-logicas-flutter-inicio.zip) | [puertas-logicas-flutter-final.zip](logic_flutter/puertas-logicas-flutter-final.zip) |
 
 La práctica explica qué hace la app, sus capas y cómo se conectan, y da los pasos para construirla desde cero. La teoría explica todo lo que aparece en la práctica, en orden. El proyecto inicial tiene todos los archivos y las firmas de cada pieza, sin el código de dentro: cada hueco lleva el paso de la práctica que lo rellena.
 
-1. Probar la app en el navegador.
+1. Descomprimir el [proyecto terminado de Flutter](logic_flutter/puertas-logicas-flutter-final.zip), abrir su carpeta en VS Code con *File > Open Folder*, elegir **Chrome** como dispositivo en la barra de estado, abajo a la derecha, y ejecutarlo con *Run > Start Debugging* (F5). Se prueba la app: se pulsa A o B para cambiar entre 0 y 1, y se deslizan los nombres de las puertas para elegir una.
 2. Leer la primera parte de la práctica: qué hace la app, sus capas y cómo se conectan.
 3. Construir la app desde el proyecto inicial, siguiendo los pasos de la práctica en orden, y consultar la teoría cuando la práctica enlaza a ella.
 4. Comparar el resultado con el proyecto terminado.

@@ -963,7 +963,7 @@ Las piezas, el marco, el carrusel y los pesos no cambian. **Cambia quién guarda
 
 ## Los archivos del proyecto
 
-El proyecto terminado está en [`puertas-logicas-android.zip`](puertas-logicas-android.zip). Para abrirlo, descomprímelo y, en Android Studio, elige *File > Open* y la carpeta `puertas-logicas-android`.
+El proyecto terminado está en [`puertas-logicas-android-final.zip`](puertas-logicas-android-final.zip). Para abrirlo, descomprímelo y, en Android Studio, elige *File > Open* y la carpeta `puertas-logicas-android`.
 
 | Archivo | Capa | Paso | Qué contiene |
 |---|---|---|---|

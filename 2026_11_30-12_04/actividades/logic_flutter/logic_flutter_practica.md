@@ -321,13 +321,14 @@ La pantalla guarda primero el circuito ella misma, con [`setState`](logic_flutte
 1. Crea el proyecto:
 
    ```
-   flutter create --project-name puertas_logicas --org com.example --platforms android puertas-logicas-flutter
+   flutter create --project-name puertas_logicas --org com.example --platforms android,web puertas-logicas-flutter
    ```
 
 2. Ábrelo en VS Code: *File > Open Folder* y la carpeta `puertas-logicas-flutter`.
 3. Elige el emulador como dispositivo:
    - Abajo a la derecha, en la barra de estado, se ve el dispositivo elegido. Al pulsarlo se abre la lista: elige el emulador. Si está apagado, al elegirlo arranca.
    - Si no hay ninguno, se crea en el *Device Manager* de Android Studio ([el emulador](logic_flutter_teoria.md#el-emulador)).
+   - También se puede elegir **Chrome**: la app se abre en una ventana del navegador, sin emulador ([Flutter en Chrome](logic_flutter_teoria.md#flutter-en-chrome)).
 4. Ejecuta la app con *Run > Start Debugging* (**F5**). La primera vez tarda: Flutter compila y la app se instala.
    - La app se ve en la ventana del emulador.
    - Arriba aparece una barra pequeña con los botones de la app en marcha: recargar, reiniciar y parar.
@@ -335,7 +336,7 @@ La pantalla guarda primero el circuito ella misma, con [`setState`](logic_flutte
 **Lo importante.**
 
 - **La carpeta y el nombre del paquete no son iguales.** El nombre de un paquete de Dart solo admite minúsculas, cifras y `_`, así que es `puertas_logicas`; la carpeta es `puertas-logicas-flutter`, como el programa.
-- **`--org com.example`** forma el identificador de la app en Android, `com.example.puertas_logicas`, y **`--platforms android`** crea solo la parte de Android.
+- **`--org com.example`** forma el identificador de la app en Android, `com.example.puertas_logicas`, y **`--platforms android,web`** crea la parte de Android y la de la web, para probarla también en Chrome.
 - **Mientras la app está en marcha, basta con guardar**: el cambio llega solo al emulador (se ve en el paso 7). **Mayús + F5**, o el cuadrado rojo de la barra, para la app.
 - El código está en `lib/`. La plantilla trae un único archivo, `main.dart`, con una app de ejemplo: un contador.
 
@@ -682,10 +683,14 @@ class SelectorPuerta extends StatelessWidget {
 ```dart
 void main() {
   runApp(
-    const MaterialApp(
+    MaterialApp(
       title: 'puertas-logicas-flutter',
       debugShowCheckedModeBanner: false,
-      home: PantallaPuertas(),
+      // En el ordenador, el carrusel también se arrastra con el ratón (por ejemplo, en Chrome)
+      scrollBehavior: const MaterialScrollBehavior().copyWith(
+        dragDevices: PointerDeviceKind.values.toSet(),
+      ),
+      home: const PantallaPuertas(),
     ),
   );
 }
@@ -704,6 +709,8 @@ void main() {
 - **[`Scaffold`](logic_flutter_teoria.md#scaffold-y-safearea)** es el armazón de la pantalla, con el fondo del tema, y **[`SafeArea`](logic_flutter_teoria.md#scaffold-y-safearea)** aparta el contenido de la barra de estado y de la de navegación. **`Padding`** deja 16 de margen alrededor.
 - **`pantallaPuertasPreview`** dibuja la pantalla entera, con `size: Size(360, 640)`: el tamaño de un móvil, en píxeles lógicos.
 - **`main`** es lo primero que se ejecuta. `runApp` arranca la app con un [`MaterialApp`](logic_flutter_teoria.md#material-3-y-materialapp), que le da el tema de Material 3, y `home` es la pantalla que se ve. `debugShowCheckedModeBanner: false` quita la etiqueta «DEBUG» de la esquina.
+- **`scrollBehavior`** dice con qué se puede arrastrar lo que se desliza, como el carrusel de las puertas. Flutter, de serie, deja arrastrar con el dedo y con el touchpad, pero **no con el ratón**. `PointerDeviceKind.values.toSet()` son todos los dispositivos, ratón incluido: así, en Chrome, el carrusel se arrastra con el ratón igual que con el dedo en el móvil ([arrastrar con el ratón](logic_flutter_teoria.md#scrollbehavior-arrastrar-con-el-ratón)).
+- **El `const` va en `PantallaPuertas()` y no en `MaterialApp`**: `copyWith` crea el objeto al ejecutarse, así que `MaterialApp` ya no puede ser constante.
 
 **Comprueba que…** con `pantalla_puertas.dart` abierto, el panel **Flutter Widget Preview** muestra cuatro paneles grises, uno debajo de otro: «Título», «Entradas», «AND» y «Resultado». El título ocupa la mitad que los demás.
 
@@ -1062,6 +1069,10 @@ void main() {
     MaterialApp(
       title: 'puertas-logicas-flutter',
       debugShowCheckedModeBanner: false,
+      // En el ordenador, el carrusel también se arrastra con el ratón (por ejemplo, en Chrome)
+      scrollBehavior: const MaterialScrollBehavior().copyWith(
+        dragDevices: PointerDeviceKind.values.toSet(),
+      ),
       home: PantallaPuertas(viewModel: viewModel),
     ),
   );
@@ -1159,7 +1170,7 @@ Las piezas, el marco, el carrusel y los `Expanded` no cambian. **Cambia quién g
 
 ## Los archivos del proyecto
 
-El proyecto terminado está en [`puertas-logicas-flutter.zip`](puertas-logicas-flutter.zip). Para abrirlo, descomprímelo, abre la carpeta `puertas-logicas-flutter` en VS Code y ejecuta `flutter pub get` en la terminal, o abre `pubspec.yaml` y guárdalo.
+El proyecto terminado está en [`puertas-logicas-flutter-final.zip`](puertas-logicas-flutter-final.zip). Para abrirlo, descomprímelo, abre la carpeta `puertas-logicas-flutter` en VS Code y ejecuta `flutter pub get` en la terminal, o abre `pubspec.yaml` y guárdalo.
 
 | Archivo | Capa | Paso | Qué contiene |
 |---|---|---|---|
