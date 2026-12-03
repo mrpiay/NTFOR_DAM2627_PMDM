@@ -106,6 +106,19 @@ dependencies:
 
 Al cambiar `pubspec.yaml`, se ejecuta `flutter pub get`; VS Code lo hace solo al guardarlo.
 
+#### El proyecto también es un paquete
+
+Cada proyecto de Flutter es, a su vez, un paquete, y su nombre es la primera línea de `pubspec.yaml`:
+
+```yaml
+name: puertas_logicas
+```
+
+- **Se elige al crearlo**, con `--project-name`, y no se cambia después: está escrito en varios archivos.
+- **Solo admite minúsculas, cifras y `_`**: `puertas_logicas` sí; `puertas-logicas` o `PuertasLogicas`, no. Por eso puede no coincidir con el nombre de la carpeta.
+- **Con él se importa cualquier archivo de `lib/`**: `import 'package:puertas_logicas/puerta.dart';` es lo mismo que `import 'puerta.dart';` desde otro archivo de `lib/`. VS Code a veces escribe la primera forma.
+- **Forma el identificador de la app en Android**, detrás de la organización (`--org`): `com.example.puertas_logicas`. Ese identificador distingue la app de cualquier otra en el móvil.
+
 ### El emulador
 
 Un **AVD** (*Android Virtual Device*) es un móvil Android simulado en el ordenador. Se crea con el *Device Manager* de Android Studio y se arranca desde la barra de estado de VS Code.
