@@ -51,8 +51,8 @@ La misma app está hecha dos veces, con los mismos archivos y los mismos pasos: 
 
 | Versión | Práctica | Teoría | Proyecto inicial | Proyecto terminado |
 |---|---|---|---|---|
-| Android | [logic_android_practica.md](logic_android/logic_android_practica.md) | [logic_android_teoria.md](logic_android/logic_android_teoria.md) | [puertas-logicas-android-inicio.zip](logic_android/puertas-logicas-android-inicio.zip) | [puertas-logicas-android-final.zip](logic_android/puertas-logicas-android-final.zip) |
-| Flutter | [logic_flutter_practica.md](logic_flutter/logic_flutter_practica.md) | [logic_flutter_teoria.md](logic_flutter/logic_flutter_teoria.md) | [puertas-logicas-flutter-inicio.zip](logic_flutter/puertas-logicas-flutter-inicio.zip) | [puertas-logicas-flutter-final.zip](logic_flutter/puertas-logicas-flutter-final.zip) |
+| Android | [logic_android_practica.md](logic_android/logic_android_practica.md) | [logic_android_teoria.md](logic_android/logic_android_teoria.md) | [puertas-logicas-android-inicial.zip](logic_android/puertas-logicas-android-inicial.zip) | [puertas-logicas-android-final.zip](logic_android/puertas-logicas-android-final.zip) |
+| Flutter | [logic_flutter_practica.md](logic_flutter/logic_flutter_practica.md) | [logic_flutter_teoria.md](logic_flutter/logic_flutter_teoria.md) | [puertas-logicas-flutter-inicial.zip](logic_flutter/puertas-logicas-flutter-inicial.zip) | [puertas-logicas-flutter-final.zip](logic_flutter/puertas-logicas-flutter-final.zip) |
 
 La práctica explica qué hace la app, sus capas y cómo se conectan, y da los pasos para construirla desde cero. La teoría explica todo lo que aparece en la práctica, en orden. El proyecto inicial tiene todos los archivos y las firmas de cada pieza, sin el código de dentro: cada hueco lleva el paso de la práctica que lo rellena.
 

@@ -1186,7 +1186,7 @@ Las piezas, el marco, el carrusel y los `Expanded` no cambian. **Cambia quién g
 
 ## Los archivos del proyecto
 
-El proyecto terminado está en [`puertas-logicas-flutter-final.zip`](puertas-logicas-flutter-final.zip). Para abrirlo, descomprímelo, abre la carpeta `puertas-logicas-flutter` en VS Code y ejecuta `flutter pub get` en la terminal, o abre `pubspec.yaml` y guárdalo.
+El proyecto terminado está en [`puertas-logicas-flutter-final.zip`](puertas-logicas-flutter-final.zip). Para abrirlo, descomprímelo, abre la carpeta `puertas-logicas-flutter-final` en VS Code y ejecuta `flutter pub get` en la terminal, o abre `pubspec.yaml` y guárdalo.
 
 | Archivo | Capa | Paso | Qué contiene |
 |---|---|---|---|
