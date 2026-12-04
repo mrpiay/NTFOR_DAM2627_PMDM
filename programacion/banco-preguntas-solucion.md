@@ -1,245 +1,124 @@
 # PMDM · Preguntas de práctica de la 1ª evaluación
 
-Sesenta y seis preguntas para practicar, con la respuesta correcta marcada y una explicación de cada una. Al final de cada explicación, entre paréntesis, dónde repasarlo. Tienen las mismas reglas que el examen y no tienen duración; el [simulacro](simulacro-P2-PMDM.md) tiene el tamaño del examen.
+Setenta y dos preguntas para practicar, con la respuesta correcta marcada y una explicación de cada una. Las 25 primeras son las del examen parcial (P2); las demás son del mismo tipo, ordenadas por proyectos. Tienen las mismas reglas que el examen y no tienen duración.
 
 - **Verdadero o falso** (1 punto): se marca V o F. Cada acierto suma 1 punto, cada error resta 0,5 y una pregunta en blanco vale 0. Los errores solo restan dentro de esta parte, que nunca baja de 0: no quitan puntos de unir pares.
 - **Unir pares** (1 punto): cada elemento de la izquierda va con uno de la derecha. La derecha tiene una opción de más, que no va con ninguno. Cada pareja bien unida vale 0,25, y las mal unidas no restan.
-
-Algunas preguntas usan el código de otra y lo dicen con su número.
+- Las preguntas son de los tres proyectos guiados: **Centro de acogida** (Android, con Kotlin y Compose), **Hola Flutter** y **ValoraDart**. El título de cada pregunta dice de qué proyecto es, y el texto, de qué archivo.
+- En las de verdadero o falso, lo que se marca es si la **Afirmación** es verdadera o falsa.
 
 ---
 
-## UD1 · Tecnologías y entornos de desarrollo para dispositivos móviles
+## El examen parcial (P2)
 
-### Limitaciones, configuraciones, perfiles y estructura de una app
+### 1. Centro de acogida · Los archivos del proyecto
 
-**1.** Une cada carpeta de recursos con lo que Android elige con ella.
+Une cada archivo del proyecto con lo que contiene.
 
-| | Carpeta | | Qué hay en ella |
+| | Archivo | | Qué contiene |
 |---|---|---|---|
-| 1 | `values-es` | a | Los colores del modo oscuro |
-| 2 | `values-night` | b | El icono de la app |
-| 3 | `drawable-xxhdpi` | c | Los textos en español |
-| 4 | `mipmap` | d | Las imágenes para pantallas de mucha densidad |
-| | | e | Los permisos que pide la app |
+| 1 | `SolicitudDao.kt` | a | La `data class` con los datos de un animal: id, nombre, especie, edad… |
+| 2 | `Animal.kt` | b | Los textos de la app, para poder traducirlos |
+| 3 | `AcogidaViewModel.kt` | c | Las consultas a la base de datos de Room: guardar una solicitud y leerlas todas |
+| 4 | `DatosAnimales.kt` | d | La lista de animales que trae la propia app |
+| | | e | El estado de la lista y del formulario, y las funciones que lo cambian |
 
-1 → **c** &nbsp;&nbsp;&nbsp; 2 → **a** &nbsp;&nbsp;&nbsp; 3 → **d** &nbsp;&nbsp;&nbsp; 4 → **b**
+1 → **c** &nbsp;&nbsp;&nbsp; 2 → **a** &nbsp;&nbsp;&nbsp; 3 → **e** &nbsp;&nbsp;&nbsp; 4 → **d**
 
-*Por qué:* Las carpetas con sufijo son **recursos alternativos**: hay varias versiones del mismo recurso y Android elige sola la que corresponde al dispositivo, sin que el código haga nada. `values-es` tiene los textos en español; `values-night`, los colores del modo oscuro; `drawable-xxhdpi`, las imágenes para pantallas de mucha densidad. Los iconos de la app van en `mipmap`. La e no tiene pareja: los permisos se declaran en el **manifiesto** (`AndroidManifest.xml`), que no es una carpeta de recursos. *(Apuntes de la UD1, apartados 5 y 7.)*
+*Por qué:* Cada archivo tiene un trabajo. `Animal.kt` dice **qué es un animal**; `DatosAnimales.kt` trae **la lista inicial**, la que se ve sin Internet; `AcogidaViewModel.kt` guarda **el estado** y tiene las funciones que lo cambian (`cambiarBusqueda`, `enviarSolicitud`…); y `SolicitudDao.kt` tiene **las consultas de Room**, `insertar` y `todas`. La b no va con ninguno: el sitio de los textos que se traducen es `res/values/strings.xml`, que no es un archivo de Kotlin.
 
-**2.** Los textos se dan en sp (*scale-independent pixels*) y no en dp (*density-independent pixels*) porque los sp, además de medir lo mismo a la vista en cualquier pantalla, crecen o encogen con el tamaño de letra que la persona elige en los ajustes del móvil.
+### 2. Centro de acogida · Un animal y su copia
 
-**V** ☒ &nbsp;&nbsp;&nbsp; **F** ☐
+En `Animal.kt` (aquí, sin la imagen ni la descripción):
 
-*Por qué:* Las pantallas tienen densidades distintas (píxeles por pulgada), y un tamaño en píxeles se vería grande en una y diminuto en otra. Los **dp** miden lo mismo a la vista en cualquier pantalla: Android los convierte en más o menos píxeles según la densidad. Los **sp** hacen lo mismo y, además, crecen o encogen con el tamaño de letra que la persona elige en los ajustes, por accesibilidad. Por eso los tamaños van en dp y los textos en sp. *(Apuntes de la UD1, apartado 7.)*
-
-**3.** Al girar el móvil, la actividad pasa por `onPause` y `onStop`, pero no se destruye: después vuelve directamente a `onStart` y `onResume`.
-
-**V** ☐ &nbsp;&nbsp;&nbsp; **F** ☒
-
-*Por qué:* Al girar, la pantalla se vuelve a crear: la actividad **se destruye** y se crea otra. En Logcat, con el filtro `tag:Ciclo`, sale `onPause`, `onStop`, `onDestroy` y otra vez `onCreate`, `onStart`, `onResume`. Lo que se confunde es pensar que la actividad solo se pausa: si fuera así, el interruptor guardado con `remember` no se perdería. Se pierde porque vive dentro de la actividad destruida; el ViewModel, en cambio, sobrevive al giro. *(Apuntes de la UD1, apartado 6; proyecto, paso 4.)*
-
-**4.** Como un móvil tiene menos memoria que un ordenador, el sistema puede cerrar una app que está en segundo plano para liberar memoria.
-
-**V** ☒ &nbsp;&nbsp;&nbsp; **F** ☐
-
-*Por qué:* Un móvil tiene menos memoria y procesador que un ordenador, y el sistema puede cerrar las apps que no están a la vista para liberar memoria. Las demás limitaciones: la **batería** (evitar trabajo innecesario en segundo plano), la **pantalla** pequeña y de muchos tamaños, la **red**, que puede ser lenta, cara o no estar, la **interacción** con el dedo y con interrupciones, y la **fragmentación**, con miles de modelos y versiones de Android a la vez. *(Apuntes de la UD1, apartado 1.)*
-
-### Entorno, modificar una app y emuladores
-
-**5.** Las bibliotecas de Compose (`ui`, `material3`, los iconos) se escriben sin versión en `app/build.gradle.kts` porque la versión la pone el Compose BOM (*Bill of Materials*, lista de materiales): `platform(libs.androidx.compose.bom)`.
-
-**V** ☒ &nbsp;&nbsp;&nbsp; **F** ☐
-
-*Por qué:* El **BOM** es una lista de versiones de las bibliotecas de Compose que funcionan bien juntas. Se escribe una vez, `implementation(platform(libs.androidx.compose.bom))`, y las bibliotecas de Compose se escriben sin versión: la toman del BOM. Así no hay que ajustarlas una a una ni se mezclan versiones incompatibles. Las bibliotecas que no son de Compose, como Navigation, Room o Retrofit, sí llevan su versión en `libs.versions.toml`. *(Apuntes de la UD1, apartado 4; cuestionario C1, pregunta 2.)*
-
-**6.** Une cada archivo o herramienta con lo que hace.
-
-| | Archivo o herramienta | | Qué hace |
-|---|---|---|---|
-| 1 | `gradle/libs.versions.toml` | a | Lee los archivos de Gradle, descarga las dependencias que faltan y prepara el proyecto con ellas |
-| 2 | `app/build.gradle.kts` | b | Da un nombre a cada biblioteca y a su versión: es el catálogo de versiones |
-| 3 | *Sync Now* | c | Crea los emuladores (AVD, *Android Virtual Device*) |
-| 4 | *Device Manager* | d | Dice qué bibliotecas usa la app, en `dependencies { }` |
-| | | e | Muestra los mensajes que escribe la app mientras funciona |
-
-1 → **b** &nbsp;&nbsp;&nbsp; 2 → **d** &nbsp;&nbsp;&nbsp; 3 → **a** &nbsp;&nbsp;&nbsp; 4 → **c**
-
-*Por qué:* Gradle construye la app y descarga las bibliotecas. En `gradle/libs.versions.toml` se da un nombre a cada biblioteca y a su versión (`[versions]` y `[libraries]`); en `app/build.gradle.kts` se dice cuáles usa la app, con esos nombres: `implementation(libs.androidx.navigation.compose)`. Después de cambiarlos, *Sync Now* descarga lo que falta; sin él, las clases nuevas salen en rojo. Los emuladores se crean en el *Device Manager*. La e es **Logcat**. *(Apuntes de la UD1, apartado 4; cuestionario C1, pregunta 1.)*
-
-**7.** En `MainActivity`, con `private val TAG = "Ciclo"`, el filtro `tag:Ciclo` de Logcat muestra solo los errores de la app (`FATAL EXCEPTION`).
-
-**V** ☐ &nbsp;&nbsp;&nbsp; **F** ☒
-
-*Por qué:* `Log.d(TAG, "onStart")` escribe un mensaje de **depuración** con la etiqueta `TAG`, que en `MainActivity` vale `"Ciclo"`. El filtro `tag:Ciclo` deja ver solo los mensajes con esa etiqueta, sean del nivel que sean, entre los muchos que escribe el sistema. Lo que se confunde es la **etiqueta** (para filtrar) con el **nivel** (`d`, `e`…): el filtro no deja solo los errores, sino todo lo escrito con esa etiqueta. *(Apuntes de la UD1, apartado 4; cuestionario C1, pregunta 4.)*
-
-### Tecnologías de desarrollo: nativas y multiplataforma (Flutter)
-
-**8.** En Flutter, la interfaz la dibuja el propio motor de Flutter, y no los controles de Android o de iOS. Por eso una app se ve igual en todos los sistemas.
-
-**V** ☒ &nbsp;&nbsp;&nbsp; **F** ☐
-
-*Por qué:* Flutter no usa los controles de Android ni los de iOS: dibuja los suyos con su propio motor gráfico. Por eso la app se ve igual en todos los sistemas. Lo contrario es React Native, que usa los controles nativos de cada sistema. Y en Android nativo, con Compose, quien dibuja es Android. *(Apuntes de la semana del 16 al 20, UD1 multiplataforma, apartados 1 y 2; guía de Hola Flutter, apartado 1.)*
-
-**9.** Une cada pieza de una app de Flutter con lo que hace lo mismo en Android nativo.
-
-| | Flutter | | Android nativo |
-|---|---|---|---|
-| 1 | `Navigator.pushNamed(context, '/nota')` | a | `Modifier.clickable` |
-| 2 | `ListView.builder` con `ListTile` | b | `navigate("nota/5")`, de Navigation Compose |
-| 3 | `pubspec.yaml`, con paquetes de pub.dev | c | `LazyColumn` con `items` |
-| 4 | `InkWell(onTap: …)` | d | Gradle y `libs.versions.toml` |
-| | | e | Room |
-
-1 → **b** &nbsp;&nbsp;&nbsp; 2 → **c** &nbsp;&nbsp;&nbsp; 3 → **d** &nbsp;&nbsp;&nbsp; 4 → **a**
-
-*Por qué:* Son las mismas ideas con otros nombres. `Navigator.pushNamed` pone encima de la pila la pantalla de esa ruta, como `navigate` en Navigation Compose, y `Navigator.pop` vuelve, como `popBackStack()`. `ListView.builder` crea cada fila cuando hace falta, como `LazyColumn`. Las librerías se apuntan en `pubspec.yaml`, desde pub.dev, como en Gradle con `libs.versions.toml`. `InkWell(onTap: …)` hace que algo responda al toque, como `Modifier.clickable`. La e no tiene pareja: ValoraFlutter no guarda nada en el móvil (haría falta un paquete como `sqflite`), y sin conexión avisa. *(Guía de ValoraFlutter, apartado 7.)*
-
-**10.** Este código de Dart escribe `3` y `3`, como en Kotlin.
-
-```dart
-print(7 / 2);
-print(7 ~/ 2);
+```kotlin
+data class Animal(
+    val id: Int,
+    val nombre: String,
+    val especie: String,
+    val edad: Int,
+    val urgente: Boolean
+)
 ```
 
-**V** ☐ &nbsp;&nbsp;&nbsp; **F** ☒
+**Afirmación:** como todas las propiedades son `val`, a un `Animal` ya creado no se le puede cambiar la edad. Para tener el mismo animal con otra edad, se crea una copia con `copy(edad = 4)`.
 
-*Por qué:* En Dart, `/` **siempre** da un `double`, aunque los dos números sean enteros: `7 / 2` es `3.5`. La división entera tiene su propio operador, `~/`: `7 ~/ 2` es `3`. En Kotlin y en Java es al revés: dos enteros dan una división entera, y `7 / 2` es `3`; para tener decimales hace falta `7.0 / 2` o `7.toDouble() / 2`. Por eso ValoraDart calcula la media con `suma / total`, sin convertir nada. *(kotlin-dart-java.md, apartado 1.)*
+**V** ☒ &nbsp;&nbsp;&nbsp; **F** ☐
 
-**11.** Con el *hot reload*, al guardar un cambio en el código, la app vuelve a empezar y el contador vuelve a 0.
+*Por qué:* `val` es una propiedad de **solo lectura**: no se puede reasignar después de crear el objeto. `copy`, que tienen todas las `data class`, crea **otro** objeto igual, salvo lo que se le pasa (`edad = 4`); el original no cambia. Es lo que hace el ViewModel con el estado: `it.copy(textoBusqueda = texto)`.
 
-**V** ☐ &nbsp;&nbsp;&nbsp; **F** ☒
+### 3. Centro de acogida · El interruptor de urgentes
 
-*Por qué:* Hay dos formas de ver un cambio sin compilar de nuevo. El *hot reload* (tecla `r`) aplica el cambio a la app en marcha **sin perder el estado**: si el contador estaba en 4, sigue en 4. El *hot restart* (tecla `R`) vuelve a arrancar la app con el código nuevo y **pierde el estado**: el contador vuelve a 0. La pregunta describe el *hot restart*. *(Guía de Hola Flutter, apartado 5 y paso 7.)*
+En `AcogidaUiState.kt`, la lista que se dibuja es `animalesVisibles`:
 
-**12.** En una pantalla de Flutter que descarga datos de internet, la descarga empieza en `initState`, y no en `build`, porque `initState` se ejecuta una sola vez y `build`, cada vez que hay que redibujar la pantalla.
+```kotlin
+val animalesVisibles: List<Animal>
+    get() = animales
+        .filter { !soloUrgentes || it.urgente }
+        .filter { it.nombre.contains(textoBusqueda.trim(), ignoreCase = true) }
+```
 
-```dart
-@override
-void initState() {
-  super.initState();
-  _carga = cargarEvaluaciones();
+- `soloUrgentes: Boolean` es el interruptor «Adopciones urgentes» de la pantalla de la lista.
+- `urgente: Boolean` es una propiedad de cada `Animal`.
+
+**Afirmación:** el primer `filter` deja pasar los mismos animales que este:
+
+```kotlin
+.filter { animal ->
+    if (soloUrgentes) animal.urgente
+    else true
 }
 ```
 
 **V** ☒ &nbsp;&nbsp;&nbsp; **F** ☐
 
-*Por qué:* En un `StatefulWidget`, `initState` se ejecuta **una sola vez**, al crear el estado, y `build`, cada vez que hay que dibujar el widget (al girar, al cambiar de pestaña, tras un `setState`…). Si la descarga se creara en `build`, empezaría otra en cada redibujado. Por eso el `Future` se guarda en el estado (`_carga`) y el `FutureBuilder` lo espera. El botón de recargar hace `setState(() { _carga = cargarEvaluaciones(); })`: cambia el estado, se vuelve a ejecutar `build` y el `FutureBuilder` espera la descarga nueva. *(Guía de ValoraFlutter, apartados 2.2 y 2.5, y paso 6.)*
+*Por qué:* Los dos filtros hacen lo mismo. Con el interruptor apagado, pasan todos los animales. Con el interruptor activado, pasan solo los urgentes. `!soloUrgentes || it.urgente` se lee: «el interruptor está apagado, o el animal es urgente». En el segundo, `animal ->` le pone nombre al animal que se está mirando, `animal`; sin la flecha, se llama `it`, como en el primero.
 
-## UD2 · Desarrollo de aplicaciones móviles e interfaces de usuario
+### 4. Centro de acogida · El buscador
 
-### Kotlin y Compose: estructura de clases e interfaz
-
-**13.** `Animal` es una `data class` con los datos `id`, `nombre`, `especie`, `edad`, `imagen` y `urgente`. Este código escribe `4 y 4` en Logcat: `copy` cambia también el animal original.
+El mismo código de la pregunta 3, en `AcogidaUiState.kt`. La segunda línea con `filter` es la del buscador:
 
 ```kotlin
-val toby = Animal(1, "Toby", "Perro", 3, R.drawable.ic_launcher_foreground, urgente = true)
-val copia = toby.copy(edad = 4)
-Log.d("Pregunta", "${toby.edad} y ${copia.edad}")
+.filter { it.nombre.contains(textoBusqueda.trim(), ignoreCase = true) }
 ```
 
-**V** ☐ &nbsp;&nbsp;&nbsp; **F** ☒
+- `textoBusqueda: String` es lo que se escribe en «Buscar por nombre».
+- En la lista están Luna, Misi, Toby, Nala, Rocky, Coco, Kira y Simba, y el interruptor de urgentes está apagado.
 
-*Por qué:* `toby.copy(edad = 4)` crea **otro** `Animal` con los mismos datos y la edad cambiada; `toby` no se toca, porque sus propiedades son `val`. Escribe `3 y 4`. Lo que se suele confundir es pensar que `copy` modifica el original: en el proyecto, por eso el estado se cambia con `_uiState.update { it.copy(…) }`, que crea un estado nuevo en lugar de modificar el que hay. *(Apuntes de la UD2, apartado 1; cuestionario C1, pregunta 9.)*
-
-**14.** `Animal` es una `data class` con los datos `id`, `nombre`, `especie`, `edad`, `imagen` y `urgente`. Este código escribe `Iguales: true, false`.
-
-```kotlin
-val toby = Animal(1, "Toby", "Perro", 3, R.drawable.ic_launcher_foreground, urgente = true)
-val copia = toby.copy(edad = 4)
-Log.d("Pregunta", "Iguales: ${toby == toby.copy()}, ${toby == copia}")
-```
+**Afirmación:** al escribir «na », con un espacio al final, en la lista salen Luna y Nala.
 
 **V** ☒ &nbsp;&nbsp;&nbsp; **F** ☐
 
-*Por qué:* En una `data class`, `==` compara los **datos**, no si es el mismo objeto. `toby.copy()` sin argumentos tiene todos los datos iguales, así que `toby == toby.copy()` es `true`. `copia` tiene la edad 4, y `toby == copia` es `false`. Si `copia` se creara con `copy(edad = 3)`, sería igual a `toby` y saldría `true, true`. *(Apuntes de la UD2, apartado 1; cuestionario C1, pregunta 9.)*
+*Por qué:* Pasan tres cosas. `trim()` quita el espacio del final, y se busca «na». `contains` busca el texto **en cualquier parte** del nombre, no solo al principio: Luna lo tiene al final. Y `ignoreCase = true` no distingue mayúsculas de minúsculas: Nala empieza por «Na». Ningún otro nombre tiene «na».
 
-**15.** Este código escribe `id 7: Desconocido`, y la app no se cierra.
+### 5. Centro de acogida · Quién cambia el estado
+
+En `AcogidaViewModel.kt`:
 
 ```kotlin
-val animales = listOf(
-    Animal(1, "Toby", "Perro", 3, R.drawable.ic_launcher_foreground, urgente = true),
-    Animal(2, "Nube", "Gato", 1, R.drawable.ic_launcher_foreground, urgente = false),
-    Animal(3, "Coco", "Perro", 4, R.drawable.ic_launcher_foreground, urgente = true)
-)
-val buscado: Animal? = animales.find { it.id == 7 }
-Log.d("Pregunta", "id 7: ${buscado?.nombre ?: "Desconocido"}")
+private val _uiState = MutableStateFlow(AcogidaUiState())
+val uiState: StateFlow<AcogidaUiState> = _uiState.asStateFlow()
+
+fun cambiarBusqueda(texto: String) {
+    _uiState.update { it.copy(textoBusqueda = texto) }
+}
 ```
 
-**V** ☒ &nbsp;&nbsp;&nbsp; **F** ☐
-
-*Por qué:* `find { it.id == 7 }` busca el primer animal con id 7. Como no hay ninguno, devuelve `null`, y por eso `buscado` es `Animal?`. Con `null`, la llamada segura `?.nombre` da `null` en lugar de fallar, y el operador Elvis `?:` da el valor de la derecha, `"Desconocido"`. Con `find { it.id == 2 }` encontraría a Nube y escribiría `id 2: Nube`: el `?:` solo actúa si lo de la izquierda es `null`. *(Apuntes de la UD2, apartado 1; cuestionario C1, pregunta 10.)*
-
-**16.** Con la lista de la pregunta 15, `animales.filter { it.urgente }` devuelve el primer animal urgente, Toby, de tipo `Animal?`.
+**Afirmación:** la pantalla de la lista puede cambiar el texto de búsqueda escribiendo directamente en `uiState`, porque es público.
 
 **V** ☐ &nbsp;&nbsp;&nbsp; **F** ☒
 
-*Por qué:* `filter` y `find` se confunden mucho. `filter { it.urgente }` devuelve una **lista** con **todos** los que cumplen la condición, de tipo `List<Animal>`: aquí, Toby y Coco. Si no cumple ninguno, da una lista vacía, no `null`. `find` devuelve **el primero** que la cumple, o `null` si no hay ninguno, de tipo `Animal?`. *(Apuntes de la UD2, apartado 1, tabla «Compara».)*
+*Por qué:* `uiState` es público, pero es un `StateFlow`, que **solo se puede leer**. El que se puede cambiar es `_uiState`, un `MutableStateFlow`, y es `private`: solo lo cambia el ViewModel. La pantalla **lee** el estado y, cuando se escribe en el buscador, **llama** a `cambiarBusqueda`, que hace el cambio. Es el **flujo unidireccional**: el estado baja a la pantalla y los eventos suben al ViewModel.
 
-**17.** En `UiState`, `animalesVisibles` es una propiedad calculada con `get()`: cada vez que se lee, da los animales de `animales` que pasan el filtro (con `soloUrgentes = true`, solo los urgentes). Este código escribe `1 y 1`: al activar el filtro, Nube se borra de la lista de animales.
+### 6. Centro de acogida · Ir al detalle de un animal
 
-```kotlin
-val estado = UiState(
-    animales = listOf(
-        Animal(1, "Toby", "Perro", 3, R.drawable.ic_launcher_foreground, urgente = true),
-        Animal(2, "Nube", "Gato", 1, R.drawable.ic_launcher_foreground, urgente = false)
-    )
-)
-val urgente = estado.copy(soloUrgentes = true)
-Log.d("Pregunta", "${urgente.animales.size} y ${urgente.animalesVisibles.size}")
-```
-
-**V** ☐ &nbsp;&nbsp;&nbsp; **F** ☒
-
-*Por qué:* `estado.copy(soloUrgentes = true)` solo cambia el filtro: la lista `animales` sigue con Toby y Nube, así que `urgente.animales.size` es 2. `animalesVisibles` no se guarda: es una propiedad calculada (`get()`) que, cada vez que se lee, filtra `animales` según `soloUrgentes` y el texto de búsqueda; con el filtro activado, solo queda Toby. Escribe `2 y 1`. Filtrar no borra animales: al desactivar el interruptor vuelven a verse todos. *(Cuestionario C1, pregunta 13; `UiState.kt`.)*
-
-**18.** Un ViewModel tiene dos variables para el estado de la lista. Así solo el ViewModel puede cambiar el estado, y las pantallas leen `uiState`, de solo lectura, con `collectAsState()`.
+En `AcogidaApp.kt`, al pulsar una tarjeta de la lista:
 
 ```kotlin
-private val _uiState = MutableStateFlow(UiState())
-val uiState: StateFlow<UiState> = _uiState.asStateFlow()
+onAnimalClick = { animal -> navController.navigate("detalle/${animal.id}") }
 ```
 
-**V** ☒ &nbsp;&nbsp;&nbsp; **F** ☐
-
-*Por qué:* `_uiState` es un `MutableStateFlow`: se puede cambiar, pero es **privado**, y solo el ViewModel lo toca, con `_uiState.update { it.copy(…) }`. `uiState` es la misma información como `StateFlow` **público y de solo lectura** (`asStateFlow()`). `MiApp` lo lee con `collectAsState()` y Compose recompone cada vez que cambia. Así ninguna pantalla puede cambiar el estado por su cuenta: tiene que pedírselo al ViewModel con una función. *(Apuntes de la UD2, apartado 4; cuestionario C1, pregunta 12.)*
-
-**19.** Une cada forma de guardar un dato con lo que aguanta.
-
-| | Dónde se guarda | | Qué aguanta |
-|---|---|---|---|
-| 1 | `remember` | a | Sigue ahí al cerrar y volver a abrir la app |
-| 2 | `rememberSaveable` | b | Sobrevive a la recomposición, pero se pierde al girar el móvil |
-| 3 | ViewModel | c | Sobrevive también al giro: es el estado de un composable que no debe perderse |
-| 4 | Room | d | Sobrevive al giro y guarda el estado de la pantalla y su lógica, pero se pierde al cerrar la app |
-| | | e | No es observable: cambiarlo no actualiza la pantalla |
-
-1 → **b** &nbsp;&nbsp;&nbsp; 2 → **c** &nbsp;&nbsp;&nbsp; 3 → **d** &nbsp;&nbsp;&nbsp; 4 → **a**
-
-*Por qué:* Cada forma aguanta más que la anterior. `remember` conserva el valor entre recomposiciones, pero vive dentro de la actividad y se pierde al girar. `rememberSaveable` lo conserva también al girar. El **ViewModel** sobrevive al giro y guarda el estado de la pantalla y su lógica, pero está en memoria y se pierde al cerrar la app. **Room** lo guarda en un archivo del móvil (`acogida.db`), que sigue ahí al cerrar y volver a abrir la app. Por eso las solicitudes siguen y el interruptor «Adopciones urgentes» no. La e es un `var` normal, sin `mutableStateOf`: no es observable y vuelve a su valor inicial en cada recomposición. *(Apuntes de la UD2, apartado 3; cuestionario C2, pregunta 19.)*
-
-**20.** Con esta firma, `PantallaLista` recibe el ViewModel y el `navController`, y con ellos cambia el filtro y abre el detalle de un animal.
-
-```kotlin
-@Composable
-fun PantallaLista(
-    uiState: UiState,
-    onCambiarUrgentes: (Boolean) -> Unit,
-    onAnimalClick: (Animal) -> Unit
-)
-```
-
-**V** ☐ &nbsp;&nbsp;&nbsp; **F** ☒
-
-*Por qué:* Es el **flujo unidireccional de datos**: el estado **baja** (del ViewModel a las pantallas) y los eventos **suben** (las pantallas avisan con lambdas). `PantallaLista` recibe `uiState` y lambdas como `onCambiarUrgentes` y `onAnimalClick`; no conoce el ViewModel ni el `navController`. Es `MiApp` quien conecta cada lambda: `onCambiarUrgentes = viewModel::cambiarSoloUrgentes` y `onAnimalClick = { animal -> navController.navigate("detalle/${animal.id}") }`. Así la pantalla se puede previsualizar y probar por separado, pasándole un estado cualquiera. *(Apuntes de la UD2, apartado 4; cuestionario C1, pregunta 14.)*
-
-**21.** Desde la lista, cuya ruta es `lista`, se abre el detalle de un animal y, desde el detalle, el formulario de solicitud. En la pila de navegación están la lista, el detalle y la solicitud. Con `popBackStack("lista", inclusive = false)` se quitan las pantallas que hay encima de la lista y se vuelve a ella.
-
-**V** ☒ &nbsp;&nbsp;&nbsp; **F** ☐
-
-*Por qué:* El `NavController` guarda las pantallas en una **pila**: abajo la lista, encima el detalle de Nube y arriba la solicitud. `popBackStack("lista", inclusive = false)` quita todas las que hay encima de la lista y deja la lista, porque `inclusive = false` quiere decir «sin incluirla». Es lo que hace el botón «Volver a la lista». En cambio, `popBackStack()` sin argumentos solo quita la de arriba, como la flecha de volver o el botón Atrás: volvería al detalle de Nube. *(Apuntes de la UD2, apartado 5; cuestionario C1, pregunta 16.)*
-
-**22.** `buscarAnimal(id)` devuelve `animales.find { it.id == id }`, y el parámetro `animal` de `PantallaDetalle` es de tipo `Animal?`. Con este destino, si se navega a `detalle/99` y no hay ningún animal con ese id, la app se cierra.
+Y la ruta del detalle:
 
 ```kotlin
 composable(
@@ -247,56 +126,444 @@ composable(
     arguments = listOf(navArgument("animalId") { type = NavType.IntType })
 ) { entrada ->
     val id = entrada.arguments?.getInt("animalId") ?: -1
-    PantallaDetalle(
-        animal = viewModel.buscarAnimal(id),
-        onVolver = { navController.popBackStack() },
-        onSolicitar = { … }
-    )
+    PantallaDetalle(animal = viewModel.buscarAnimal(id), …)
 }
 ```
+
+**Afirmación:** al pulsar la tarjeta de Toby, que tiene `id = 3`, este código, sin `arguments`, hace lo mismo que el de arriba: `id` vale 3 y la pantalla de detalle recibe a Toby.
+
+```kotlin
+composable("detalle/{animalId}") { entrada ->
+    val id = entrada.arguments?.getString("animalId")?.toInt() ?: -1
+    PantallaDetalle(animal = viewModel.buscarAnimal(id), …)
+}
+```
+
+**V** ☒ &nbsp;&nbsp;&nbsp; **F** ☐
+
+*Por qué:* Al pulsar la tarjeta, la app va a `detalle/3`, y el 3 ocupa el hueco `{animalId}`. Sin `arguments`, el 3 llega como texto, `"3"`: se lee con `getString` y `toInt()` lo convierte en número. Con `arguments`, la conversión la hace `NavType.IntType`, y se lee ya como número con `getInt`. En los dos casos, `buscarAnimal` recibe el número 3 y devuelve a Toby.
+
+### 7. Centro de acogida · Lo que se ve en la lista
+
+Une cada elemento de Compose de `PantallaLista.kt` con lo que se ve en la pantalla de la lista.
+
+| | Elemento | | Lo que se ve |
+|---|---|---|---|
+| 1 | `LazyVerticalGrid` | a | Una barra que se mueve mientras se carga la lista |
+| 2 | `Switch` | b | El interruptor «Adopciones urgentes» |
+| 3 | `OutlinedTextField` | c | Las tarjetas de los animales, en una o más columnas, según el ancho |
+| 4 | `LinearProgressIndicator` | d | El cuadro «Buscar por nombre» |
+| | | e | Una barra abajo, con botones para ir a cada pantalla |
+
+1 → **c** &nbsp;&nbsp;&nbsp; 2 → **b** &nbsp;&nbsp;&nbsp; 3 → **d** &nbsp;&nbsp;&nbsp; 4 → **a**
+
+*Por qué:* `LazyVerticalGrid` dibuja la **cuadrícula** de tarjetas, con tantas columnas como quepan, y solo las que se ven. `Switch` es un **interruptor** de dos posiciones; `OutlinedTextField`, un **cuadro de texto** con borde; y `LinearProgressIndicator`, la **barra de progreso**, que solo sale mientras `cargando` es `true`. La e no va con ninguno: la app no tiene barra de navegación abajo, sino botones arriba («Mis solicitudes») y la flecha para volver.
+
+### 8. Centro de acogida · Dónde se guarda la foto
+
+En `Multimedia.kt`:
+
+```kotlin
+// El archivo de la foto de un animal, en la carpeta privada de la app
+fun archivoFoto(context: Context, animalId: Int): File =
+    File(context.filesDir, "foto_$animalId.jpg")
+```
+
+- Luna tiene `id = 1`.
+
+**Afirmación:** la foto de Luna se guarda en la galería del móvil, como `foto_1.jpg`, y se ve desde la app de fotos.
 
 **V** ☐ &nbsp;&nbsp;&nbsp; **F** ☒
 
-*Por qué:* La ruta `"detalle/{animalId}"` recoge el número de, por ejemplo, `"detalle/99"` en el argumento `animalId`, de tipo `Int`, y `getInt("animalId")` lo lee (si no lo hay, `-1`). `buscarAnimal(99)` usa `find`, que devuelve `null` si no hay ningún animal con ese id. Como `PantallaDetalle` recibe un `Animal?`, el compilador obliga a tratar el `null`: muestra «Animal no encontrado» en la barra y «No se ha encontrado el animal.», y la app no se cierra. *(Apuntes de la UD2, apartado 5; cuestionario C1, pregunta 15.)*
+*Por qué:* `context.filesDir` es la **carpeta privada de la app**: solo la app la ve, y la galería no. Ahí se guarda `foto_1.jpg`, y de ahí la vuelve a leer `cargarFoto`. Si se desinstala la app, la foto se borra con ella.
 
-**23.** En un móvil en vertical, de unos 400 dp de ancho, esta cuadrícula muestra una columna; en una tableta, dos o tres. No hace falta ningún `if`.
+### 9. Centro de acogida · Las solicitudes en Room
 
-```kotlin
-LazyVerticalGrid(
-    columns = GridCells.Adaptive(minSize = 320.dp),
-    horizontalArrangement = Arrangement.spacedBy(8.dp),
-    verticalArrangement = Arrangement.spacedBy(8.dp)
-) {
-    items(uiState.animalesVisibles, key = { it.id }) { animal ->
-        TarjetaAnimal(animal = animal, onClick = { onAnimalClick(animal) })
-    }
-}
-```
-
-**V** ☒ &nbsp;&nbsp;&nbsp; **F** ☐
-
-*Por qué:* `GridCells.Adaptive(minSize = 320.dp)` mete tantas columnas como quepan en el ancho disponible, con al menos 320 dp cada una. Un móvil en vertical tiene unos 400 dp: cabe una. Una tableta tiene más del doble: caben dos o tres, según la orientación. No hace falta ningún `if`, porque la cuadrícula calcula las columnas con el ancho que tiene en cada momento, también al girar. *(Proyecto, paso 8; cuestionario C2, pregunta 2.)*
-
-**24.** En `items(uiState.animalesVisibles, key = { it.id })`, si dos animales tienen el mismo id, la app se cierra.
-
-**V** ☒ &nbsp;&nbsp;&nbsp; **F** ☐
-
-*Por qué:* `key = { it.id }` identifica cada elemento de la lista por su id. Así, cuando la lista cambia (al filtrar o buscar), Compose sabe qué tarjeta es cada una y no las confunde. Por eso las claves tienen que ser **únicas**: si dos animales tienen el mismo id, la app se cierra. `LazyColumn` y `LazyVerticalGrid` solo dibujan lo que se ve. *(Apuntes de la UD2, apartado 2; cuestionario C1, pregunta 11.)*
-
-**25.** En `FormularioUiState`, `esValido` es `true` si el nombre no está vacío, el correo tiene algo, una `@`, algo, un punto y algo, el teléfono tiene exactamente 9 cifras y se aceptan las condiciones. Con este estado del formulario, `form.esValido` vale `true`.
+En `Solicitud.kt`:
 
 ```kotlin
-val form = FormularioUiState(
-    nombre = "Ana", email = "ana@correo.es",
-    telefono = "612345678", aceptaCondiciones = true
+@Entity(tableName = "solicitudes")
+data class Solicitud(
+    @PrimaryKey(autoGenerate = true) val id: Int = 0,
+    val animalId: Int,
+    val animalNombre: String,
+    val nombre: String,
+    val email: String,
+    val telefono: String,
+    val fecha: Long = System.currentTimeMillis()
 )
 ```
 
+**Afirmación:** cada `Solicitud` es una fila de la tabla `solicitudes`, y al guardarla Room le da un `id` nuevo, aunque en el ViewModel se cree sin escribir el `id`.
+
 **V** ☒ &nbsp;&nbsp;&nbsp; **F** ☐
 
-*Por qué:* `FormularioUiState` calcula cada error con un `get()`: `errorNombre` es `null` si el nombre no está vacío; `errorEmail`, si el correo cumple la expresión regular (algo, una `@`, algo, un punto y algo); `errorTelefono`, si tiene exactamente 9 cifras; `errorCondiciones`, si se aceptan. `esValido` solo es `true` si los cuatro son `null`, y aquí lo son. Con `ana@correo`, sin punto después de la `@`, el correo no sería válido; y sin `aceptaCondiciones = true`, que por defecto es `false`, tampoco. *(Apuntes de la UD2, apartado 6; cuestionario C1, pregunta 17.)*
+*Por qué:* `@Entity` convierte la clase en una **tabla**, y cada objeto que se guarda es una **fila**. `@PrimaryKey(autoGenerate = true)` hace que el `id` lo ponga **Room**, uno distinto cada vez: por eso tiene el valor por defecto `0` y en `enviarSolicitud` no se escribe.
 
-**26.** En el ViewModel está esta función. Con el formulario vacío, se llama a `cambiarTelefono("612")` y después a `cambiarTelefono("612a")`. Al final, el teléfono del formulario es `612a`.
+### 10. Centro de acogida · Mis solicitudes
+
+En `AcogidaViewModel.kt`, al enviar una solicitud válida:
+
+```kotlin
+viewModelScope.launch {
+    dao.insertar(Solicitud(animalId = animal.id, animalNombre = animal.nombre,
+        nombre = f.nombre, email = f.email, telefono = f.telefono))
+}
+```
+
+Y la pantalla «Mis solicitudes» las lee con esta consulta, en `SolicitudDao.kt`:
+
+```kotlin
+@Query("SELECT * FROM solicitudes ORDER BY fecha DESC")
+fun todas(): Flow<List<Solicitud>>
+```
+
+**Afirmación:** las solicitudes de «Mis solicitudes» se borran al cerrar la app y volver a abrirla.
+
+**V** ☐ &nbsp;&nbsp;&nbsp; **F** ☒
+
+*Por qué:* Se guardan con **Room**, en una base de datos SQLite que es un archivo dentro de la app, `acogida.db`. Siguen ahí al cerrarla, al apagar el móvil y al volver a abrirla. Solo se pierden al desinstalar la app o al borrar sus datos.
+
+### 11. Centro de acogida · Sin Internet
+
+En `AcogidaUiState.kt`, la lista empieza con los animales que trae la app:
+
+```kotlin
+val animales: List<Animal> = DatosAnimales.animales,
+```
+
+Y en `AcogidaViewModel.kt`, al abrir la app se pide la lista a Internet:
+
+```kotlin
+try {
+    val lista = Red.servicio.animales()
+    _uiState.update { it.copy(animales = lista, aviso = "Lista actualizada: ${lista.size} animales") }
+} catch (e: Exception) {
+    _uiState.update { it.copy(aviso = "No se ha podido actualizar la lista: se muestran los animales guardados en la app") }
+}
+```
+
+**Afirmación:** si se abre la app sin conexión a Internet, la lista de animales sale vacía.
+
+**V** ☐ &nbsp;&nbsp;&nbsp; **F** ☒
+
+*Por qué:* Sin conexión, `Red.servicio.animales()` lanza una excepción y se ejecuta el `catch`, que **solo cambia el aviso**: `animales` sigue con su valor inicial, los ocho animales de `DatosAnimales`. La app no se cierra y la lista no se queda vacía.
+
+### 12. Hola Flutter · Las piezas del contador
+
+Une cada pieza del código de `lib/main.dart` con lo que es.
+
+| | Pieza | | Qué es |
+|---|---|---|---|
+| 1 | `setState` | a | Avisa a Flutter de que el estado ha cambiado, para que vuelva a ejecutar `build` y redibuje |
+| 2 | `MyApp` | b | El número del contador: el estado de la pantalla |
+| 3 | `Scaffold` | c | La estructura de la pantalla: la barra de arriba, el contenido y el botón flotante |
+| 4 | `_counter` | d | El widget raíz, sin estado: el título, los colores y la pantalla de inicio |
+| | | e | El archivo con las librerías que usa el proyecto |
+
+1 → **a** &nbsp;&nbsp;&nbsp; 2 → **d** &nbsp;&nbsp;&nbsp; 3 → **c** &nbsp;&nbsp;&nbsp; 4 → **b**
+
+*Por qué:* `MyApp` es un `StatelessWidget` que monta la app con `MaterialApp`. `_counter` es un `int` de `_MyHomePageState`: el dato que cambia. `setState` lo cambia **y avisa**, y `Scaffold` es el armazón de una pantalla de Material, como en Compose. La e no va con ninguno: es `pubspec.yaml`, que no es una pieza de `main.dart`.
+
+### 13. Hola Flutter · Sin setState
+
+En `lib/main.dart`, en `_MyHomePageState`:
+
+```dart
+int _counter = 0;
+
+void _incrementCounter() {
+  setState(() {
+    _counter++;
+  });
+}
+```
+
+**Afirmación:** si se quitara `setState` y quedara solo `_counter++;`, el número aumentaría, pero la pantalla seguiría mostrando el de antes.
+
+**V** ☒ &nbsp;&nbsp;&nbsp; **F** ☐
+
+*Por qué:* `_counter++` cambia el número **en memoria**. Lo que hace que se vea es `setState`: avisa a Flutter, que vuelve a ejecutar `build` y redibuja con el valor nuevo. Sin el aviso, `build` no se vuelve a ejecutar y la pantalla no cambia.
+
+### 14. Hola Flutter · El hot reload
+
+Con el contador en marcha en el emulador:
+
+1. Se pulsa **+** cuatro veces: el número está en **4**.
+2. En `lib/main.dart`, se cambia `'Flutter Demo Home Page'` por `'Ejemplo de aplicación Flutter'`.
+3. Se guarda con **Ctrl + S**, y se hace el *hot reload*.
+
+**Afirmación:** el título cambia en el emulador, y el número vuelve a 0.
+
+**V** ☐ &nbsp;&nbsp;&nbsp; **F** ☒
+
+*Por qué:* El *hot reload* aplica el código nuevo a la app que ya está en marcha **sin perder el estado**: el título cambia y el número sigue en **4**. El que vuelve a empezar desde `main`, y pone el número a 0, es el *hot restart*.
+
+### 15. Hola Flutter · El botón +
+
+En `lib/main.dart`, el botón flotante:
+
+```dart
+floatingActionButton: FloatingActionButton(
+  onPressed: _incrementCounter,
+  tooltip: 'Increment',
+  child: const Icon(Icons.add),
+),
+```
+
+- `_incrementCounter` es la función `void _incrementCounter()` de la pregunta 13.
+
+**Afirmación:** `_incrementCounter` va sin paréntesis porque se pasa la función al botón, para que la llame cada vez que se pulse.
+
+**V** ☒ &nbsp;&nbsp;&nbsp; **F** ☐
+
+*Por qué:* Sin paréntesis, `_incrementCounter` es **la función**, y el botón la guarda para llamarla al pulsarlo. Con paréntesis, `_incrementCounter()` se llamaría al construir la pantalla, y al botón le llegaría su resultado, que es nada (`void`).
+
+### 16. Hola Flutter · Y en el iPhone
+
+El contador se ha ejecutado en el emulador de Android y en Chrome, desde un ordenador con Windows. Para iOS existe la orden:
+
+```powershell
+flutter create --platforms ios .
+```
+
+**Afirmación:** desde ese ordenador con Windows, con esa orden y `flutter run`, se compila y se prueba la app de iOS.
+
+**V** ☐ &nbsp;&nbsp;&nbsp; **F** ☒
+
+*Por qué:* `flutter create --platforms ios .` crea la carpeta `ios`, y el código de `lib` es el mismo. Pero para **compilar** una app de iOS hace falta un **Mac con Xcode**: Apple no permite hacerlo en Windows ni en Linux.
+
+### 17. Hola Flutter · La cinta DEBUG
+
+Al ejecutar el contador con **Run**, en la esquina de arriba a la derecha sale una cinta con la palabra **DEBUG**.
+
+**Afirmación:** la cinta sale porque **Run** compila la app en modo *debug*, y no sale en la versión final, la que genera `flutter build apk`.
+
+**V** ☒ &nbsp;&nbsp;&nbsp; **F** ☐
+
+*Por qué:* La pone `MaterialApp` cuando la app está compilada en **modo *debug***, la versión de prueba que lleva lo necesario para el *hot reload* y el depurador: es como la compilan **Run**, **Debug** y `flutter run`. La versión final, la de `flutter build apk` o `flutter build web`, no la lleva. También se puede quitar con `debugShowCheckedModeBanner: false`.
+
+### 18. Hola Flutter · El contenido de la pantalla
+
+En `lib/main.dart`, se cambia el contenido de la pantalla por este:
+
+```dart
+body: Center(
+  child: Row(
+    mainAxisAlignment: .center,
+    children: [
+      const Text('You have pushed the button this many times:'),
+      Text('$_counter', style: Theme.of(context).textTheme.headlineMedium),
+    ],
+  ),
+),
+```
+
+**Afirmación:** los dos textos salen uno al lado del otro.
+
+**V** ☒ &nbsp;&nbsp;&nbsp; **F** ☐
+
+*Por qué:* `Row` pone sus hijos (`children`) **uno al lado del otro**, en horizontal: a la izquierda el texto y a la derecha el número. El que los pone uno debajo de otro, como en el proyecto, es `Column`. En una `Row`, `mainAxisAlignment: .center` centra los hijos en horizontal.
+
+### 19. ValoraDart · Los archivos del proyecto
+
+Une cada archivo de ValoraDart con lo que contiene.
+
+| | Archivo | | Qué contiene |
+|---|---|---|---|
+| 1 | `bin/valora_dart.dart` | a | Las clases `Valoracion` y `Evaluacion`, con la media y el recuento: solo datos y cálculos |
+| 2 | `pubspec.yaml` | b | La descarga de cada archivo JSON, con el paquete `http` |
+| 3 | `lib/valoracion.dart` | c | El nombre del proyecto y las librerías que usa, como `http` |
+| 4 | `lib/servicio_valora.dart` | d | `main`, que descarga las tres evaluaciones y escribe el resumen de cada una |
+| | | e | El proyecto de Android en el que se mete el código al compilar |
+
+1 → **d** &nbsp;&nbsp;&nbsp; 2 → **c** &nbsp;&nbsp;&nbsp; 3 → **a** &nbsp;&nbsp;&nbsp; 4 → **b**
+
+*Por qué:* En un proyecto de Dart, `bin` guarda lo que se ejecuta, `main`, y `lib`, el código que se usa desde otros archivos. ValoraDart se reparte en tres archivos de código, uno por trabajo: los datos, la descarga y el programa. `pubspec.yaml` es la configuración: el nombre y las dependencias. La e no va con ninguno: ValoraDart es un programa de consola y no tiene carpeta `android`.
+
+### 20. ValoraDart · Crear una valoración
+
+En `lib/valoracion.dart`:
+
+```dart
+class Valoracion {
+  final int id;
+  final int nota;
+
+  Valoracion({required this.id, required this.nota});
+}
+```
+
+**Afirmación:** `Valoracion(4, 1)` crea una valoración con el id 4 y la nota 1.
+
+**V** ☐ &nbsp;&nbsp;&nbsp; **F** ☒
+
+*Por qué:* Las llaves `{ }` hacen que `id` y `nota` sean argumentos **con nombre**, y `required`, que sean obligatorios. Se escribe `Valoracion(id: 4, nota: 1)`; `Valoracion(4, 1)`, sin los nombres, no compila.
+
+### 21. ValoraDart · Un getter
+
+En `lib/valoracion.dart`, en la clase `Evaluacion`:
+
+```dart
+int get total => valoraciones.length;
+```
+
+**Afirmación:** `total` se usa con paréntesis, `evaluacion.total()`, porque es una función.
+
+**V** ☐ &nbsp;&nbsp;&nbsp; **F** ☒
+
+*Por qué:* Un **getter** (`get`) calcula su valor como un método, pero **se usa como una propiedad**, sin paréntesis: `evaluacion.total`, como en `'${evaluacion.total} valoraciones'`. Con paréntesis no compila.
+
+### 22. ValoraDart · Las notas con map y reduce
+
+En `lib/valoracion.dart`, en el getter `media` de la clase `Evaluacion`:
+
+```dart
+final suma = valoraciones.map((v) => v.nota).reduce((a, b) => a + b);
+```
+
+- `valoraciones` es una `List<Valoracion>`, y cada `Valoracion` tiene `final int nota;`.
+- La evaluación tiene tres valoraciones, con las notas 2, 5 y 4.
+
+**Afirmación:** `map` saca la nota de cada valoración, `(2, 5, 4)`, y `reduce` llama una sola vez a `(a, b) => a + b`, con las tres notas juntas, para sumarlas todas de golpe.
+
+**V** ☐ &nbsp;&nbsp;&nbsp; **F** ☒
+
+*Por qué:* `map` sí da `(2, 5, 4)`, pero `reduce` no suma todo junto: junta los elementos **de dos en dos**. La función `(a, b) => a + b` recibe solo dos números cada vez, y se llama **dos veces**: primero 2 + 5 = 7, y después 7 + 4 = 11. Por eso `suma` vale 11.
+
+### 23. ValoraDart · La evaluación sin archivo
+
+En `lib/servicio_valora.dart`:
+
+```dart
+Future<List<Valoracion>?> descargar(int evaluacion) async {
+  final url = Uri.parse('${urlBase}valora$evaluacion.json');
+  final respuesta = await http.get(url);
+
+  if (respuesta.statusCode == 404) {
+    return null;
+  }
+  …
+```
+
+- En la carpeta de GitHub no hay archivo `valora3.json`: el servidor responde con el código 404.
+
+**Afirmación:** `descargar(3)` lanza una excepción, y el programa se cierra sin mostrar nada de la 3ª evaluación.
+
+**V** ☐ &nbsp;&nbsp;&nbsp; **F** ☒
+
+*Por qué:* Con el código **404**, `descargar` devuelve `null`, sin lanzar nada: que una evaluación aún no tenga archivo es normal. En `main`, `if (valoraciones == null)` escribe «Evaluación 3: sin archivo (404)», y el programa termina normalmente.
+
+### 24. ValoraDart · Esperar a la respuesta
+
+En `lib/servicio_valora.dart`, dentro de `descargar`, que es `async`:
+
+```dart
+final respuesta = await http.get(url);
+
+if (respuesta.statusCode == 404) {
+```
+
+**Afirmación:** sin `await`, `respuesta` sería un `Future`, todavía sin resolver, en lugar de la respuesta del servidor, y `respuesta.statusCode` no compilaría.
+
+**V** ☒ &nbsp;&nbsp;&nbsp; **F** ☐
+
+*Por qué:* `http.get` devuelve un `Future<Response>`: una respuesta que **llegará más adelante**. `await` espera a que llegue y da la respuesta. Sin él, `respuesta` es el `Future`, que no tiene `statusCode`, y el compilador lo marca como error.
+
+### 25. ValoraDart · El recuento de las notas
+
+En `lib/valoracion.dart`, en el getter `recuento`:
+
+```dart
+final veces = {5: 0, 4: 0, 3: 0, 2: 0, 1: 0};
+for (final valoracion in valoraciones) {
+  veces[valoracion.nota] = veces[valoracion.nota]! + 1;
+}
+```
+
+- `veces` es un `Map<int, int>`: cada nota, con las veces que se ha dado.
+
+**Afirmación:** leer de un mapa da un `int?`, porque la clave podría no estar; el `!` dice que aquí el valor no es `null`, y sin él no compilaría.
+
+**V** ☒ &nbsp;&nbsp;&nbsp; **F** ☐
+
+*Por qué:* Al leer `veces[clave]`, Dart no sabe si la clave está en el mapa, y da un `int?`. A un `int?` no se le puede sumar 1: no compila. El `!` dice que ahí **seguro que no es `null`**, y aquí es verdad, porque el mapa empieza con las cinco notas, de la 5 a la 1.
+
+## Más preguntas · Centro de acogida
+
+### 26. Centro de acogida · Las rutas de la navegación
+
+Une cada ruta del `NavHost` de `AcogidaApp.kt` con la pantalla que muestra.
+
+| | Ruta | | Pantalla |
+|---|---|---|---|
+| 1 | `"solicitud/{animalId}"` | a | La lista de animales, con el buscador y el interruptor de urgentes |
+| 2 | `"lista"` | b | La cámara del sistema, para hacer una foto del animal |
+| 3 | `"solicitudes"` | c | El formulario para pedir la adopción de un animal |
+| 4 | `"detalle/{animalId}"` | d | «Mis solicitudes»: las solicitudes enviadas |
+| | | e | Los datos de un animal, con el botón «Solicitar adopción» |
+
+1 → **c** &nbsp;&nbsp;&nbsp; 2 → **a** &nbsp;&nbsp;&nbsp; 3 → **d** &nbsp;&nbsp;&nbsp; 4 → **e**
+
+*Por qué:* Cada `composable(…)` del `NavHost` es una pantalla, con su ruta. `"lista"` es la primera (`startDestination = "lista"`). Las que necesitan saber de qué animal se trata llevan su id en la ruta: `"detalle/{animalId}"` y `"solicitud/{animalId}"`. La b no va con ninguna: la cámara no es una pantalla de la app, sino la del sistema, que se abre con `TakePicturePreview()`.
+
+### 27. Centro de acogida · Un animal que no está
+
+En `PantallaDetalle.kt`, que recibe `animal: Animal?`, la barra de arriba:
+
+```kotlin
+TopAppBar(
+    title = { Text(animal?.nombre ?: "Animal no encontrado") },
+    …
+)
+```
+
+- `animal` es lo que devuelve `buscarAnimal(id)`: el animal con ese id, o `null` si no hay ninguno.
+
+**Afirmación:** si `buscarAnimal` devuelve `null`, la barra de arriba dice «Animal no encontrado», y la app no se cierra.
+
+**V** ☒ &nbsp;&nbsp;&nbsp; **F** ☐
+
+*Por qué:* `animal?.nombre` da el nombre si hay animal, y `null` si no lo hay, sin fallar. `?:` (el operador Elvis) da lo de la derecha cuando lo de la izquierda es `null`: «Animal no encontrado». Como `animal` es `Animal?`, el compilador obliga a tener en cuenta ese caso.
+
+### 28. Centro de acogida · Año o años
+
+En `TarjetaAnimal.kt`:
+
+```kotlin
+val anios = if (animal.edad == 1) "año" else "años"
+Text("${animal.especie} · ${animal.edad} $anios")
+```
+
+- Misi es un gato con `edad = 1`.
+
+**Afirmación:** la tarjeta de Misi dice «Gato · 1 años».
+
+**V** ☐ &nbsp;&nbsp;&nbsp; **F** ☒
+
+*Por qué:* En Kotlin, `if` también da un valor: con `edad == 1`, `anios` vale `"año"`, y la tarjeta dice **«Gato · 1 año»**. Con cualquier otra edad, «años». Los `$` meten los valores dentro del texto.
+
+### 29. Centro de acogida · Los errores del formulario
+
+En `PantallaSolicitud.kt`, con `form: FormularioUiState`:
+
+```kotlin
+// Los errores solo se muestran después de pulsar «Enviar»
+val errorNombre = if (form.intentadoEnviar) form.errorNombre else null
+```
+
+- `intentadoEnviar: Boolean` empieza en `false`, y pasa a `true` al pulsar «Enviar».
+- `errorNombre: String?` es «Escribe tu nombre» si el nombre está vacío, y `null` si no.
+
+**Afirmación:** al abrir el formulario, con todo vacío, el campo del nombre ya sale en rojo con «Escribe tu nombre».
+
+**V** ☐ &nbsp;&nbsp;&nbsp; **F** ☒
+
+*Por qué:* Mientras `intentadoEnviar` es `false`, `errorNombre` vale `null` y no sale ningún error: sería molesto ver todo en rojo antes de escribir nada. Los errores salen **después de pulsar «Enviar»**, cuando `intentadoEnviar` pasa a `true`.
+
+### 30. Centro de acogida · Solo cifras en el teléfono
+
+En `AcogidaViewModel.kt`, cada vez que cambia el campo del teléfono:
 
 ```kotlin
 fun cambiarTelefono(valor: String) {
@@ -307,170 +574,144 @@ fun cambiarTelefono(valor: String) {
 }
 ```
 
-**V** ☐ &nbsp;&nbsp;&nbsp; **F** ☒
+**Afirmación:** si se intenta escribir una letra en el teléfono, no aparece: el campo se queda como estaba.
 
-*Por qué:* `cambiarTelefono` **filtra** lo que entra: solo guarda el valor si son todo cifras (`all { it.isDigit() }`) y como mucho 9. `"612"` cumple y se guarda; `"612a"` tiene una letra, el `if` no se cumple y el estado no cambia: sigue en `612`. Tampoco se guardaría `"6123456789"`, de 10 cifras. El `OutlinedTextField` no guarda nada por sí mismo: muestra `value = form.telefono` y avisa con `onValueChange`. Como el estado no cambia, el campo sigue mostrando el teléfono anterior, y por eso no se puede escribir una letra. *(Apuntes de la UD2, apartados 3 y 6; cuestionario C1, preguntas 18 y 19.)*
+**V** ☒ &nbsp;&nbsp;&nbsp; **F** ☐
 
-**27.** En un formulario, `form.intentadoEnviar` empieza en `false` y pasa a `true` al pulsar «Enviar», y `form.errorNombre` vale «Escribe tu nombre» si el nombre está vacío. El campo del nombre muestra `errorNombre` cuando no es `null`. Con este código, el error «Escribe tu nombre» se ve desde que se abre el formulario vacío.
+*Por qué:* Con una letra, `valor.all { it.isDigit() }` es `false`, y el `if` no guarda el valor nuevo. El campo muestra `form.telefono`, que no ha cambiado, así que la letra no aparece. Lo mismo pasa al intentar escribir una décima cifra.
+
+### 31. Centro de acogida · El ciclo de vida
+
+En `MainActivity.kt`, cada función del ciclo de vida escribe su nombre en Logcat:
 
 ```kotlin
-val errorNombre = if (form.intentadoEnviar) form.errorNombre else null
-```
-
-**V** ☐ &nbsp;&nbsp;&nbsp; **F** ☒
-
-*Por qué:* Los errores están siempre calculados en el estado, pero `PantallaFormulario` solo los muestra si `form.intentadoEnviar` es `true`. Al abrir el formulario vale `false`, así que `errorNombre` es `null` y no se ve nada en rojo. Al pulsar «Enviar», `enviarSolicitud()` pone `intentadoEnviar = true`, la pantalla se recompone y salen los errores junto a cada campo (`isError` y `supportingText`). Es lo que dicen los apuntes: los errores se muestran **después** de intentar enviar. *(Apuntes de la UD2, apartado 6; cuestionario C1, pregunta 20.)*
-
-**28.** Una app crea un solo ViewModel fuera del `NavHost`, y en él guarda también el formulario de solicitud. Antes de abrir el formulario se llama a `viewModel.reiniciarFormulario()` porque el ViewModel es el mismo para toda la app: sin ello, al abrir el formulario de otro animal saldrían los datos del anterior.
-
-**V** ☒ &nbsp;&nbsp;&nbsp; **F** ☐
-
-*Por qué:* El ViewModel se crea en `MiApp`, fuera del `NavHost`, así que todas las pantallas comparten el mismo, y con él el mismo `formulario`. Si no se reiniciara, al abrir el formulario de otro animal saldrían los datos escritos antes, e incluso la confirmación «Solicitud enviada». Por eso `onSolicitar` llama a `viewModel.reiniciarFormulario()` antes de `navigate("solicitud/$id")`. *(Apuntes de la UD2, apartado 5; cuestionario C1, pregunta 20.)*
-
-### Pruebas en emuladores y documentar
-
-**29.** `PantallaLista` dibuja los animales en una cuadrícula con `GridCells.Adaptive(minSize = 320.dp)`. Esta vista previa dibuja la lista con 840 dp de ancho sin ejecutar la app, y en ella se ve la cuadrícula con varias columnas.
-
-```kotlin
-@Preview(name = "Tableta", widthDp = 840, heightDp = 1200, showBackground = true)
-@Composable
-fun ListaTabletaPreview() {
-    AppTheme {
-        PantallaLista(uiState = UiState(), onCambiarUrgentes = {}, onAnimalClick = {})
-    }
-}
-```
-
-**V** ☒ &nbsp;&nbsp;&nbsp; **F** ☐
-
-*Por qué:* `@Preview` dibuja un composable en Android Studio sin ejecutar la app. `widthDp = 840` le dice que la pantalla tiene 840 dp de ancho, el de una tableta: con columnas de al menos 320 dp caben dos, y se ve la cuadrícula. Con `widthDp = 400`, el de un móvil, solo cabría una. Para verla, la vista *Split*. *(Proyecto, paso 8; cuestionario C2, pregunta 1.)*
-
-**30.** Si al probar la app en el emulador aparece `FATAL EXCEPTION` en Logcat, la app se ha cerrado, y la primera línea del error dice por qué.
-
-**V** ☒ &nbsp;&nbsp;&nbsp; **F** ☐
-
-*Por qué:* Logcat muestra los mensajes de la app mientras funciona y sus errores. `FATAL EXCEPTION` quiere decir que la app se ha cerrado, y la primera línea del error dice por qué; más abajo sale la línea del código donde ocurrió. Es lo primero que se mira cuando la app se cierra sola en una prueba. *(Apuntes de la UD2, apartado 7, y de la UD4, apartado 6.)*
-
-**31.** Para probar la app basta con un emulador de móvil y datos correctos: el giro, la tableta y el formulario con datos erróneos no hace falta probarlos.
-
-**V** ☐ &nbsp;&nbsp;&nbsp; **F** ☒
-
-*Por qué:* Se prueban las **tareas reales**, como las usaría una persona: navegar, rellenar el formulario con datos **buenos y malos**, **girar** el móvil y volver atrás. Y en **varios tamaños**, móvil y tableta, y con el teclado en pantalla. Con un solo emulador y datos correctos no se ven los fallos más habituales, como un estado que se pierde al girar o un error que no aparece. *(Apuntes de la UD2, apartado 7.)*
-
-**32.** `.widthIn(max = 600.dp)` en la columna del detalle hace que, en el móvil, la columna mida 600 dp de ancho.
-
-**V** ☐ &nbsp;&nbsp;&nbsp; **F** ☒
-
-*Por qué:* `widthIn(max = 600.dp)` es un **máximo**, no un tamaño fijo. En el móvil, que tiene menos de 600 dp de ancho, no cambia nada. En la tableta, sin él, los textos y los campos ocuparían todo el ancho, con líneas larguísimas y difíciles de leer. *(Proyecto, paso 8; cuestionario C2, pregunta 4.)*
-
-**33.** Documentar el desarrollo de una app es explicar qué hace cada archivo, cómo se ejecuta y qué se ha probado.
-
-**V** ☒ &nbsp;&nbsp;&nbsp; **F** ☐
-
-*Por qué:* Documentar el desarrollo es explicar qué hace cada archivo, cómo se ejecuta y qué se ha probado. En el proyecto, `DOCUMENTACION.md` tiene partes para quien usa la app y partes para quien la mantiene, y una tabla de pruebas con lo que se probó, cómo, el resultado esperado y el obtenido. *(Apuntes de la UD2, apartado 7, y de la UD4, apartado 6.)*
-
-## UD3 · Persistencia, conectividad y servicios del dispositivo móvil
-
-### Persistencia: Room y preferencias
-
-**34.** Une cada pieza de Room con lo que es.
-
-| | Pieza | | Qué es |
-|---|---|---|---|
-| 1 | `@Entity` | a | Las operaciones, como `@Insert` y `@Query("SELECT …")` |
-| 2 | `@Dao` | b | Une las entidades y los DAO (*Data Access Object*, objeto de acceso a datos); hay una sola instancia para toda la app |
-| 3 | `@Database` | c | Una tabla: cada objeto es una fila |
-| 4 | KSP (*Kotlin Symbol Processing*) | d | Genera, al compilar, el código que abre la base de datos y hace las consultas |
-| | | e | Guarda unos pocos valores sueltos de clave y valor, como las preferencias |
-
-1 → **c** &nbsp;&nbsp;&nbsp; 2 → **a** &nbsp;&nbsp;&nbsp; 3 → **b** &nbsp;&nbsp;&nbsp; 4 → **d**
-
-*Por qué:* Room usa una base de datos **SQLite** dentro del dispositivo, con tres piezas. La **entidad** (`@Entity`) es una tabla: `Solicitud`, y cada solicitud es una fila. El **DAO** (`@Dao`) tiene las operaciones, con anotaciones: `@Insert` y `@Query("SELECT …")`. La **base de datos** (`@Database`) une las entidades y los DAO, y hay **una sola** instancia para toda la app. Room no se escribe a mano: **KSP** lee las anotaciones al compilar y genera el código. La e es **DataStore**. *(Apuntes de la semana del 9 al 13, UD3, apartados 1 y 2; cuestionario C2, preguntas 5 y 7.)*
-
-**35.** Para guardar el último filtro elegido basta con DataStore; para las solicitudes de adopción enviadas se usa Room.
-
-**V** ☒ &nbsp;&nbsp;&nbsp; **F** ☐
-
-*Por qué:* Lo que solo está en memoria (el ViewModel, `remember`) se pierde al cerrar la app. Para que siga ahí: **DataStore**, para unos pocos valores sueltos de clave y valor, sin consultas (el último filtro, el modo oscuro); **Room**, para datos con estructura y muchos registros que se consultan con SQL (las solicitudes); y **archivos**, para fotos y documentos. *(Apuntes de la semana del 9 al 13, UD3, apartado 1, tabla «Compara».)*
-
-**36.** En `Solicitud`, el id lo pone la base de datos al insertar la fila: 1, 2, 3… El `= 0` es solo el valor por defecto, para poder crear una `Solicitud` sin inventarse un id.
-
-```kotlin
-@Entity(tableName = "solicitudes")
-data class Solicitud(
-    @PrimaryKey(autoGenerate = true) val id: Int = 0,
-    val animalId: Int,
+override fun onCreate(savedInstanceState: Bundle?) {
+    super.onCreate(savedInstanceState)
+    Log.d(TAG, "onCreate")
     …
-)
+}
+override fun onStart() { super.onStart(); Log.d(TAG, "onStart") }
+override fun onResume() { super.onResume(); Log.d(TAG, "onResume") }
+override fun onPause() { super.onPause(); Log.d(TAG, "onPause") }
 ```
+
+**Afirmación:** al abrir la app, en Logcat salen `onCreate`, `onStart` y `onResume`, en ese orden.
 
 **V** ☒ &nbsp;&nbsp;&nbsp; **F** ☐
 
-*Por qué:* `autoGenerate = true` hace que sea la **base de datos** quien pone el id al insertar la fila: 1, 2, 3… El `= 0` es el valor por defecto, para poder crear una `Solicitud` sin inventarse un id; Room entiende el 0 como «sin id todavía». Por eso, en el cuestionario, una `Solicitud` recién creada tiene `id: 0`, y las guardadas tienen los ids 1 y 2. Los ids nunca se repiten. *(Cuestionario C2, preguntas 8, 9 y 13.)*
+*Por qué:* Al abrir la app, la actividad **se crea** (`onCreate`), **se hace visible** (`onStart`) y **pasa a primer plano**, lista para usarse (`onResume`). Al salir, va al revés: `onPause`, `onStop` y, si se cierra, `onDestroy`. El orden en que están escritas las funciones en el archivo no importa: las llama Android.
 
-**37.** La pantalla que muestra las solicitudes guardadas, que lee `todas()`, se actualiza sola al guardar una solicitud, sin volver a pedirla, porque `todas()` devuelve un `Flow`. Además, las más recientes salen primero.
+### 32. Centro de acogida · La foto y el sonido
 
-```kotlin
-@Query("SELECT * FROM solicitudes ORDER BY fecha DESC")
-fun todas(): Flow<List<Solicitud>>
-```
+Une cada pieza de `PantallaDetalle.kt` y `Multimedia.kt` con lo que hace en la app.
 
-**V** ☒ &nbsp;&nbsp;&nbsp; **F** ☐
-
-*Por qué:* Una consulta de Room que devuelve un `Flow` no da la lista una vez: la vuelve a dar **cada vez que cambia la tabla**. En el ViewModel, `stateIn` la convierte en un `StateFlow` (con `emptyList()` como valor inicial), y la pantalla la lee con `collectAsState()`. Así «Mis solicitudes» se actualiza sola al guardar. `insertar`, en cambio, es `suspend`: hace un trabajo que termina. `ORDER BY fecha DESC` ordena de la fecha más alta a la más baja, las más recientes primero; con `ASC` saldrían primero las más antiguas. *(Apuntes de la semana del 9 al 13, UD3, apartado 2; cuestionario C2, preguntas 10 y 15.)*
-
-### Permisos, tareas en segundo plano y localización
-
-**38.** El permiso `INTERNET` se declara en el manifiesto y, además, se pide a la persona con el diálogo del sistema la primera vez que la app descarga algo.
-
-**V** ☐ &nbsp;&nbsp;&nbsp; **F** ☒
-
-*Por qué:* Todos los permisos se declaran en `AndroidManifest.xml` con `<uses-permission …/>`. Los **normales**, como `INTERNET`, se conceden solos al instalar. Los **peligrosos** (cámara, ubicación, micrófono) se declaran y, además, se piden mientras se usa la app, justo cuando hacen falta, con el diálogo del sistema, y la persona puede concederlos, concederlos solo esta vez o denegarlos. *(Apuntes de la semana del 9 al 13, UD3, apartado 4.)*
-
-**39.** Une cada tarea con lo que se usa para hacerla.
-
-| | Tarea | | Con qué |
+| | Pieza | | Qué hace |
 |---|---|---|---|
-| 1 | Cargar la lista de animales al abrir la pantalla | a | Un servicio de primer plano, con su notificación |
-| 2 | Recordar mañana una solicitud pendiente, aunque se cierre la app o se reinicie el móvil | b | Una corrutina (`viewModelScope.launch`) |
-| 3 | Una audioguía que sigue sonando con la pantalla apagada | c | WorkManager |
-| 4 | Responder cuando se conecta el cargador | d | Un receptor de difusión (`BroadcastReceiver`) |
-| | | e | Un `SensorEventListener` |
+| 1 | `MediaPlayer` | a | Pide el permiso para usar la cámara |
+| 2 | `RequestPermission()` | b | Guarda la solicitud de adopción en la base de datos |
+| 3 | `TakePicturePreview()` | c | Recorta el centro de la foto en un cuadrado y lo deja en 300 × 300 píxeles |
+| 4 | `recortarCuadrado` | d | Abre la cámara del sistema y devuelve una foto pequeña |
+| | | e | Reproduce el sonido al enviar la solicitud |
 
-1 → **b** &nbsp;&nbsp;&nbsp; 2 → **c** &nbsp;&nbsp;&nbsp; 3 → **a** &nbsp;&nbsp;&nbsp; 4 → **d**
+1 → **e** &nbsp;&nbsp;&nbsp; 2 → **a** &nbsp;&nbsp;&nbsp; 3 → **d** &nbsp;&nbsp;&nbsp; 4 → **c**
 
-*Por qué:* Cada mecanismo sirve para un caso. La **corrutina** es para lo que tarda mientras se usa la pantalla, y se cancela sola si se sale: cargar la lista. **WorkManager** hace un trabajo que tiene que hacerse aunque se cierre la app o se reinicie el móvil, cuando se cumplan sus condiciones, y lo reintenta si falla: el recordatorio. El **servicio de primer plano** sigue con la app cerrada y una notificación visible: la audioguía, como un reproductor de música. El **receptor de difusión** responde a avisos del sistema, como que se ha conectado el cargador. La e recibe los valores de un sensor. *(Apuntes de la semana del 16 al 20, UD3, apartado 2; cuestionario C3, pregunta 7.)*
+*Por qué:* Para hacer la foto, primero se pide el **permiso** de la cámara (`RequestPermission()`, el diálogo «¿Permitir…?»); con él, `TakePicturePreview()` abre la **cámara del sistema** y devuelve la foto; `recortarCuadrado` la **procesa**. `MediaPlayer` **reproduce** el sonido `adoptado` de `res/raw`. La b no va con ninguna: la solicitud la guarda el DAO de Room, con `insertar`.
 
-**40.** Desde Android 12, aunque la app pida la ubicación precisa, la persona puede dar solo la aproximada, y la app tiene que funcionar igual. Por eso una app que calcula a qué distancia está la persona de un lugar pide a la vez `ACCESS_FINE_LOCATION` y `ACCESS_COARSE_LOCATION`.
+### 33. Centro de acogida · Agitar el móvil
 
-**V** ☒ &nbsp;&nbsp;&nbsp; **F** ☐
-
-*Por qué:* La ubicación es un permiso peligroso: revela dónde está la persona. `ACCESS_COARSE_LOCATION` da una ubicación **aproximada** (unos cientos de metros) y `ACCESS_FINE_LOCATION`, una **precisa** (unos metros). Desde Android 12, aunque se pida la precisa, la persona puede dar solo la aproximada, y para calcular la distancia al centro basta con ella. Por eso `DistanciaAlCentro` pide las dos y calcula si se concede cualquiera (`respuesta.values.any { it }`). Si se deniegan las dos, avisa «Sin permiso de ubicación no se puede calcular la distancia.» y lo demás funciona. *(Apuntes de la semana del 16 al 20, UD3, apartado 4; cuestionario C3, pregunta 4.)*
-
-### Conexiones HTTP y sensores
-
-**41.** La función `animales()` de Retrofit es `suspend` y se llama desde `viewModelScope.launch` porque, si la petición HTTP (*HyperText Transfer Protocol*) se hiciera en el hilo principal, Android lanzaría `NetworkOnMainThreadException`.
+En `PantallaLista.kt`:
 
 ```kotlin
-interface ServicioAnimales {
-    @GET("animales.json")
-    suspend fun animales(): List<Animal>
+// Agitar el móvil recarga la lista
+AlAgitar(onSacudida = onRecargar)
+```
+
+Y en la barra de arriba de la misma pantalla:
+
+```kotlin
+IconButton(onClick = onRecargar) {
+    Icon(Icons.Filled.Refresh, contentDescription = "Recargar la lista")
 }
 ```
 
+- En `AcogidaApp.kt`, `onRecargar = viewModel::cargarAnimales`.
+
+**Afirmación:** agitar el móvil hace lo mismo que pulsar el botón de recargar: vuelve a pedir la lista de animales a Internet.
+
 **V** ☒ &nbsp;&nbsp;&nbsp; **F** ☐
 
-*Por qué:* El **hilo principal** dibuja la pantalla y atiende los toques; si se bloquea esperando una respuesta de la red, la app se congela, y Android no lo permite: lanza `NetworkOnMainThreadException`. Por eso la función de Retrofit es `suspend`: se puede pausar mientras espera sin bloquear el hilo. Se llama desde una corrutina, `viewModelScope.launch` en `cargarAnimales()`, que además se cancela sola si el ViewModel desaparece. La dirección completa es la URL (*Uniform Resource Locator*) base del objeto `Retrofit` más la ruta de `@GET`, `animales.json`. *(Apuntes de la semana del 16 al 20, UD3, apartado 1; cuestionario C3, pregunta 1.)*
+*Por qué:* Las dos piezas reciben la misma función, `onRecargar`, que es `cargarAnimales` del ViewModel. `AlAgitar` usa el **acelerómetro** y la llama al notar una sacudida; el botón, al pulsarlo. El botón está para quien no puede o no quiere agitar el móvil.
 
-**42.** En `cargarAnimales()`, sin conexión, la app se cierra, porque `animales()` lanza una excepción.
+### 34. Centro de acogida · Varias sacudidas seguidas
+
+En `AcogidaViewModel.kt`, al principio de `cargarAnimales`:
 
 ```kotlin
+fun cargarAnimales() {
+    // Si ya se está cargando, no se empieza otra carga
+    if (_uiState.value.cargando) return
+    _uiState.update { it.copy(cargando = true, aviso = null) }
+    …
+}
+```
+
+- Al terminar la carga, `cargando` vuelve a `false`.
+
+**Afirmación:** si se agita el móvil tres veces seguidas mientras se carga la lista, se hacen tres descargas a la vez.
+
+**V** ☐ &nbsp;&nbsp;&nbsp; **F** ☒
+
+*Por qué:* La primera llamada pone `cargando` a `true`. Mientras dura la descarga, las siguientes llamadas encuentran `cargando` a `true` y terminan en el `return`, sin hacer nada. Solo hay **una descarga**; cuando termina, `cargando` vuelve a `false` y se puede recargar otra vez.
+
+### 35. Centro de acogida · Una sola base de datos
+
+En `AcogidaDatabase.kt`:
+
+```kotlin
+@Volatile private var instancia: AcogidaDatabase? = null
+
+// Una sola base de datos para toda la app
+fun obtener(context: Context): AcogidaDatabase =
+    instancia ?: synchronized(this) {
+        instancia ?: Room.databaseBuilder(context, AcogidaDatabase::class.java, "acogida.db")
+            .build()
+            .also { instancia = it }
+    }
+```
+
+**Afirmación:** `obtener` crea una base de datos nueva cada vez que se llama.
+
+**V** ☐ &nbsp;&nbsp;&nbsp; **F** ☒
+
+*Por qué:* La primera vez, `instancia` es `null`: se crea la base de datos, `acogida.db`, y se guarda en `instancia` (`.also { instancia = it }`). Las siguientes veces, `instancia ?:` ya tiene valor y **devuelve la misma**, sin crear otra. Así toda la app usa una sola base de datos.
+
+### 36. Centro de acogida · El aviso de la lista
+
+En `PantallaLista.kt`, debajo del interruptor de urgentes:
+
+```kotlin
+uiState.aviso?.let { Text(it, style = MaterialTheme.typography.bodySmall) }
+```
+
+- `aviso: String?` es una propiedad de `AcogidaUiState`. Empieza en `null`.
+
+**Afirmación:** mientras `aviso` vale `null`, en ese sitio de la pantalla no se dibuja ningún texto.
+
+**V** ☒ &nbsp;&nbsp;&nbsp; **F** ☐
+
+*Por qué:* `?.` solo sigue si lo de la izquierda no es `null`. Con `aviso` en `null`, `?.let { … }` no se ejecuta y no se dibuja ningún `Text`. Cuando `aviso` tiene un texto, `let` lo recibe como `it` y lo dibuja.
+
+### 37. Centro de acogida · La barra de carga
+
+En `AcogidaViewModel.kt`, dentro de `cargarAnimales()`:
+
+```kotlin
+_uiState.update { it.copy(cargando = true, aviso = null) }
 viewModelScope.launch {
     try {
         val lista = Red.servicio.animales()
         _uiState.update { it.copy(animales = lista, aviso = "Lista actualizada: ${lista.size} animales") }
     } catch (e: Exception) {
-        Log.e("App", "No se ha podido cargar la lista", e)
         _uiState.update { it.copy(aviso = "No se ha podido actualizar la lista: se muestran los animales guardados en la app") }
     } finally {
         _uiState.update { it.copy(cargando = false) }
@@ -478,257 +719,670 @@ viewModelScope.launch {
 }
 ```
 
-**V** ☐ &nbsp;&nbsp;&nbsp; **F** ☒
+- La barra que se mueve, `LinearProgressIndicator`, se dibuja mientras `cargando: Boolean` vale `true`.
 
-*Por qué:* Sin conexión, `Red.servicio.animales()` **lanza** una excepción, pero está dentro de un `try`, y el `catch` la **recoge**: escribe el error en Logcat con `Log.e` y pone el aviso «No se ha podido actualizar la lista…». La lista no cambia: sigue con los animales que ya tenía (al abrir la app, los de `DatosAnimales`). Una excepción solo cierra la app si nadie la recoge. *(Apuntes de la semana del 16 al 20, UD3, apartado 1; cuestionario C3, pregunta 1.)*
-
-**43.** En `cargarAnimales()` (pregunta 42), el bloque `finally` solo se ejecuta si la descarga ha ido bien.
+**Afirmación:** sin conexión a Internet, la barra de carga se queda moviéndose y no desaparece.
 
 **V** ☐ &nbsp;&nbsp;&nbsp; **F** ☒
 
-*Por qué:* El `finally` se ejecuta **siempre**, haya ido bien o mal, después del `try` o del `catch`. Por eso es ahí donde se pone `cargando = false`: la barra de progreso tiene que desaparecer tanto si llega la lista como si falla. Además, `cargarAnimales()` empieza con `if (_uiState.value.cargando) return`, para no empezar dos descargas a la vez (por ejemplo, al agitar el móvil dos veces). El código es el de la pregunta 42. *(Apuntes de la semana del 16 al 20, UD3, apartado 1; cuestionario C3, pregunta 1.)*
+*Por qué:* Sin conexión, `Red.servicio.animales()` lanza una excepción y se ejecuta el `catch`. Después, **siempre**, se ejecuta el `finally`, haya ido bien o mal: pone `cargando` en `false`, y la barra desaparece. Por eso `cargando = false` va en el `finally` y no al final del `try`.
 
-**44.** Si el servidor responde con un 404, Retrofit lanza una `HttpException`, que trae el código en `e.code()`.
+### 38. Centro de acogida · Volver a la lista
 
-**V** ☒ &nbsp;&nbsp;&nbsp; **F** ☐
-
-*Por qué:* Cada problema lanza un tipo de excepción distinto, y se pueden recoger por separado para dar un aviso más preciso: **sin conexión** (modo avión, sin Wi-Fi, servidor que no existe), `IOException`; el servidor **responde con un error** (404, no existe; 500, error del servidor), `HttpException`, de Retrofit, con el código en `e.code()`; la respuesta llega pero **no tiene la forma esperada** (falta un campo, un tipo no coincide), `SerializationException`. El proyecto los recoge todos juntos con `catch (e: Exception)`. *(Apuntes de la semana del 16 al 20, UD3, apartado 1.)*
-
-**45.** Este código falla, porque el JSON (*JavaScript Object Notation*) trae un campo, `chip`, que `Animal` no tiene.
+En `AcogidaApp.kt`, al terminar una solicitud:
 
 ```kotlin
-val json = Json { ignoreUnknownKeys = true }
-val texto = """{"id": 11, "nombre": "Bimba", "especie": "Perro", "edad": 2, "urgente": true, "chip": "941000123"}"""
-val a = json.decodeFromString<Animal>(texto)
+onTerminar = { navController.popBackStack("lista", inclusive = false) }
 ```
 
-**V** ☐ &nbsp;&nbsp;&nbsp; **F** ☒
+- Para llegar al formulario se ha pasado por la lista, el detalle del animal y el formulario, en ese orden.
+- `inclusive = false` quiere decir que la pantalla `"lista"` no se quita.
 
-*Por qué:* Los nombres de los campos del JSON tienen que coincidir con los de la clase. Con `Json { ignoreUnknownKeys = true }`, los campos que `Animal` no tiene, como `chip`, se **ignoran**, y Bimba se crea bien. La `descripcion` no viene en el JSON y toma su valor por defecto, `""`; la `imagen` es `@Transient`: nunca se lee del JSON y siempre toma su valor por defecto. Sin `ignoreUnknownKeys` (con `Json.decodeFromString` directamente), un campo desconocido hace fallar la conversión con `JsonDecodingException`. *(Proyecto, paso 11.3; cuestionario C3, pregunta 2.)*
-
-**46.** HTTPS es HTTP cifrado con TLS (*Transport Layer Security*). Desde Android 9, las apps no pueden usar HTTP sin cifrar salvo que se configure expresamente.
-
-**V** ☒ &nbsp;&nbsp;&nbsp; **F** ☐
-
-*Por qué:* HTTPS es HTTP **cifrado** con TLS: nadie puede leer ni cambiar los datos por el camino, y el servidor demuestra quién es con un **certificado** firmado por una autoridad en la que confía Android. Desde Android 9, las apps no pueden usar HTTP sin cifrar salvo que se configure expresamente: siempre HTTPS. La URL base del proyecto empieza por `https://`. *(Apuntes de la semana del 16 al 20, UD3, apartado 1.)*
-
-**47.** En `AlAgitar`, con el móvil quieto, `g` vale unos 9,8.
-
-```kotlin
-val (x, y, z) = event.values
-val g = sqrt(x * x + y * y + z * z) / SensorManager.GRAVITY_EARTH
-if (g > UMBRAL && ahora - ultima > ESPERA_MS) {
-    ultima = ahora
-    accion()
-}
-```
-
-**V** ☐ &nbsp;&nbsp;&nbsp; **F** ☒
-
-*Por qué:* El acelerómetro da la aceleración en m/s² en los ejes x, y, z. Su módulo, `√(x² + y² + z²)`, vale unos 9,8 en reposo: la gravedad. Pero el código lo **divide** entre `SensorManager.GRAVITY_EARTH`, así que `g` está en «gravedades» y en reposo vale **1**. Lo que se confunde es quedarse con el 9,8 de los apuntes sin ver la división. `UMBRAL = 2.7f` es a partir de cuánto se considera una sacudida, para que mover el móvil normalmente no recargue, y `ESPERA_MS` (1 segundo) evita contar varias sacudidas por un solo gesto. *(Apuntes de la semana del 16 al 20, UD3, apartado 3; cuestionario C3, pregunta 3.)*
-
-### Bluetooth y desplegar en un móvil real
-
-**48.** Une cada necesidad con la tecnología que se usaría.
-
-| | Necesidad | | Tecnología |
-|---|---|---|---|
-| 1 | Una etiqueta en cada jaula que, al acercar el móvil, abre la ficha del animal | a | Bluetooth de baja energía (BLE, *Bluetooth Low Energy*) |
-| 2 | Una báscula que envía el peso de cada animal al móvil, de vez en cuando y con poco consumo | b | NFC (*Near Field Communication*) |
-| 3 | Unos auriculares que reciben audio continuo | c | `ConnectivityManager` |
-| 4 | Saber si hay conexión, y de qué tipo, antes de cargar la lista | d | Bluetooth clásico |
-| | | e | WorkManager |
-
-1 → **b** &nbsp;&nbsp;&nbsp; 2 → **a** &nbsp;&nbsp;&nbsp; 3 → **d** &nbsp;&nbsp;&nbsp; 4 → **c**
-
-*Por qué:* Cada tecnología tiene su alcance. **NFC** funciona a unos 4 cm, sin emparejar: basta con acercar el móvil, y la etiqueta no necesita batería. El **Bluetooth** llega a unos 10 m y los dispositivos se emparejan una vez; hay dos tipos: el de **baja energía** (BLE), para pocos datos con poco consumo (pulseras, sensores, la báscula), y el **clásico**, para mucho tráfico continuo, como el audio. El **`ConnectivityManager`** dice si hay red y de qué tipo, con el permiso `ACCESS_NETWORK_STATE`. La e es para el trabajo en segundo plano. *(Apuntes de la semana del 16 al 20, UD3, apartado 5; cuestionario C3, pregunta 8.)*
-
-**49.** Desde Android 12, para buscar dispositivos Bluetooth y conectarse a ellos, la app pide `BLUETOOTH_SCAN` y `BLUETOOTH_CONNECT` mientras se usa.
+**Afirmación:** al terminar, se vuelve a la lista, y si después se pulsa el botón Atrás del móvil, no se vuelve al formulario.
 
 **V** ☒ &nbsp;&nbsp;&nbsp; **F** ☐
 
-*Por qué:* Desde Android 12, Bluetooth tiene dos permisos que se piden mientras se usa la app: `BLUETOOTH_SCAN`, para **buscar** dispositivos, y `BLUETOOTH_CONNECT`, para **conectarse**. Los dos dispositivos se vinculan una vez; después se buscan, se conectan y abren un canal para enviar y recibir datos. Para probarlo hacen falta dos dispositivos reales: el emulador no basta. *(Apuntes de la semana del 16 al 20, UD3, apartado 5.)*
+*Por qué:* El `NavController` guarda las pantallas en una **pila**: abajo la lista, encima el detalle y arriba el formulario. `popBackStack("lista", inclusive = false)` quita todas las que hay **encima** de la lista, y la deja a ella. El detalle y el formulario ya no están en la pila, así que Atrás no vuelve a ellos.
 
-**50.** Para leer una etiqueta NFC, el móvil y la etiqueta se tienen que emparejar una vez, como con Bluetooth.
+### 39. Centro de acogida · La imagen de cada animal
 
-**V** ☐ &nbsp;&nbsp;&nbsp; **F** ☒
-
-*Por qué:* NFC **no empareja**: basta con acercar el móvil a unos 4 cm, y la etiqueta, que no necesita batería, se lee al momento. Es lo que lo hace útil para pagar o para una etiqueta en la jaula. Con **Bluetooth** sí se emparejan los dispositivos, una vez, y con Wi-Fi hace falta la contraseña de la red. *(Apuntes de la semana del 16 al 20, UD3, apartado 5, tabla «Compara».)*
-
-**51.** Para ejecutar la app desde Android Studio en un móvil real basta con conectarlo por USB (*Universal Serial Bus*): no hay que activar nada en el móvil.
-
-**V** ☐ &nbsp;&nbsp;&nbsp; **F** ☒
-
-*Por qué:* Para ejecutar desde Android Studio en un móvil real hay que activar en el móvil las **opciones de desarrollador** y, dentro, la **depuración USB**; después se conecta y se ejecuta con *Run*. La otra forma, sin Android Studio, es copiar el APK (*Android Package*) al móvil, abrirlo y permitir instalar apps de esa fuente. En un móvil real se puede agitar de verdad, y la distancia sale con la ubicación real. *(Apuntes de la UD4, apartado 6; proyecto, paso 15.2.)*
-
-## UD4 · Desarrollo de aplicaciones multimedia
-
-### Captura, procesado y conversión de imágenes
-
-**52.** En `Multimedia.kt`, `recortarCuadrado` convierte la foto y `guardarComoJpeg` la procesa.
+En `Animal.kt`:
 
 ```kotlin
-fun recortarCuadrado(foto: Bitmap): Bitmap {
-    val lado = minOf(foto.width, foto.height)
-    val x = (foto.width - lado) / 2
-    val y = (foto.height - lado) / 2
-    val cuadrada = Bitmap.createBitmap(foto, x, y, lado, lado)
-    return Bitmap.createScaledBitmap(cuadrada, LADO, LADO, true)
-}
-
-fun guardarComoJpeg(context: Context, foto: Bitmap, animalId: Int): File {
-    val archivo = archivoFoto(context, animalId)
-    archivo.outputStream().use { salida ->
-        foto.compress(Bitmap.CompressFormat.JPEG, CALIDAD, salida)
-    }
-    return archivo
-}
-```
-
-**V** ☐ &nbsp;&nbsp;&nbsp; **F** ☒
-
-*Por qué:* **Procesar** es cambiar el **contenido** de la imagen (tamaño, giro, recorte, filtros) y **convertir** es cambiar su **formato** de archivo. `recortarCuadrado` procesa: recorta el centro con `createBitmap` y lo escala a 300 × 300 con `createScaledBitmap`, y sigue siendo un `Bitmap`. `guardarComoJpeg` convierte: `compress(Bitmap.CompressFormat.JPEG, CALIDAD, salida)` escribe el `Bitmap` en un archivo, en ese formato. La pregunta dice lo contrario. *(Apuntes de la UD4, apartado 2, tabla «Compara»; cuestionario C3, pregunta 5.)*
-
-**53.** Con `private const val CALIDAD = 30` en lugar de 80, el archivo JPEG (*Joint Photographic Experts Group*) ocuparía más y la foto se vería mejor.
-
-**V** ☐ &nbsp;&nbsp;&nbsp; **F** ☒
-
-*Por qué:* JPEG comprime **con pérdida**: descarta información que apenas se nota, y la **calidad** (de 0 a 100) dice cuánta. Con menos calidad, el archivo es **más pequeño**, pero se nota más la pérdida: bloques y bordes borrosos. Con `CALIDAD = 30` ocuparía menos que con 80, no más. Para fotos, JPEG o WebP con pérdida; para iconos con transparencia, PNG. *(Apuntes de la UD4, apartados 1 y 2; cuestionario C3, pregunta 5.)*
-
-**54.** Una foto de 12 megapíxeles ocupa en memoria unos 48 MB, a 4 bytes por píxel. Mostrarla tal cual en una tarjeta pequeña puede cerrar la app, y por eso se reduce antes.
-
-**V** ☒ &nbsp;&nbsp;&nbsp; **F** ☐
-
-*Por qué:* Un `Bitmap` es una cuadrícula de píxeles en memoria, a 4 bytes por píxel. 12 megapíxeles × 4 bytes = unos 48 MB, aunque el archivo JPEG ocupe mucho menos. Mostrarla tal cual en una tarjeta pequeña gasta memoria sin necesidad y puede cerrar la app con `OutOfMemoryError`. Por eso se **reduce** antes de guardarla o mostrarla: en el proyecto, a 300 × 300. *(Apuntes de la UD4, apartado 2.)*
-
-**55.** Une cada pieza con lo que hace.
-
-| | Pieza | | Qué hace |
-|---|---|---|---|
-| 1 | `TakePicturePreview` | a | La galería compartida: lo que se guarda ahí lo ven otras apps |
-| 2 | `TakePicture` | b | Abre la cámara del sistema y devuelve una foto pequeña |
-| 3 | CameraX | c | Abre la cámara del sistema y guarda la foto entera en un archivo |
-| 4 | `MediaStore` | d | La cámara con vista previa dentro de la app |
-| | | e | Reproduce efectos de sonido cortos |
-
-1 → **b** &nbsp;&nbsp;&nbsp; 2 → **c** &nbsp;&nbsp;&nbsp; 3 → **d** &nbsp;&nbsp;&nbsp; 4 → **a**
-
-*Por qué:* Hay varias formas de capturar una foto. `TakePicturePreview` abre la cámara del sistema y devuelve una foto **pequeña**, como `Bitmap`: es la del proyecto. `TakePicture` guarda la foto **entera** en un archivo. **CameraX** da la cámara con **vista previa dentro de la app**, y también vídeo. `MediaStore` es la **galería compartida**: lo que se guarda ahí lo ven otras apps. La e es `SoundPool`. *(Apuntes de la UD4, apartados 1 y 2.)*
-
-**56.** La foto de cada animal se guarda en `filesDir`, en `foto_1.jpg` para el animal de id 1: solo la ve la app, sigue ahí al cerrarla y volver a abrirla, y se borra al desinstalarla.
-
-```kotlin
-fun archivoFoto(context: Context, animalId: Int): File =
-    File(context.filesDir, "foto_$animalId.jpg")
-```
-
-**V** ☒ &nbsp;&nbsp;&nbsp; **F** ☐
-
-*Por qué:* `filesDir` es la carpeta **propia** de la app: solo ella la ve y se borra al desinstalarla. `archivoFoto` da `foto_1.jpg` para el animal de id 1. La foto sigue ahí al volver porque está en un archivo: al abrir el detalle, `cargarFoto` lo lee con `BitmapFactory.decodeFile`. Lo que tienen que ver otras apps, como la galería, se guarda en `MediaStore`. *(Apuntes de la UD4, apartado 2; `Multimedia.kt`.)*
-
-**57.** Si se cierra la cámara sin hacer la foto, `bitmap` es `null` y no se guarda nada.
-
-```kotlin
-val hacerFoto = rememberLauncherForActivityResult(ActivityResultContracts.TakePicturePreview()) { bitmap ->
-    if (bitmap != null) {
-        val cuadrada = recortarCuadrado(bitmap)
-        val archivo = guardarComoJpeg(context, cuadrada, animal.id)
-        foto = cuadrada
-        aviso = "Foto guardada: ${archivo.name}, ${archivo.length() / 1024} KB"
-    }
-}
-```
-
-**V** ☒ &nbsp;&nbsp;&nbsp; **F** ☐
-
-*Por qué:* Un lanzador (`rememberLauncherForActivityResult`) abre algo del sistema y recibe su resultado. Con `TakePicturePreview`, el resultado es una foto pequeña, o `null` si se cierra la cámara sin hacerla. El `if (bitmap != null)` solo procesa, guarda y muestra cuando hay foto. Antes de lanzar la cámara, el botón comprueba el permiso `CAMERA` y, si no está, lo pide con `RequestPermission`. *(Apuntes de la semana del 9 al 13, UD3, apartado 4; `PantallaDetalle.kt`.)*
-
-### Reproducción de audio y vídeo, eventos y animaciones
-
-**58.** Une cada clase o librería con para qué se usa.
-
-| | Clase o librería | | Para qué |
-|---|---|---|---|
-| 1 | `SoundPool` | a | Grabar del micrófono, con el permiso `RECORD_AUDIO` |
-| 2 | `MediaPlayer` | b | Efectos cortos que suenan al instante, varias veces y a la vez; se cargan antes en memoria |
-| 3 | Media3 (ExoPlayer) | c | Audio largo, uno por reproductor; al terminar se libera con `release()` |
-| 4 | `MediaRecorder` | d | La librería actual de Google para reproducir audio y vídeo, también por *streaming* |
-| | | e | Abrir la cámara del sistema y devolver una foto pequeña |
-
-1 → **b** &nbsp;&nbsp;&nbsp; 2 → **c** &nbsp;&nbsp;&nbsp; 3 → **d** &nbsp;&nbsp;&nbsp; 4 → **a**
-
-*Por qué:* **`SoundPool`** es para **efectos cortos** que tienen que sonar al instante, varias veces y a la vez: se cargan antes en memoria (`load`) y se lanzan con `play`. **`MediaPlayer`** es para **audio largo**, uno por reproductor, con su ciclo de vida: `create`, `start`, `pause`, `stop` y, al terminar, `release()`. **Media3 (ExoPlayer)** es la librería actual de Google para reproducir audio y vídeo, también por *streaming*. **`MediaRecorder`** graba del micrófono, con el permiso `RECORD_AUDIO`. La e es `TakePicturePreview`. *(Apuntes de la UD4, apartado 3.)*
-
-**59.** En `PantallaFormulario`, el sonido va dentro de `LaunchedEffect(form.enviado)` para que suene una vez, al enviar, y no cada vez que la pantalla se vuelve a dibujar.
-
-```kotlin
-LaunchedEffect(form.enviado) {
-    if (form.enviado) reproducirSonido(context, R.raw.adoptado)
-}
-```
-
-**V** ☒ &nbsp;&nbsp;&nbsp; **F** ☐
-
-*Por qué:* Una función `@Composable` se vuelve a ejecutar en cada recomposición: al escribir una letra, al cambiar un estado… Si el sonido estuviera suelto en la función, sonaría cada vez. `LaunchedEffect(form.enviado)` ejecuta su bloque **solo cuando cambia** `form.enviado`. Al enviar, pasa a `true` y suena una vez; al escribir, `form.enviado` no cambia y no suena. `reproducirSonido` libera el reproductor al terminar, en `setOnCompletionListener { it.release() }`. *(Cuestionario C3, pregunta 5; apuntes de la UD4, apartado 3.)*
-
-**60.** En `TarjetaAnimal`, la transparencia del aviso de animal urgente va de 1 a 0,3 y vuelve, sin parar, y cada ida o vuelta dura 800 ms.
-
-```kotlin
-val latido = rememberInfiniteTransition(label = "urgente")
-val transparencia by latido.animateFloat(
-    initialValue = 1f,
-    targetValue = 0.3f,
-    animationSpec = infiniteRepeatable(tween(800), RepeatMode.Reverse),
-    label = "transparencia"
+@Serializable
+data class Animal(
+    val id: Int,
+    val nombre: String,
+    val especie: String,
+    val edad: Int,
+    @Transient @DrawableRes val imagen: Int = R.drawable.ic_launcher_foreground,
+    val urgente: Boolean,
+    val descripcion: String = ""
 )
 ```
 
-**V** ☒ &nbsp;&nbsp;&nbsp; **F** ☐
+- El archivo `animales.json` de Internet trae `id`, `nombre`, `especie`, `edad`, `urgente` y `descripcion`, pero no `imagen`.
 
-*Por qué:* `rememberInfiniteTransition` es una animación que se repite **sin fin**. `animateFloat` lleva la transparencia de `initialValue = 1f` a `targetValue = 0.3f`. `tween(800)` dice que cada tramo dura 800 ms, y `RepeatMode.Reverse` hace que, al llegar a 0,3, vuelva a 1. El valor se aplica con `Modifier.alpha(transparencia)` al texto «Adopción urgente». Con `tween(500)`, cada tramo duraría 500 ms. *(Apuntes de la UD4, apartado 5; `TarjetaAnimal.kt`.)*
-
-**61.** MP4 es un códec, así que un vídeo MP4 se reproduce en cualquier móvil.
+**Afirmación:** como el JSON no trae `imagen`, los animales de Internet no se pueden leer y se ejecuta el `catch` de `cargarAnimales()`.
 
 **V** ☐ &nbsp;&nbsp;&nbsp; **F** ☒
 
-*Por qué:* Un vídeo tiene un **contenedor** y unos **códecs**. El **contenedor** es el archivo que junta todas las pistas (MP4, WebM, MKV). El **códec** es cómo está comprimida cada pista: H.264 o H.265 para el vídeo, AAC para el audio. Un MP4 puede **no** reproducirse si su códec no está en el móvil. Para convertir vídeo (otro formato, recortar, bajar la resolución) está Media3 Transformer. *(Apuntes de la UD4, apartados 1 y 4.)*
+*Por qué:* `@Transient` dice que `imagen` **no se lee del JSON**: cada animal de Internet se crea con el valor por defecto, `R.drawable.ic_launcher_foreground`. Tiene sentido, porque una imagen de `res/drawable` es un recurso de la app, y el servidor no lo puede mandar. Los animales se leen bien y no salta el `catch`.
 
-### Desplegar, depurar y documentar
+### 40. Centro de acogida · El permiso de ubicación
 
-**62.** Une cada mensaje de Logcat con su nivel.
+En `PantallaLista.kt`, el botón de la distancia al centro pide a la vez el permiso de ubicación precisa y el de ubicación aproximada:
 
-| | Mensaje | | Nivel |
+```kotlin
+val pedirPermiso = rememberLauncherForActivityResult(
+    ActivityResultContracts.RequestMultiplePermissions()
+) { respuesta ->
+    if (respuesta.values.any { it }) calcular()
+    else texto = "Sin permiso de ubicación no se puede calcular la distancia."
+}
+```
+
+- `respuesta` es un `Map<String, Boolean>`: cada permiso, con `true` si se ha dado y `false` si no.
+- `calcular()` busca la ubicación y escribe la distancia.
+
+**Afirmación:** si la persona da solo el permiso de ubicación aproximada, la distancia se calcula igual.
+
+**V** ☒ &nbsp;&nbsp;&nbsp; **F** ☐
+
+*Por qué:* `respuesta.values` son los `Boolean` de los dos permisos, y `any { it }` es `true` si **alguno** es `true`. Con la aproximada sí y la precisa no, `any` da `true` y se llama a `calcular()`. Para calcular a cuántos kilómetros está el centro, la ubicación aproximada basta.
+
+### 41. Centro de acogida · Las piezas de Room
+
+Une cada anotación de Room del proyecto con lo que hace.
+
+| | Anotación | | Qué hace |
 |---|---|---|---|
-| 1 | `Log.v` | a | Error, por ejemplo, con la excepción que no deja cargar la lista |
-| 2 | `Log.d` | b | Detalle |
-| 3 | `Log.w` | c | Depuración: información para quien programa |
-| 4 | `Log.e` | d | Aviso |
-| | | e | Información |
+| 1 | `@Entity(tableName = "solicitudes")` | a | Guarda un objeto como una fila nueva, sin escribir el SQL |
+| 2 | `@PrimaryKey(autoGenerate = true)` | b | Convierte la clase en una tabla de la base de datos |
+| 3 | `@Query("SELECT * FROM solicitudes ORDER BY fecha DESC")` | c | Borra la tabla al cerrar la app |
+| 4 | `@Insert` | d | Hace que el número que distingue cada fila lo ponga Room |
+| | | e | Lee las filas con una consulta SQL escrita a mano |
 
-1 → **b** &nbsp;&nbsp;&nbsp; 2 → **c** &nbsp;&nbsp;&nbsp; 3 → **d** &nbsp;&nbsp;&nbsp; 4 → **a**
+1 → **b** &nbsp;&nbsp;&nbsp; 2 → **d** &nbsp;&nbsp;&nbsp; 3 → **e** &nbsp;&nbsp;&nbsp; 4 → **a**
 
-*Por qué:* Cada mensaje de Logcat tiene una **etiqueta** (para filtrar) y un **nivel**: `Log.v`, detalle; `Log.d`, depuración; `Log.i`, información; `Log.w`, aviso; `Log.e`, error. En el proyecto, `Log.d("App", "Animales cargados de Internet: …")` informa de la carga, y `Log.e("App", "No se ha podido cargar la lista", e)` escribe el error con la excepción. La e es `Log.i`. *(Apuntes de la UD4, apartado 6; cuestionario C3, pregunta 6.)*
+*Por qué:* `@Entity` va en `Solicitud`: la clase es la **tabla**, y cada objeto, una **fila**. `@PrimaryKey(autoGenerate = true)`, en `id`, hace que Room dé a cada fila un número distinto. En el DAO, `SolicitudDao`, `@Insert` guarda sin escribir SQL, y `@Query` lleva la consulta escrita a mano. La c no va con ninguna: lo que se guarda con Room sigue ahí al cerrar la app.
 
-**63.** En Logcat, el filtro `tag:App` muestra solo los mensajes cuya etiqueta es exactamente `App`.
+### 42. Centro de acogida · El orden de «Mis solicitudes»
+
+En `Solicitud.kt`, la fecha se pone sola al crear cada solicitud:
+
+```kotlin
+val fecha: Long = System.currentTimeMillis()
+```
+
+Y en `SolicitudDao.kt`:
+
+```kotlin
+@Query("SELECT * FROM solicitudes ORDER BY fecha DESC")
+fun todas(): Flow<List<Solicitud>>
+```
+
+- `System.currentTimeMillis()` da el momento actual, en milisegundos: cuanto más tarde, mayor es el número.
+
+**Afirmación:** en «Mis solicitudes», la primera de la lista es la solicitud más antigua.
 
 **V** ☐ &nbsp;&nbsp;&nbsp; **F** ☒
 
-*Por qué:* `tag:App` muestra los mensajes cuya etiqueta **contiene** ese texto, y también salen los que el sistema escribe sobre la app, como los de la memoria («GC freed…»). Para que la etiqueta sea **exactamente** `App` se usa una expresión regular: `tag~:^App$`, donde `^` es el principio y `$` el final. *(Proyecto, paso 15.1.)*
+*Por qué:* `DESC` ordena de **mayor a menor**. La fecha mayor es la del momento más reciente, así que la primera de la lista es la **última solicitud enviada**, y la más antigua sale al final. Con `ASC`, o sin nada, sería al revés.
 
-**64.** Para publicar en Google Play se sube un AAB (*Android App Bundle*) de la versión *release*, firmado con la clave propia, que hay que guardar: sin ella no se puede actualizar la app.
+### 43. Centro de acogida · Metros y kilómetros
+
+En `Ubicacion.kt`:
+
+```kotlin
+fun distanciaAlCentroKm(ubicacion: Location): Float {
+    val resultado = FloatArray(1)
+    Location.distanceBetween(
+        ubicacion.latitude, ubicacion.longitude, CENTRO_LATITUD, CENTRO_LONGITUD, resultado
+    )
+    return resultado[0] / 1000f
+}
+```
+
+- `Location.distanceBetween` calcula la distancia entre los dos puntos, **en metros**, y la deja en `resultado[0]`.
+
+**Afirmación:** si el móvil está a 2500 metros del centro, `distanciaAlCentroKm` devuelve `2.5`.
 
 **V** ☒ &nbsp;&nbsp;&nbsp; **F** ☐
 
-*Por qué:* El **APK** es el archivo que se instala en un móvil; *Build > Generate App Bundles or APKs > Generate APKs* deja el de depuración en `app/build/outputs/apk/debug/`. El **AAB** es el formato para publicar en Google Play, que genera un APK a medida de cada móvil. La versión **debug** es para probar y va firmada con una clave de prueba; la **release** es para publicar y va firmada con la **clave propia**, que hay que guardar: sin ella no se puede actualizar la app. *(Apuntes de la UD4, apartado 6; cuestionario C3, pregunta 6.)*
+*Por qué:* `distanceBetween` no devuelve nada: deja la distancia en el array que recibe, `resultado`, en su posición 0. Son metros, y al dividir entre `1000f` salen kilómetros: 2500 / 1000 = 2,5. La `f` hace que la división sea de `Float`, con decimales.
 
-**65.** En el Profiler, el modo *profileable* da todo el detalle de cada objeto en memoria, aunque la app vaya más lenta mientras mide.
+### 44. Centro de acogida · Sin GPS ni red
+
+En `Ubicacion.kt`, `obtenerUbicacion(context: Context): Location?` devuelve `null` cuando la ubicación del dispositivo está desactivada. En `PantallaLista.kt`:
+
+```kotlin
+val ubicacion = obtenerUbicacion(context)
+texto = if (ubicacion == null) {
+    "No se ha podido saber dónde estás: activa la ubicación del dispositivo."
+} else {
+    "Estás a %.1f km del centro.".format(distanciaAlCentroKm(ubicacion))
+}
+```
+
+**Afirmación:** con la ubicación del dispositivo desactivada, al pulsar el botón de la distancia la app se cierra con un error.
 
 **V** ☐ &nbsp;&nbsp;&nbsp; **F** ☒
 
-*Por qué:* El Profiler ejecuta la app midiendo cuánta memoria y procesador usa, para encontrar lo que va lento o gasta demasiado. Tiene dos modos: *profileable* mide con poco impacto, con tiempos parecidos a los de un móvil real; *debuggable* da todo el detalle (cada objeto en memoria), pero la app va más lenta mientras mide, y sirve para buscar **fugas de memoria**. La pregunta describe *debuggable*. *(Apuntes de la UD4, apartado 6.)*
+*Por qué:* `obtenerUbicacion` no lanza nada: devuelve `null`, y el `if` lo tiene en cuenta. Sale el texto «No se ha podido saber dónde estás…», y la app sigue funcionando. Como el tipo es `Location?`, Kotlin obliga a comprobar el `null` antes de usar la ubicación.
 
-**66.** En `DOCUMENTACION.md`, «Qué hace» y «Cómo se usa» son para quien mantiene la app, y «Cómo se compila e instala», para quien la usa.
+## Más preguntas · Hola Flutter
+
+### 45. Hola Flutter · Las órdenes de flutter
+
+Une cada orden de la terminal con lo que hace.
+
+| | Orden | | Qué hace |
+|---|---|---|---|
+| 1 | `flutter build apk` | a | Revisa el equipo y dice qué falta para usar Flutter |
+| 2 | `flutter devices` | b | Crea un proyecto nuevo, solo para Android |
+| 3 | `flutter doctor` | c | Genera el instalable de la app para Android |
+| 4 | `flutter create --platforms android hola_flutter` | d | Cambia el número del contador |
+| | | e | Muestra los dispositivos donde se puede ejecutar la app |
+
+1 → **c** &nbsp;&nbsp;&nbsp; 2 → **e** &nbsp;&nbsp;&nbsp; 3 → **a** &nbsp;&nbsp;&nbsp; 4 → **b**
+
+*Por qué:* `flutter doctor` revisa el SDK de Android, las licencias, los emuladores… y marca lo que falta. `flutter create` crea el proyecto; con `--platforms android`, solo para Android. `flutter devices` lista el emulador, Chrome, Edge… `flutter build apk` genera el **APK**, el instalable. La d no va con ninguna: el número se cambia en la app, con el botón **+**.
+
+### 46. Hola Flutter · Las carpetas del proyecto
+
+`flutter create` genera, entre otras, estas carpetas y archivos:
+
+- `lib`, con `main.dart`;
+- `pubspec.yaml`;
+- `android`;
+- `build`.
+
+**Afirmación:** el código de la app está en `lib/main.dart`, y la carpeta `build` no hace falta llevarla a otro ordenador, porque se vuelve a generar al compilar.
+
+**V** ☒ &nbsp;&nbsp;&nbsp; **F** ☐
+
+*Por qué:* `lib` tiene el **código** en Dart, y `main.dart` es el punto de entrada. `pubspec.yaml` es la configuración, y `android`, el proyecto de Android en el que se mete la app al compilar. `build` es **lo compilado**: no se toca, y se vuelve a generar.
+
+### 47. Hola Flutter · Con o sin estado
+
+En `lib/main.dart`:
+
+```dart
+class MyApp extends StatelessWidget { … }
+
+class MyHomePage extends StatefulWidget { … }
+
+class _MyHomePageState extends State<MyHomePage> {
+  int _counter = 0;
+  …
+}
+```
+
+**Afirmación:** `MyApp` es la que guarda el número del contador.
 
 **V** ☐ &nbsp;&nbsp;&nbsp; **F** ☒
 
-*Por qué:* La documentación tiene dos públicos. «Qué hace» y «Cómo se usa» son para quien **usa** la app. «Cómo se compila e instala», «Permisos que pide y para qué» y «Pruebas» son para quien la **mantiene** o la revisa. Para quien mantiene el código están también el `README` y los comentarios KDoc (`/** … */`) en las clases y funciones que usan otros. *(Apuntes de la UD4, apartado 6; cuestionario C3, pregunta 6.)*
+*Por qué:* `MyApp` es un `StatelessWidget`, **sin estado**: solo monta la app. El número, `_counter`, está en `_MyHomePageState`, el estado de `MyHomePage`, que es el `StatefulWidget`: la pantalla que tiene un dato que cambia.
+
+### 48. Hola Flutter · Los dos textos
+
+En `lib/main.dart`, el contenido de la pantalla:
+
+```dart
+body: Center(
+  child: Column(
+    mainAxisAlignment: .center,
+    children: [
+      const Text('You have pushed the button this many times:'),
+      Text('$_counter', style: Theme.of(context).textTheme.headlineMedium),
+    ],
+  ),
+),
+```
+
+**Afirmación:** los dos `Text` salen en la misma línea, uno al lado del otro.
+
+**V** ☐ &nbsp;&nbsp;&nbsp; **F** ☒
+
+*Por qué:* `Column` pone sus hijos (`children`) **uno debajo de otro**, en vertical: arriba el texto y debajo el número. El que los pone uno al lado del otro es `Row`. `Center` centra la columna en la pantalla, y `mainAxisAlignment: .center` centra los hijos en vertical.
+
+### 49. Hola Flutter · El const de los Text
+
+En el mismo trozo de la pregunta 48 hay dos `Text`:
+
+```dart
+const Text('You have pushed the button this many times:'),
+Text('$_counter', style: Theme.of(context).textTheme.headlineMedium),
+```
+
+**Afirmación:** el primer `Text` lleva `const` porque su texto no cambia nunca, y el segundo no lo lleva porque muestra `_counter`, que cambia.
+
+**V** ☒ &nbsp;&nbsp;&nbsp; **F** ☐
+
+*Por qué:* `const` delante de un widget dice que **no cambia nunca**: Flutter lo crea una vez y no lo vuelve a construir. El primer texto es siempre el mismo. El segundo depende de `_counter`, que solo se sabe al ejecutar y cambia con cada pulsación, así que no puede ser `const`.
+
+### 50. Hola Flutter · El número en un texto
+
+En `lib/main.dart`:
+
+```dart
+Text('$_counter', style: Theme.of(context).textTheme.headlineMedium),
+```
+
+- `_counter` es un `int`.
+
+**Afirmación:** `'$_counter'` mete el valor del número dentro del texto: con `_counter` valiendo 3, en la pantalla sale 3.
+
+**V** ☒ &nbsp;&nbsp;&nbsp; **F** ☐
+
+*Por qué:* `Text` necesita un `String`, y `_counter` es un `int`. `'$_counter'` es una **interpolación**: el `$` mete el valor de la variable dentro del texto, y queda `'3'`. Es lo mismo que en Kotlin.
+
+### 51. Hola Flutter · Las palabras de Flutter
+
+Une cada palabra con lo que es.
+
+| | Palabra | | Qué es |
+|---|---|---|---|
+| 1 | Widget | a | El método que devuelve el árbol de widgets con el que se dibuja |
+| 2 | `StatefulWidget` | b | Las librerías que usa el proyecto |
+| 3 | `build` | c | Cada pieza de la interfaz: un texto, un botón, una columna, la pantalla entera |
+| 4 | *Hot restart* | d | Vuelve a arrancar la app con el código nuevo y pierde el estado |
+| | | e | Un widget con datos que cambian, que guarda en una clase aparte, `State` |
+
+1 → **c** &nbsp;&nbsp;&nbsp; 2 → **e** &nbsp;&nbsp;&nbsp; 3 → **a** &nbsp;&nbsp;&nbsp; 4 → **d**
+
+*Por qué:* En Flutter todo es un **widget**, y se meten unos dentro de otros formando un árbol. `build` es el método que devuelve ese árbol. Un `StatefulWidget`, como `MyHomePage`, guarda sus datos en otra clase, `_MyHomePageState`. El *hot restart* arranca de nuevo y el contador vuelve a 0. La b no va con ninguna: las librerías se escriben en `pubspec.yaml`.
+
+### 52. Hola Flutter · Volver a arrancar
+
+Con el contador en marcha en el emulador, se pulsa **+** cuatro veces: el número está en **4**. Después, se hace el *hot restart*, con la flecha circular verde de la barra de depuración de VS Code.
+
+**Afirmación:** después del *hot restart*, el número sigue en 4.
+
+**V** ☐ &nbsp;&nbsp;&nbsp; **F** ☒
+
+*Por qué:* El *hot restart* vuelve a arrancar la app desde `main`, con el código nuevo, y **pierde el estado**: `_counter` se crea otra vez con su valor inicial, 0. El que conserva el número es el *hot reload*, que aplica el código nuevo a la app que ya está en marcha.
+
+### 53. Hola Flutter · El color de la app
+
+En `lib/main.dart`, dentro de `MaterialApp`:
+
+```dart
+theme: ThemeData(
+  colorScheme: .fromSeed(seedColor: Colors.deepPurple),
+),
+```
+
+Con el número del contador en **4**, se cambia `Colors.deepPurple` por `Colors.green`, se guarda con **Ctrl + S** y se hace el *hot reload*.
+
+**Afirmación:** los colores de toda la app pasan a tonos verdes, y el número sigue en 4.
+
+**V** ☒ &nbsp;&nbsp;&nbsp; **F** ☐
+
+*Por qué:* `fromSeed` saca todos los colores de la app a partir de uno, la **semilla** (`seedColor`): la barra de arriba, el botón… Al cambiarla, todos pasan a tonos verdes. El *hot reload* aplica el cambio sin perder el estado, así que el número sigue en 4. Es la prueba que propone el propio código, en el comentario `TRY THIS`.
+
+### 54. Hola Flutter · La app en el navegador
+
+El proyecto se creó solo para Android, con `flutter create --platforms android hola_flutter`. Para abrirlo en Chrome, en la carpeta del proyecto se ejecuta:
+
+```powershell
+flutter create --platforms web .
+flutter run -d chrome
+```
+
+**Afirmación:** para que el contador funcione en Chrome, además de esas dos órdenes hay que cambiar el código de `lib/main.dart`.
+
+**V** ☐ &nbsp;&nbsp;&nbsp; **F** ☒
+
+*Por qué:* `flutter create --platforms web .` añade la plataforma web al proyecto que ya existe: crea la carpeta `web`, con la página `index.html` que carga la app, y no toca `lib`. El código de la app es **el mismo** para Android y para la web: eso es lo que quiere decir multiplataforma. Lo que cambia es la compilación: para la web, Dart se compila a JavaScript.
+
+### 55. Hola Flutter · El título de la pestaña
+
+En `lib/main.dart`:
+
+```dart
+return MaterialApp(
+  title: 'Flutter Demo',
+  …
+  home: const MyHomePage(title: 'Flutter Demo Home Page'),
+);
+```
+
+**Afirmación:** al abrir la app en Chrome, en la pestaña del navegador pone «Flutter Demo Home Page».
+
+**V** ☐ &nbsp;&nbsp;&nbsp; **F** ☒
+
+*Por qué:* Hay dos títulos. El de `MaterialApp`, «Flutter Demo», es el de la app: en la web sale en la **pestaña** del navegador, y en Android, en la lista de apps recientes. «Flutter Demo Home Page» es el `title` que recibe `MyHomePage`, y sale en la **barra de arriba** de la pantalla.
+
+### 56. Hola Flutter · El título de la barra
+
+En `lib/main.dart`:
+
+```dart
+class MyHomePage extends StatefulWidget {
+  const MyHomePage({super.key, required this.title});
+  final String title;
+  …
+}
+```
+
+Y en `_MyHomePageState`, dentro de `build`:
+
+```dart
+appBar: AppBar(
+  title: Text(widget.title),
+),
+```
+
+**Afirmación:** `_MyHomePageState` escribe `widget.title` porque el título no es una propiedad suya, sino de `MyHomePage`.
+
+**V** ☒ &nbsp;&nbsp;&nbsp; **F** ☐
+
+*Por qué:* `title` es una propiedad de `MyHomePage`, el widget, que la recibe al crearse y no cambia (`final`). El estado, `_MyHomePageState`, es otra clase, y llega a su widget con `widget`. Por eso escribe `widget.title`: con `title` solo, no compilaría.
+
+### 57. Hola Flutter · La versión final para la web
+
+`flutter build web` genera en `build\web` la versión final de la app para la web: `index.html`, `main.dart.js` y otros archivos.
+
+**Afirmación:** si se abre `build\web\index.html` con doble clic, el navegador muestra la página en blanco; para verla, hace falta un servidor, como el que arranca `python -m http.server 8000` en esa carpeta.
+
+**V** ☒ &nbsp;&nbsp;&nbsp; **F** ☐
+
+*Por qué:* Abierta desde el disco (`file:///…`), una app de Flutter no puede arrancar: al empezar, pide con JavaScript su motor y sus recursos, y el navegador no deja hacer esas peticiones a archivos del disco. Con un servidor de prueba, en `http://localhost:8000`, sí arranca, y sin la cinta **DEBUG**, porque es la versión final.
+
+### 58. Hola Flutter · Android y la web
+
+El mismo `lib/main.dart` se ejecuta en el emulador de Android, con **Run**, y en Chrome, con `flutter run -d chrome`.
+
+**Afirmación:** para Android, Dart se compila a código nativo del procesador del móvil, y para la web, a JavaScript, que es lo que entiende el navegador.
+
+**V** ☒ &nbsp;&nbsp;&nbsp; **F** ☐
+
+*Por qué:* El código de la app es el mismo, y lo que cambia es en qué se convierte al compilar. En Android, Dart se compila a **código nativo** (AOT, *ahead of time*, antes de ejecutar). En la web, a **JavaScript** (o WebAssembly). En los dos casos, Flutter dibuja sus propios widgets con su motor, y por eso la app se ve igual.
+
+## Más preguntas · ValoraDart
+
+### 59. ValoraDart · Los tipos
+
+Une cada tipo de ValoraDart con lo que guarda.
+
+| | Tipo | | Qué guarda |
+|---|---|---|---|
+| 1 | `Future<List<Valoracion>?>` | a | Las valoraciones de una evaluación |
+| 2 | `Map<int, int>` | b | Lo que devuelve la descarga: llegará más adelante, y puede no haber lista |
+| 3 | `double?` | c | Cuántas veces se ha dado cada nota |
+| 4 | `List<Valoracion>` | d | El nombre de quien hace cada valoración |
+| | | e | La media, que puede faltar si no hay valoraciones |
+
+1 → **b** &nbsp;&nbsp;&nbsp; 2 → **c** &nbsp;&nbsp;&nbsp; 3 → **e** &nbsp;&nbsp;&nbsp; 4 → **a**
+
+*Por qué:* `recuento` es un `Map<int, int>`: cada nota, con sus veces. `media` es `double?`: un número con decimales, o `null`. `valoraciones` es una `List<Valoracion>`. Y `descargar` devuelve `Future<List<Valoracion>?>`: el `Future` porque llega más adelante, y el `?` porque con un 404 no hay lista. La d no va con ninguno: las valoraciones son **anónimas**, solo con un número y la nota.
+
+### 60. ValoraDart · Del JSON al objeto
+
+En `lib/valoracion.dart`, en la clase `Valoracion`:
+
+```dart
+Valoracion({required this.id, required this.nota});
+
+Valoracion.fromJson(Map<String, dynamic> json)
+    : id = json['id'] as int,
+      nota = json['nota'] as int;
+```
+
+**Afirmación:** `Valoracion.fromJson({'id': 1, 'nota': 4})` crea la misma valoración que `Valoracion(id: 1, nota: 4)`.
+
+**V** ☒ &nbsp;&nbsp;&nbsp; **F** ☐
+
+*Por qué:* Las dos crean una valoración con id 1 y nota 4. La primera recibe los datos sueltos, con nombre; la segunda, un **mapa**, que es como llega cada valoración del JSON, y saca de él el `id` y la `nota`. Dart no tiene sobrecarga de constructores: por eso el segundo es un **constructor con nombre**, `fromJson`.
+
+### 61. ValoraDart · Escribir una valoración
+
+En `lib/valoracion.dart`, en la clase `Valoracion`:
+
+```dart
+@override
+String toString() => 'Valoración $id: $nota';
+```
+
+**Afirmación:** sin este `toString`, `print(valoracion)` escribiría igual `Valoración 1: 4`.
+
+**V** ☐ &nbsp;&nbsp;&nbsp; **F** ☒
+
+*Por qué:* `print` escribe lo que devuelve `toString`. Sin sobrescribirlo, se usa el de Dart, que solo dice de qué clase es el objeto: `Instance of 'Valoracion'`. Con `@override` se cambia por un texto propio.
+
+### 62. ValoraDart · Las estrellas
+
+En `lib/valoracion.dart`:
+
+```dart
+String estrellas(double media) {
+  final llenas = media.round();
+  return '*' * llenas + '-' * (5 - llenas);
+}
+```
+
+- `round()` redondea al entero más cercano.
+- En Dart, un texto por un número lo repite: `'*' * 3` es `'***'`.
+
+**Afirmación:** `estrellas(3.8)` devuelve `'****-'`.
+
+**V** ☒ &nbsp;&nbsp;&nbsp; **F** ☐
+
+*Por qué:* 3.8 redondeado es **4**: cuatro `*` y 5 − 4 = 1 `-`, `'****-'`. Es lo que sale en la 1ª evaluación del ejemplo, con media 3.8.
+
+### 63. ValoraDart · Sin conexión
+
+En `bin/valora_dart.dart`:
+
+```dart
+for (var numero = 1; numero <= 3; numero++) {
+  try {
+    final valoraciones = await descargar(numero);
+    …
+  } catch (e) {
+    print('\nEvaluación $numero: no se ha podido descargar ($e)');
+  }
+}
+```
+
+- Sin conexión, `http.get` lanza una excepción.
+
+**Afirmación:** sin conexión, el programa escribe «no se ha podido descargar» para cada evaluación, y no se cierra.
+
+**V** ☒ &nbsp;&nbsp;&nbsp; **F** ☐
+
+*Por qué:* La excepción sale de `descargar` y la recoge el `catch`, que escribe el aviso. Como el `try` está **dentro** del `for`, el bucle sigue con la siguiente evaluación: se escribe el aviso tres veces y el programa termina normalmente.
+
+### 64. ValoraDart · El paquete http
+
+En `lib/servicio_valora.dart`:
+
+```dart
+import 'dart:convert';
+
+import 'package:http/http.dart' as http;
+```
+
+**Afirmación:** `http` viene con Dart, como `dart:convert`: no hace falta añadirlo al proyecto.
+
+**V** ☐ &nbsp;&nbsp;&nbsp; **F** ☒
+
+*Por qué:* Las bibliotecas que empiezan por `dart:` vienen con Dart. `http` es un **paquete** de [pub.dev](https://pub.dev): se añadió con `dart pub add http`, que lo apunta en `dependencies` de `pubspec.yaml` y lo descarga. Sin eso, el `import` da error.
+
+### 65. ValoraDart · Una evaluación sin valoraciones
+
+En `lib/valoracion.dart`, en la clase `Evaluacion`:
+
+```dart
+int get total => valoraciones.length;
+
+double? get media {
+  if (valoraciones.isEmpty) {
+    return null;
+  }
+  final suma = valoraciones.map((v) => v.nota).reduce((a, b) => a + b);
+  return suma / total;
+}
+```
+
+- `valoraciones` es una `List<Valoracion>`.
+
+**Afirmación:** con una evaluación que tiene la lista de valoraciones vacía, `media` da un error al dividir entre 0.
+
+**V** ☐ &nbsp;&nbsp;&nbsp; **F** ☒
+
+*Por qué:* Antes de dividir, el `if` comprueba si la lista está vacía y, si lo está, devuelve `null`: nunca se llega a la división. Por eso el tipo es `double?`, con `?`: la media puede no existir. Además, `reduce` sobre una lista vacía también fallaría, y el `if` lo evita.
+
+### 66. ValoraDart · La línea de la media
+
+En `bin/valora_dart.dart`, en la función `mostrar`:
+
+```dart
+final media = evaluacion.media;
+final textoMedia = media == null ? '-' : media.toStringAsFixed(1);
+final textoEstrellas = media == null ? '' : estrellas(media);
+print('  Media: $textoMedia  $textoEstrellas');
+```
+
+- `media` es un `double?`.
+
+**Afirmación:** con una evaluación sin valoraciones, la línea de la media sale con una raya, `-`, y sin estrellas.
+
+**V** ☒ &nbsp;&nbsp;&nbsp; **F** ☐
+
+*Por qué:* `condición ? a : b` es el operador **ternario**: da `a` si se cumple la condición, y `b` si no. Sin valoraciones, `media` es `null`: `textoMedia` es `'-'` y `textoEstrellas`, un texto vacío. Con media, `toStringAsFixed(1)` la escribe con un decimal, y `estrellas` dibuja las estrellas.
+
+### 67. ValoraDart · Crear una evaluación
+
+En `lib/valoracion.dart`:
+
+```dart
+class Evaluacion {
+  final int numero;
+  final List<Valoracion> valoraciones;
+  Evaluacion(this.numero, this.valoraciones);
+  …
+}
+```
+
+- `valoraciones` es una `List<Valoracion>` ya descargada.
+
+**Afirmación:** `Evaluacion(1, valoraciones)` crea la evaluación nº 1 con esas valoraciones.
+
+**V** ☒ &nbsp;&nbsp;&nbsp; **F** ☐
+
+*Por qué:* El constructor no lleva llaves `{ }`, así que sus argumentos son **posicionales**: se pasan en orden, sin escribir el nombre. `this.numero` y `this.valoraciones` guardan cada argumento en su propiedad. En `Valoracion` es al revés: con llaves y `required`, hay que escribir `Valoracion(id: 4, nota: 1)`.
+
+### 68. ValoraDart · Un error del servidor
+
+En `lib/servicio_valora.dart`, en `descargar`:
+
+```dart
+if (respuesta.statusCode == 404) {
+  return null;
+}
+if (respuesta.statusCode != 200) {
+  throw Exception('error del servidor (${respuesta.statusCode})');
+}
+```
+
+Y en `bin/valora_dart.dart`, para cada evaluación:
+
+```dart
+try {
+  final valoraciones = await descargar(numero);
+  if (valoraciones == null) {
+    print('\nEvaluación $numero: sin archivo (404)');
+  } else {
+    mostrar(Evaluacion(numero, valoraciones));
+  }
+} catch (e) {
+  print('\nEvaluación $numero: no se ha podido descargar ($e)');
+}
+```
+
+**Afirmación:** si el servidor responde con el código 500 al pedir la evaluación 2, sale «Evaluación 2: sin archivo (404)».
+
+**V** ☐ &nbsp;&nbsp;&nbsp; **F** ☒
+
+*Por qué:* Solo el **404** devuelve `null`. Con el 500, que no es 200, `descargar` **lanza** una excepción, y en `main` se ejecuta el `catch`: sale «Evaluación 2: no se ha podido descargar (Exception: error del servidor (500))». Después, el bucle sigue con la evaluación 3.
+
+### 69. ValoraDart · De la lista de mapas a la lista de valoraciones
+
+En `lib/servicio_valora.dart`, al final de `descargar`, que devuelve un `Future<List<Valoracion>?>`:
+
+```dart
+final lista = jsonDecode(respuesta.body) as List;
+return lista
+    .map((elemento) => Valoracion.fromJson(elemento as Map<String, dynamic>))
+    .toList();
+```
+
+**Afirmación:** sin el `.toList()` del final, el código compilaría igual, porque `map` ya da una `List<Valoracion>`.
+
+**V** ☐ &nbsp;&nbsp;&nbsp; **F** ☒
+
+*Por qué:* `map` no da una lista, sino un `Iterable<Valoracion>`: una secuencia que se recorre, sin las operaciones de una lista (`length`, `[i]`…). El tipo que se devuelve es `List<Valoracion>?`, y un `Iterable` no lo es, así que sin `.toList()` no compila. `.toList()` crea la lista con los elementos del `Iterable`.
+
+### 70. ValoraDart · Las barras del recuento
+
+En `bin/valora_dart.dart`, en la función `mostrar`:
+
+```dart
+evaluacion.recuento.forEach((nota, veces) {
+  final barra = '#' * veces;
+  print('  $nota | ${barra.padRight(evaluacion.total)} $veces');
+});
+```
+
+- `recuento` es un `Map<int, int>`: cada nota, con las veces que se ha dado.
+- `total` es un `int`: el nº de valoraciones de la evaluación.
+
+**Afirmación:** `padRight(evaluacion.total)` añade espacios a la derecha de cada barra hasta que todas tienen la misma longitud, y así los números del final salen en columna.
+
+**V** ☒ &nbsp;&nbsp;&nbsp; **F** ☐
+
+*Por qué:* `'#' * veces` repite `#` tantas veces como se ha dado la nota. `padRight(n)` rellena con espacios a la derecha hasta tener `n` caracteres. Ninguna barra puede pasar del total de valoraciones, así que todas quedan igual de largas, y los números de `$veces` salen uno debajo de otro.
+
+### 71. ValoraDart · Las palabras de Dart
+
+Une cada palabra del código de ValoraDart con lo que hace.
+
+| | Palabra | | Qué hace |
+|---|---|---|---|
+| 1 | `async`, en `Future<void> main() async` | a | Hace que un argumento con nombre sea obligatorio |
+| 2 | `final`, en `final suma = …` | b | Indica que el valor puede ser `null` |
+| 3 | `required`, en `{required this.id, required this.nota}` | c | Repite un texto tantas veces como se diga |
+| 4 | `?`, en `double?` | d | Permite usar `await` dentro, y hace que la función devuelva un `Future` |
+| | | e | Crea una variable que se asigna una sola vez |
+
+1 → **d** &nbsp;&nbsp;&nbsp; 2 → **e** &nbsp;&nbsp;&nbsp; 3 → **a** &nbsp;&nbsp;&nbsp; 4 → **b**
+
+*Por qué:* `async` marca una función **asíncrona**: dentro se puede esperar con `await`, y devuelve un `Future`. `final` es como `val` en Kotlin: se asigna una vez. `required` obliga a pasar un argumento con nombre. El `?` detrás de un tipo lo hace **nullable**. La c no va con ninguna: repetir un texto es `'*' * 3`, que no es ninguna de esas palabras.
+
+### 72. ValoraDart · Una descarga detrás de otra
+
+En `bin/valora_dart.dart`:
+
+```dart
+Future<void> main() async {
+  for (var numero = 1; numero <= 3; numero++) {
+    try {
+      final valoraciones = await descargar(numero);
+      …
+    } catch (e) {
+      …
+    }
+  }
+}
+```
+
+- `descargar(int evaluacion)` es `async` y devuelve un `Future<List<Valoracion>?>`.
+
+**Afirmación:** como `main` es `async`, las tres evaluaciones se descargan a la vez.
+
+**V** ☐ &nbsp;&nbsp;&nbsp; **F** ☒
+
+*Por qué:* `await` **espera** a que termine cada descarga antes de seguir. En cada vuelta del bucle, el programa espera a la evaluación de esa vuelta, escribe su resumen y solo entonces pasa a la siguiente: se descargan **una detrás de otra**, y los resúmenes salen en orden. Que `main` sea `async` solo permite usar `await` dentro.
