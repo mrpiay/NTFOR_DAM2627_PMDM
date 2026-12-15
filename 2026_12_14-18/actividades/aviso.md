@@ -20,9 +20,24 @@ Son dos ideas, una en cada parte:
 
 ### Paso 2 · El código
 
-En `MainActivity.kt`, se sustituye todo, menos la línea `package`, por esto. El código no lleva los `import`: con el cursor encima de cada nombre en rojo, **Alt + Intro** › **Import**.
+En `MainActivity.kt`, se sustituye todo por esto:
 
 ```kotlin
+package dam.aviso
+
+import android.Manifest
+import android.app.Notification
+import android.app.NotificationChannel
+import android.app.NotificationManager
+import android.content.Context
+import android.os.Bundle
+import androidx.activity.ComponentActivity
+import androidx.activity.compose.setContent
+import androidx.activity.enableEdgeToEdge
+import androidx.compose.foundation.layout.safeDrawingPadding
+import androidx.compose.material3.Text
+import androidx.compose.ui.Modifier
+
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -51,8 +66,6 @@ fun mostrarAviso(context: Context) {
 }
 ```
 
-Si un `import` ofrece varias opciones: `Manifest` es el de `android`; `Notification`, el de `android.app`; y `Text`, el de `androidx.compose.material3`.
-
 | Línea | Qué hace |
 |---|---|
 | `requestPermissions(…)` | Muestra el diálogo del permiso. Es obligatorio desde Android 13 |
@@ -75,7 +88,17 @@ Si un `import` ofrece varias opciones: `Manifest` es el de `android`; `Notificat
 ### Paso 5 · Dejar el encargo
 
 1. En `onStop`, cambiar `mostrarAviso(this)` por `encargarAviso(this, 10)`.
-2. Debajo de la clase `MainActivity`, añadir:
+2. Arriba, con los demás `import`, añadir:
+
+```kotlin
+import androidx.work.OneTimeWorkRequestBuilder
+import androidx.work.WorkManager
+import androidx.work.Worker
+import androidx.work.WorkerParameters
+import java.util.concurrent.TimeUnit
+```
+
+3. Debajo de la clase `MainActivity`, añadir:
 
 ```kotlin
 // Le deja el encargo a Android, que lo cumple aunque la app esté cerrada
@@ -94,8 +117,6 @@ class Aviso(context: Context, params: WorkerParameters) : Worker(context, params
     }
 }
 ```
-
-`Result` no se importa: es el de `Worker`.
 
 | Línea | Qué hace |
 |---|---|

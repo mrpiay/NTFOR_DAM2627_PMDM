@@ -15,9 +15,29 @@ Una caja de texto. Lo que se escribe sigue ahí al cerrar la app y volver a abri
 
 ## Paso 3 · El código
 
-En `MainActivity.kt`, se sustituye todo, menos la línea `package`, por esto. El código no lleva los `import`: con el cursor encima de cada nombre en rojo, **Alt + Intro** › **Import**.
+En `MainActivity.kt`, se sustituye todo por esto:
 
 ```kotlin
+package dam.nota
+
+import android.content.Context
+import android.os.Bundle
+import androidx.activity.ComponentActivity
+import androidx.activity.compose.setContent
+import androidx.activity.enableEdgeToEdge
+import androidx.compose.foundation.layout.safeDrawingPadding
+import androidx.compose.material3.TextField
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Modifier
+import androidx.datastore.preferences.core.edit
+import androidx.datastore.preferences.core.stringPreferencesKey
+import androidx.datastore.preferences.preferencesDataStore
+import androidx.lifecycle.lifecycleScope
+import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.launch
+
 val Context.datos by preferencesDataStore("datos")   // el archivo
 val NOTA = stringPreferencesKey("nota")              // la clave
 
@@ -46,8 +66,6 @@ class MainActivity : ComponentActivity() {
     }
 }
 ```
-
-Si un `import` ofrece varias opciones: `edit` es el de `androidx.datastore.preferences.core`; `first`, el de `kotlinx.coroutines.flow`; y `TextField`, el de `androidx.compose.material3`.
 
 | Línea | Qué hace |
 |---|---|
@@ -90,6 +108,26 @@ Cambiar la app para que cuente cuántas veces se ha abierto: `Veces abierta: 3`.
 <summary>Solución</summary>
 
 ```kotlin
+package dam.nota
+
+import android.content.Context
+import android.os.Bundle
+import androidx.activity.ComponentActivity
+import androidx.activity.compose.setContent
+import androidx.activity.enableEdgeToEdge
+import androidx.compose.foundation.layout.safeDrawingPadding
+import androidx.compose.material3.Text
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Modifier
+import androidx.datastore.preferences.core.edit
+import androidx.datastore.preferences.core.intPreferencesKey
+import androidx.datastore.preferences.preferencesDataStore
+import androidx.lifecycle.lifecycleScope
+import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.launch
+
 val Context.datos by preferencesDataStore("datos")
 val VECES = intPreferencesKey("veces")
 
