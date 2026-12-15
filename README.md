@@ -6,7 +6,7 @@ Materiales del módulo de **Programación multimedia y dispositivos móviles (PM
 
 | Fecha | Qué cambia |
 |---|---|
-| 15&nbsp;dic | Semana del 14 al 18 de diciembre: dos apps pequeñas en Android, `ajustes` (guardar una preferencia con DataStore) y `aviso` (una notificación que llega aunque la app esté cerrada, con WorkManager), con los apuntes y las actividades de la [web del módulo](https://mrpiay.github.io/FPDAM/PMDM/1a-evaluacion/) ([2026_12_14-18/actividades](2026_12_14-18/actividades)) |
+| 15&nbsp;dic | Semana del 14 al 18 de diciembre: dos apps mínimas en Android, `nota` (recordar un texto con DataStore) y `aviso` (una notificación con la app cerrada, con WorkManager), y un ejercicio final que las junta ([2026_12_14-18/actividades](2026_12_14-18/actividades)) |
 | 4&nbsp;dic | El banco de preguntas empieza con las 25 preguntas del examen parcial, y las demás son del mismo tipo, sobre el Centro de acogida, Hola Flutter y ValoraDart. Sustituye al simulacro: [sin las respuestas](programacion/banco-preguntas.md) y [con las respuestas y su explicación](programacion/banco-preguntas-solucion.md) |
 | 3&nbsp;dic | Repaso: **Puertas lógicas**, una calculadora de puertas lógicas hecha en Android y en Flutter, con práctica, teoría, proyecto inicial y proyecto terminado de cada versión ([2026_11_30-12_04/actividades](2026_11_30-12_04/actividades#5-puertas-lógicas)) |
 | 30&nbsp;nov | Semana del 30 de noviembre al 4 de diciembre, de repaso y examen parcial: qué se hace en cada sesión para terminar las actividades guiadas y repasar con el banco de preguntas ([2026_11_30-12_04/actividades](2026_11_30-12_04/actividades)) |
