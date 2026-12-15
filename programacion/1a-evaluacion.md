@@ -14,7 +14,7 @@ Porcentajes sobre la nota de la evaluación: entre todas las partes suman 100 %.
 |---|---|---|
 | **P** · exámenes parciales | 40 % | Lo evaluado por Julia: P1 (Julia) 12,7 %, «Tarea 1» (Julia) 2,5 %<br>P2 · vie 4 dic: 24,8 % |
 | **A** · actividades guiadas | 20 % | 3 actividades, 6,7 % cada una. Nivel de implementación (50 %) y de comprensión (50 %) |
-| **F** · examen final | 30 % | vie 11 dic |
+| **F** · examen final | 30 % | vie&nbsp;11&nbsp;dic |
 | **R** · autoevaluación | 10 % | Una sola, la semana del examen final: una tarea de Teams con la [plantilla de autoevaluación](autoeval1_pmdm.xlsx) |
 | **C** · cuestionarios | — | 3 cuestionarios. No tienen nota propia, pero su entrega es obligatoria: sin todos ellos entregados, la R es un 0 |
 
@@ -124,14 +124,14 @@ La autoevaluación (R) se hace una sola vez, la semana del examen final, con la 
 
 | Semana | Qué se trabaja | Cómo se evalúa | Exámenes |
 |---|---|---|---|
-| Antes del 2 nov<br>[repaso Julia](../repaso-julia/apuntes)<br>[examen de octubre](../examen-julia/enunciado.md) | Lo evaluado por Julia | «Tarea 1» (Julia) (2,5 %) | **P1 (Julia)** (12,7 %) |
-| [2–6 nov](../2026_11_02-06)<br>[apuntes](../2026_11_02-06/apuntes) · [actividades](../2026_11_02-06/actividades) | UD1 · Limitaciones, configuraciones, perfiles y estructura de una app<br>UD1 · Entorno, modificar una app y emuladores<br>UD1 · Tecnologías de desarrollo: nativas y multiplataforma (Flutter)<br>UD2 · Kotlin y Compose: estructura de clases e interfaz<br>UD2 · Pruebas en emuladores y documentar | A1 (6,7 %), C1 | — |
-| [9–13 nov](../2026_11_09-13)<br>[apuntes](../2026_11_09-13/apuntes) · [actividades](../2026_11_09-13/actividades) | UD3 · Persistencia: Room y preferencias<br>UD3 · Permisos, tareas en segundo plano y localización<br>UD3 · Conexiones HTTP y sensores: la teoría<br>UD3 · Bluetooth y desplegar en un móvil real: la teoría<br>UD4 · Un permiso y la cámara | A2 (6,7 %), C2 | — |
-| [16–20 nov](../2026_11_16-20)<br>[apuntes](../2026_11_16-20/apuntes) · [actividades](../2026_11_16-20/actividades) | UD1 · Multiplataforma (Flutter): la teoría<br>UD2 · Probar la app y documentarla<br>UD3 · La ubicación, con su permiso; el segundo plano (WorkManager) y los mapas, en teoría<br>UD3 · Cargar los animales desde Internet (Retrofit) y un sensor: agitar para refrescar<br>UD3 · Generar el APK de la app; Bluetooth, en teoría<br>UD4 · La foto del animal: reducirla a JPEG y mostrarla; los formatos, en teoría<br>UD4 · Un sonido al adoptar y una animación en la tarjeta; el vídeo, en teoría<br>UD4 · Generar el APK, depurar con Logcat, probar y documentar | A3 (6,7 %), C3 | — |
-| [23–27 nov](../2026_11_23-27)<br>[actividades](../2026_11_23-27/actividades) | UD2 · Flutter en la práctica (actividad 7 de la programación): instalarlo, el lenguaje Dart y una app (ValoraFlutter) | — | — |
-| [30 nov–4 dic](../2026_11_30-12_04)<br>[actividades](../2026_11_30-12_04/actividades) | Repaso (mar 1 y mié 2) | — | **P2** (24,8 %), vie 4 dic |
-| 7–11 dic | Repaso (mié 9) | R (10 %) | **F** (30 %), vie 11 dic |
-| [14–18 dic](../2026_12_14-18)<br>[actividades](../2026_12_14-18/actividades) | Revisión de proyectos y autoevaluación (mar 15)<br>UD3 · En la práctica: preferencias con DataStore, y notificaciones y segundo plano con WorkManager (entran en la 2ª evaluación) | Cierre de la 1ª evaluación · jue 17 | — |
+| Antes&nbsp;del&nbsp;2&nbsp;nov<br>[repaso&nbsp;Julia](../repaso-julia/apuntes)<br>[examen&nbsp;de&nbsp;octubre](../examen-julia/enunciado.md) | Lo evaluado por Julia | «Tarea 1» (Julia) (2,5 %) | **P1 (Julia)** (12,7 %) |
+| [2–6&nbsp;nov](../2026_11_02-06)<br>[apuntes](../2026_11_02-06/apuntes)&nbsp;·&nbsp;[actividades](../2026_11_02-06/actividades) | UD1 · Limitaciones, configuraciones, perfiles y estructura de una app<br>UD1 · Entorno, modificar una app y emuladores<br>UD1 · Tecnologías de desarrollo: nativas y multiplataforma (Flutter)<br>UD2 · Kotlin y Compose: estructura de clases e interfaz<br>UD2 · Pruebas en emuladores y documentar | A1 (6,7 %), C1 | — |
+| [9–13&nbsp;nov](../2026_11_09-13)<br>[apuntes](../2026_11_09-13/apuntes)&nbsp;·&nbsp;[actividades](../2026_11_09-13/actividades) | UD3 · Persistencia: Room y preferencias<br>UD3 · Permisos, tareas en segundo plano y localización<br>UD3 · Conexiones HTTP y sensores: la teoría<br>UD3 · Bluetooth y desplegar en un móvil real: la teoría<br>UD4 · Un permiso y la cámara | A2 (6,7 %), C2 | — |
+| [16–20&nbsp;nov](../2026_11_16-20)<br>[apuntes](../2026_11_16-20/apuntes)&nbsp;·&nbsp;[actividades](../2026_11_16-20/actividades) | UD1 · Multiplataforma (Flutter): la teoría<br>UD2 · Probar la app y documentarla<br>UD3 · La ubicación, con su permiso; el segundo plano (WorkManager) y los mapas, en teoría<br>UD3 · Cargar los animales desde Internet (Retrofit) y un sensor: agitar para refrescar<br>UD3 · Generar el APK de la app; Bluetooth, en teoría<br>UD4 · La foto del animal: reducirla a JPEG y mostrarla; los formatos, en teoría<br>UD4 · Un sonido al adoptar y una animación en la tarjeta; el vídeo, en teoría<br>UD4 · Generar el APK, depurar con Logcat, probar y documentar | A3 (6,7 %), C3 | — |
+| [23–27&nbsp;nov](../2026_11_23-27)<br>[actividades](../2026_11_23-27/actividades) | UD2 · Flutter en la práctica (actividad 7 de la programación): instalarlo, el lenguaje Dart y una app (ValoraFlutter) | — | — |
+| [30&nbsp;nov–4&nbsp;dic](../2026_11_30-12_04)<br>[actividades](../2026_11_30-12_04/actividades) | Repaso (mar 1 y mié 2) | — | **P2** (24,8&nbsp;%),&nbsp;vie&nbsp;4&nbsp;dic |
+| 7–11&nbsp;dic | Repaso (mié 9) | R (10 %) | **F** (30&nbsp;%),&nbsp;vie&nbsp;11&nbsp;dic |
+| [14–18&nbsp;dic](../2026_12_14-18)<br>[actividades](../2026_12_14-18/actividades) | Revisión de proyectos y autoevaluación (mar 15)<br>UD3 · En la práctica: preferencias con DataStore, y notificaciones y segundo plano con WorkManager (entran en la 2ª evaluación) | Cierre de la 1ª evaluación · jue 17 | — |
 
 ## Notas
 

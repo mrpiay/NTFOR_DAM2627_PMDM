@@ -4,9 +4,9 @@ Semana de repaso, sin actividad guiada nueva. El viernes 4 es el examen parcial 
 
 | Cuándo | Qué se hace |
 |---|---|
-| Martes 1 | [1. Terminar las actividades guiadas](#1-terminar-las-actividades-guiadas) y [2. ValoraPMDM y Flutter](#2-valorapmdm-y-flutter) |
-| Miércoles 2 | [3. El banco de preguntas](#3-el-banco-de-preguntas) |
-| Viernes 4 (13:00 y 13:50) | Examen parcial **P2** |
+| Martes&nbsp;1 | [1. Terminar las actividades guiadas](#1-terminar-las-actividades-guiadas) y [2. ValoraPMDM y Flutter](#2-valorapmdm-y-flutter) |
+| Miércoles&nbsp;2 | [3. El banco de preguntas](#3-el-banco-de-preguntas) |
+| Viernes&nbsp;4 (13:00&nbsp;y&nbsp;13:50) | Examen parcial **P2** |
 
 ## 1. Terminar las actividades guiadas
 

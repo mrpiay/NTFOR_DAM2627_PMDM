@@ -9,10 +9,10 @@ Dos apps pequeñas, de una sola pantalla, con Kotlin y Compose. Se siguen paso a
 
 | Día | Sesión | Qué se hace |
 |---|---|---|
-| Miércoles 16 | 8:30 | Apuntes: [lo que se guarda en el móvil][ap-1]. `ajustes`: [paso 1, crear el proyecto][a32-1], y [paso 2, la pantalla][a32-2] |
+| Miércoles&nbsp;16 | 8:30 | Apuntes: [lo que se guarda en el móvil][ap-1]. `ajustes`: [paso 1, crear el proyecto][a32-1], y [paso 2, la pantalla][a32-2] |
 | | 9:20 | Apuntes: [DataStore][ap-3]. `ajustes`: [paso 3, leer y guardar el peso][a32-3], y [paso 4, unirlo con la pantalla][a32-4] |
 | | 10:10 | `ajustes`: [Hazlo tú][a32-h]. `aviso`: [paso 1, crear el proyecto y su permiso][a36-1], y [paso 2, la pantalla][a36-2] |
-| Viernes 18 | 13:00 | Apuntes: [permisos][ap-6], y [notificaciones y segundo plano][ap-9]. `aviso`: [paso 3, la notificación][a36-3], y [paso 4, pedir el permiso y avisar al momento][a36-4] |
+| Viernes&nbsp;18 | 13:00 | Apuntes: [permisos][ap-6], y [notificaciones y segundo plano][ap-9]. `aviso`: [paso 3, la notificación][a36-3], y [paso 4, pedir el permiso y avisar al momento][a36-4] |
 | | 13:50 | `aviso`: [paso 5, avisar más tarde con WorkManager][a36-5], y [Hazlo tú][a36-h] |
 
 ## Al terminar se sabe
