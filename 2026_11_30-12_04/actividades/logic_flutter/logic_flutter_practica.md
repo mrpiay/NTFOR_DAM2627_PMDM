@@ -21,7 +21,8 @@ Esta práctica sirve, sobre todo, para entender **cómo se conectan esas tres ca
 | [Visual Studio Code](logic_flutter_teoria.md#visual-studio-code) con la extensión [Flutter](logic_flutter_teoria.md#la-extensión-flutter) | El editor: se escribe el código, se ejecuta la app y se ven los errores |
 | [Dart](logic_flutter_teoria.md#2-dart) | El lenguaje en el que está escrita la app |
 | [Flutter](logic_flutter_teoria.md#3-flutter) y [Material 3](logic_flutter_teoria.md#material-3-y-materialapp) | La forma de hacer la pantalla, con widgets de Dart, y sus componentes |
-| La [terminal](logic_flutter_teoria.md#la-terminal-y-la-orden-flutter) y la orden `flutter` | Crea el proyecto, descarga los paquetes, analiza el código y genera el APK |
+| La [terminal](logic_flutter_teoria.md#la-terminal-y-la-orden-flutter) y la orden `flutter` | Crea el proyecto, descarga los paquetes, analiza el código y genera el APK y la versión web |
+| [GitHub](https://github.com) | Guarda los archivos de la versión web y los publica en una dirección |
 | El [emulador](logic_flutter_teoria.md#el-emulador) | Un móvil Android dentro del ordenador, para probar la app |
 
 ## Cómo se lee esta práctica
@@ -61,6 +62,7 @@ Cada palabra técnica enlaza, la primera vez que aparece, con su explicación en
   - [Paso 8 · El ViewModel](#paso-8--el-viewmodel)
   - [Paso 9 · Probar la app](#paso-9--probar-la-app)
   - [Paso 10 · Generar el APK](#paso-10--generar-el-apk)
+  - [Paso 11 · Publicar la app en la web](#paso-11--publicar-la-app-en-la-web)
 - [Si algo falla](#si-algo-falla)
 - [Los archivos del proyecto](#los-archivos-del-proyecto)
 
@@ -1167,6 +1169,34 @@ Las piezas, el marco, el carrusel y los `Expanded` no cambian. **Cambia quién g
 
 **Comprueba que…** la app instalada desde el APK hace todo lo del paso 9.
 
+## Paso 11 · Publicar la app en la web
+
+**Qué se quiere.** Que cualquiera pueda abrir la app desde el navegador, con una dirección y sin instalar nada.
+
+**Dónde.** En la terminal de VS Code, en la carpeta del proyecto, y en la página de [GitHub](https://github.com), con la sesión iniciada.
+
+**Cómo.**
+
+1. Genera la [versión web](logic_flutter_teoria.md#la-versión-web) de la app:
+
+   ```
+   flutter build web --base-href /puertas-logicas/
+   ```
+
+   `/puertas-logicas/` es el nombre que va a tener el repositorio, entre dos barras: con él, la página sabe en qué dirección están sus archivos.
+
+2. Al terminar, la terminal dice dónde está: `build\web`. Dentro tiene que haber un `index.html`.
+3. En GitHub, crea el repositorio: **+** › **New repository**. El nombre es `puertas-logicas`, se elige **Public**, se activa **Add README** y se pulsa **Create repository**.
+4. En el repositorio, **Add file** › **Upload files**. Abre `build\web` en el Explorador de archivos, selecciona todo lo que hay dentro con **Ctrl + A** y arrástralo a la página. Se sube **lo de dentro** de `web`, no la carpeta: `index.html` tiene que quedar suelto en el repositorio.
+5. Espera a que se carguen todos los archivos y pulsa **Commit changes**.
+6. Activa la web en **Settings** › **Pages**: en **Source**, **Deploy from a branch**; en **Branch**, `main` y `/ (root)`; y **Save**.
+7. La publicación se ve en la pestaña **Actions** del repositorio. Cuando sale con la marca verde, abre `https://<tu-usuario>.github.io/puertas-logicas/`. `<tu-usuario>` es tu nombre de usuario de GitHub, sin `<` ni `>`.
+
+- **El repositorio es público:** cualquiera puede ver lo que se sube. Nunca se suben contraseñas, claves ni datos personales.
+- **Lo que se sube es la app compilada**, no el código de `lib`. Si el código cambia, se repiten los puntos 1, 4 y 5.
+
+**Comprueba que…** en esa dirección, la app hace lo de los puntos 1 a 5 y 7 de la tabla del paso 9. En el ordenador, las puertas se arrastran con el ratón. Después, abre la misma dirección en el móvil.
+
 ---
 
 ## Si algo falla
@@ -1183,6 +1213,8 @@ Las piezas, el marco, el carrusel y los `Expanded` no cambian. **Cambia quién g
 | Al pulsar, el circuito vuelve siempre al inicio | El ViewModel se crea dentro de un `build`, y no en `main` (paso 8.3) |
 | El panel **Flutter Widget Preview** sale vacío | Abrir el archivo que tiene la vista previa, y que no haya errores en **Problems** |
 | Un cambio en el código no se ve | Guardar el archivo. Si es un cambio en `main`, en lo que se crea al arrancar o de `StatelessWidget` a `StatefulWidget`, hace falta reiniciar la app: **Ctrl + Mayús + F5** |
+| La dirección de la web da un error 404 | La publicación no ha terminado (pestaña **Actions**), Pages no está activado, o `index.html` está dentro de una carpeta `web` y no suelto en el repositorio (paso 11) |
+| La dirección de la web sale en blanco | El nombre de `--base-href` no es el del repositorio, letra por letra, o le falta una barra: se compila otra vez y se vuelve a subir (paso 11) |
 
 ## Los archivos del proyecto
 

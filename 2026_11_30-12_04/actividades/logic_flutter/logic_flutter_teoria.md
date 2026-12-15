@@ -56,6 +56,7 @@ Una **terminal** es una ventana donde se escriben órdenes. **`flutter`** es la 
 | `flutter analyze` | Busca errores en el código, como la pestaña *Problems* |
 | `flutter run` | Ejecuta la app, como **F5** |
 | `flutter build apk --debug` | Genera el [APK](#el-apk) |
+| `flutter build web --base-href /<repositorio>/` | Genera la [versión web](#la-versión-web) |
 
 Al crear un proyecto se le dan opciones, que empiezan por `--`:
 
@@ -74,7 +75,7 @@ Al crear un proyecto se le dan opciones, que empiezan por `--`:
 | `web/` | La parte de la web: la página `index.html` en la que se carga la app en el navegador. No se toca |
 | `android/app/src/main/AndroidManifest.xml` | El manifiesto: describe la app ante Android. Su `android:label` es el nombre que se ve debajo del icono |
 | `test/` | Pruebas automáticas. La plantilla trae una del contador de ejemplo |
-| `build/` | Lo que genera la compilación, como el APK. Se crea solo |
+| `build/` | Lo que genera la compilación, como el APK o la versión web. Se crea solo |
 
 La plantilla trae una app de ejemplo, un contador con un botón **+**, toda en `main.dart`.
 
@@ -155,6 +156,21 @@ Se instala de dos formas:
 - **En un móvil**, copiándolo y abriéndolo con la app de archivos.
 
 El APK *debug* sirve para probar. Para publicar una app en una tienda se genera una versión firmada, *release*.
+
+### La versión web
+
+`flutter build web` genera la app como una página web, en la carpeta `build\web`. Es el equivalente al APK, pero para el navegador:
+
+| Archivo o carpeta | Qué es |
+|---|---|
+| `index.html` | La página que abre el navegador. Su línea `<base href="…">` dice en qué dirección está la app: es lo que se escribe en `--base-href` |
+| `flutter_bootstrap.js` y `flutter.js` | Arrancan Flutter en la página |
+| `main.dart.js` | El código Dart de la app y el de Flutter, convertido a JavaScript, que es lo que entiende el navegador |
+| `canvaskit/` | El motor que dibuja los widgets en la página |
+| `assets/` | Las fuentes, los iconos y los demás recursos de la app |
+| `icons/`, `favicon.png` y `manifest.json` | Los iconos y el nombre de la app en el navegador y al instalarla |
+
+No hace falta un servidor que ejecute nada: **la app funciona dentro del navegador**. Basta con un sitio que entregue esos archivos, como **GitHub Pages**, que publica los de un repositorio en `https://<usuario>.github.io/<repositorio>/`. Con doble clic en `index.html` sale en blanco: el navegador no deja que una página abierta desde el disco cargue el motor ni las fuentes.
 
 ---
 
