@@ -6,6 +6,7 @@ Materiales del módulo de **Programación multimedia y dispositivos móviles (PM
 
 | Fecha | Qué cambia |
 |---|---|
+| 15 dic | Semana del 14 al 18 de diciembre: dos apps pequeñas en Android, `ajustes` (guardar una preferencia con DataStore) y `aviso` (una notificación que llega aunque la app esté cerrada, con WorkManager), con los apuntes y las actividades de la [web del módulo](https://mrpiay.github.io/FPDAM/PMDM/1a-evaluacion/) ([2026_12_14-18/actividades](2026_12_14-18/actividades)) |
 | 4 dic | El banco de preguntas empieza con las 25 preguntas del examen parcial, y las demás son del mismo tipo, sobre el Centro de acogida, Hola Flutter y ValoraDart. Sustituye al simulacro: [sin las respuestas](programacion/banco-preguntas.md) y [con las respuestas y su explicación](programacion/banco-preguntas-solucion.md) |
 | 3 dic | Repaso: **Puertas lógicas**, una calculadora de puertas lógicas hecha en Android y en Flutter, con práctica, teoría, proyecto inicial y proyecto terminado de cada versión ([2026_11_30-12_04/actividades](2026_11_30-12_04/actividades#5-puertas-lógicas)) |
 | 30 nov | Semana del 30 de noviembre al 4 de diciembre, de repaso y examen parcial: qué se hace en cada sesión para terminar las actividades guiadas y repasar con el banco de preguntas ([2026_11_30-12_04/actividades](2026_11_30-12_04/actividades)) |
@@ -15,7 +16,6 @@ Materiales del módulo de **Programación multimedia y dispositivos móviles (PM
 | 26 nov | La guía de **ValoraFlutter** construye la pantalla en siete pasos, del 4 al 10: cada uno añade una idea, se prueba en el emulador y separa lo que ya se sabe de Dart de lo nuevo de Flutter, con el porqué de cada cosa ([guia-ValoraFlutter.md](2026_11_23-27/actividades/guia-ValoraFlutter.md#cómo-se-construye-la-pantalla-pasos-4-a-10)). El código de cada paso, para abrirlo en el emulador, en [ValoraFlutter-pasos.zip](2026_11_23-27/actividades/ValoraFlutter-pasos.zip) |
 | 23 nov | Soluciones del cuestionario C3 y la app del Centro de Acogida completa ([2026_11_16-20/soluciones](2026_11_16-20/soluciones)) |
 | 23 nov | Semana del 23 al 27: **Flutter** (UD2), con tres proyectos guiados, en orden: **Hola Flutter** (instalar Flutter y la primera app), **ValoraDart** (el lenguaje Dart) y **ValoraFlutter** (ValoraPMDM hecha con Flutter, para comparar las dos). La guía de **ValoraPMDM**, para repasar, suma las barras animadas y el detalle de una nota (pasos 13 y 14). El repaso, el martes 1, el miércoles 2 y el miércoles 9 ([2026_11_23-27](2026_11_23-27)) |
-| 17 nov | Las **actividades guiadas (A)** se califican, una vez terminadas, por su **nivel de implementación y comprensión**: la mitad de la nota es cuánto funciona o se ha completado y la otra mitad, cuánto se sabe explicar, con 4 preguntas sobre el diseño y la arquitectura del proyecto ([rúbricas](programacion/1a-evaluacion.md#rúbricas)) |
 
 ## Fechas importantes
 
@@ -55,6 +55,7 @@ Junto a cada archivo, GitHub muestra cuándo cambió por última vez y qué se c
 | Del 16 al 20 de noviembre | [actividades](2026_11_16-20/actividades) | [apuntes](2026_11_16-20/apuntes) | [cuestionario](2026_11_16-20/cuestionario.md) | [soluciones](2026_11_16-20/soluciones) |
 | Del 23 al 27 de noviembre | [actividades](2026_11_23-27/actividades) | — | — | — |
 | Del 30 de noviembre al 4 de diciembre | [actividades](2026_11_30-12_04/actividades) | — | — | — |
+| Del 14 al 18 de diciembre | [actividades](2026_12_14-18/actividades) | — | — | — |
 
 ## Cómo usar los materiales
 
