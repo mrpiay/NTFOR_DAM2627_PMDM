@@ -83,7 +83,13 @@ fun mostrarAviso(context: Context) {
 
 ### Paso 4 · Añadir la biblioteca
 
-*File › Project Structure › Dependencies* › módulo **app** › **+** › **Library Dependency**: `androidx.work:work-runtime`, versión **2.11.2**.
+1. Abrir **`build.gradle.kts (Module :app)`** y añadir esta línea dentro de `dependencies {`:
+
+```kotlin
+    implementation("androidx.work:work-runtime:2.11.2")
+```
+
+2. Pulsar **Sync Now**, arriba a la derecha, y esperar a que termine.
 
 ### Paso 5 · Dejar el encargo
 

@@ -11,7 +11,7 @@ Junta las dos apps. En una caja de texto se escriben los **segundos**. Al salir 
 
 Se parte del proyecto `aviso`.
 
-1. Añadir la biblioteca `androidx.datastore:datastore-preferences`, versión **1.2.1**.
+1. Añadir la biblioteca de DataStore en `build.gradle.kts (Module :app)`, como en `nota`, y pulsar **Sync Now**.
 2. Traer de `nota` el archivo y la clave. La clave se llama ahora `segundos`.
 3. Cambiar el `Text` por la caja de texto, con `leer()` y `guardar()`. Si no hay nada guardado, sale `10`.
 4. En `onStop`, encargar el aviso con los segundos de la caja.

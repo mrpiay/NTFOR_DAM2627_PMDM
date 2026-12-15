@@ -10,8 +10,13 @@ Una caja de texto. Lo que se escribe sigue ahí al cerrar la app y volver a abri
 
 ## Paso 2 · Añadir DataStore
 
-1. *File › Project Structure › Dependencies* › módulo **app** › **+** › **Library Dependency**.
-2. Buscar `androidx.datastore:datastore-preferences`, elegir la versión **1.2.1** y pulsar **OK** en las dos ventanas.
+1. Abrir **`build.gradle.kts (Module :app)`** y añadir esta línea dentro de `dependencies {`:
+
+```kotlin
+    implementation("androidx.datastore:datastore-preferences:1.2.1")
+```
+
+2. Pulsar **Sync Now**, arriba a la derecha, y esperar a que termine.
 
 ## Paso 3 · El código
 
