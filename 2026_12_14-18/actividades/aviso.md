@@ -139,13 +139,15 @@ class Aviso(context: Context, params: WorkerParameters) : Worker(context, params
 
 Es importante pulsar antes **Inicio**: así se llama a `onStop` y da tiempo a dejar el encargo. Con **Stop** (■), en Android Studio, el aviso no llega, porque detiene la app a la fuerza y anula sus encargos.
 
-## Hazlo tú
+### Paso 7 · Cambiar el texto y el tiempo
 
-Cambiar el texto de la notificación y que llegue al minuto. Mientras tanto, abrir otra app.
+1. En `mostrarAviso`, cambiar el texto de `setContentTitle` por `Hora de beber agua`.
+2. En `onStop`, cambiar el 10 por 60: `encargarAviso(this, 60)`.
+3. Pulsar ▶, después **Inicio**, cerrar la app desde las recientes y abrir otra app.
+4. Al minuto, o un poco más, llega el aviso con el texto nuevo, encima de la otra app.
 
-<details>
-<summary>Solución</summary>
+## Para explicar con la app delante
 
-En `mostrarAviso`, el texto de `setContentTitle`. En `onStop`, `encargarAviso(this, 60)`.
-
-</details>
+- Quién cuenta los segundos cuando la app está cerrada.
+- Para qué sirve el canal.
+- Por qué aquí no vale `launch`, como en `candado`: esa corrutina depende de la pantalla y se cancela al cerrarla.
