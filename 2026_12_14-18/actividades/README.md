@@ -9,8 +9,8 @@ Dos apps mínimas, una para cada idea.
 
 | Día | Sesión | Qué se hace |
 |---|---|---|
-| Miércoles&nbsp;16 | 8:30 | [`candado`](candado.md): pasos 1 a 3, y qué es DataStore |
-| | 9:20 | [`candado`](candado.md): pasos 4 a 6, el `Text` y el `TextField` |
+| Miércoles&nbsp;16 | 8:30 | [`candado`](candado.md): parte 1, guardar y leer un texto con DataStore |
+| | 9:20 | [`candado`](candado.md): parte 2, la contraseña: crearla, acertarla, cambiarla y borrarla |
 | | 10:10 | [`aviso`](aviso.md), parte 1: la notificación |
 | Viernes&nbsp;18 | 13:00 | [`aviso`](aviso.md), parte 2: pasos 4 y 5, WorkManager |
 | | 13:50 | [`aviso`](aviso.md), parte 2: pasos 6 y 7, probarlo y cambiarlo |
