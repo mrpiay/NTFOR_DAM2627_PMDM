@@ -13,5 +13,5 @@ Dos apps mínimas, una para cada idea, y una demo en DartPad.
 | Miércoles&nbsp;16 | 8:30 | [`candado`](candado.md): parte 1, guardar y leer un texto con DataStore |
 | | 9:20 | [`candado`](candado.md): parte 2, la contraseña: crearla, acertarla, cambiarla y borrarla |
 | | 10:10 | [`aviso`](aviso.md), parte 1: la notificación |
-| Viernes&nbsp;18 | 13:00 | [`aviso`](aviso.md), parte 2: pasos 4 a 7, WorkManager |
-| | 13:50 | [La entrevista](entrevista.md): la app misterio, en DartPad |
+| Viernes&nbsp;18 | 13:00 | [La entrevista](entrevista.md): pasos 1 y 2, las dos apps maestras |
+| | 13:50 | [La entrevista](entrevista.md): paso 3, el código de la app misterio |
