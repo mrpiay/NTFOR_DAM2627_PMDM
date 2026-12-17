@@ -1,0 +1,276 @@
+# La entrevista · La app misterio
+
+Una empresa convoca a una entrevista y pide una demo: **una app en media hora**. Hay dos restricciones:
+
+1. **No se puede usar un entorno de desarrollo local.** Ni Android Studio ni VS Code: solo un navegador.
+2. **No se puede usar IA ni copiar y pegar una app ya hecha.** El código se escribe a mano.
+
+La primera se resuelve con **[DartPad](https://dartpad.dev)**, que ejecuta Flutter en el navegador, sin instalar nada.
+
+Para la segunda hay un **truco**: escribir a mano una app muy corta, la **app maestra**, que descarga y ejecuta otra app, ya compilada o escrita en un repositorio propio de GitHub.
+
+Esa otra es la **app misterio**: nadie sabe qué es hasta que se pulsa **Run**.
+
+## Una app que ejecuta una web app
+
+La app maestra es como un navegador pequeño metido en una app: dentro tiene un **marco** (un `iframe`), y en el marco se ejecuta una **web app**.
+
+En los móviles se hace a menudo y tiene nombre: **app híbrida**. Es una app nativa cuyo contenido es una web app, que se ve dentro de un **WebView**. Así se cambia la web sin publicar otra versión de la app.
+
+Hay dos formas de darle la web app al marco, y cada una es una app maestra:
+
+| App maestra | Qué recibe el marco | Qué trae de GitHub |
+|---|---|---|
+| `descarga` | `src`: **dónde está** la web app | Una app de Flutter ya compilada para web |
+| `evalua` | `srcdoc`: **el código** de la web app, en un texto | Un archivo con HTML y JavaScript |
+
+**El límite de `src`:** cada web decide si deja que la metan en un marco.
+
+| Web | ¿Se puede meter en el marco? |
+|---|---|
+| Una app propia en GitHub Pages | Sí |
+| Un vídeo de YouTube (`/embed/…`) o un mapa de OpenStreetMap | Sí: están pensados para eso |
+| Google o GitHub | No: lo prohíben con la cabecera `X-Frame-Options`, para que nadie ponga su página dentro de otra y engañe al usuario |
+
+Con `srcdoc` no hay ese límite, porque no se pide nada a ninguna web: la app maestra ya tiene el código.
+
+## Paso 1 · `descarga`: ejecutar una app ya compilada
+
+1. Abrir [dartpad.dev](https://dartpad.dev). Sale una app de ejemplo, en `main.dart`.
+2. Pulsar dentro del código, **Ctrl + A**, y escribir esto encima:
+
+```dart
+import 'dart:js_interop';
+import 'dart:js_interop_unsafe';
+
+import 'package:flutter/widgets.dart';
+
+const direccion = 'https://mrpiay.github.io/NTFOR_DAM2627_PMDM/misterio/';
+
+void main() {
+  runApp(
+    HtmlElementView.fromTagName(
+      tagName: 'iframe',
+      onElementCreated: (marco) {
+        (marco as JSObject)['src'] = direccion.toJS;
+      },
+    ),
+  );
+}
+```
+
+3. Pulsar **Run** y descubrir el misterio.
+
+| Código | Qué hace |
+|---|---|
+| `direccion` | Dónde está la app: la carpeta `misterio` del repositorio, publicada con GitHub Pages |
+| `HtmlElementView.fromTagName` | Un widget que mete una pieza de HTML dentro de la app de Flutter |
+| `'iframe'` | La pieza: un marco que muestra otra página |
+| `marco['src'] = direccion` | Le dice al marco **qué página** abrir |
+| `as JSObject` y `.toJS` | El marco es del navegador, que habla JavaScript. Pasan de Dart a JavaScript |
+
+### La web app, servida desde GitHub Pages
+
+La app maestra muestra la web app que **GitHub Pages** sirve en `direccion`. Es la app misterio: hecha con Flutter, compilada con `flutter build web` y subida a la carpeta `misterio` del repositorio, como la de [puertas lógicas](https://mrpiay.github.io/NTFOR_DAM2627_PMDM/logic/).
+
+GitHub puede dar el mismo archivo de dos formas, y solo una vale para el marco:
+
+| Dirección | Cómo lo da GitHub | En el marco |
+|---|---|---|
+| `raw.githubusercontent.com/…` (el repositorio) | Como **texto**, y prohíbe ejecutar scripts | Se ve el código, pero no se ejecuta |
+| `mrpiay.github.io/…` (GitHub Pages) | Como **página web** | Se ejecuta la app |
+
+Además, una app de Flutter compilada no es un solo archivo, sino una carpeta: `index.html`, `main.dart.js`, `flutter_bootstrap.js`, `assets`… El marco abre `index.html`, y este va pidiendo los demás. Hace falta un **servidor web** que los entregue, y GitHub Pages es un servidor web gratuito, dentro del propio GitHub.
+
+**¿Y si se lee `index.html` como texto y se le da al marco con `srcdoc`, como en el paso 2?** No funciona. Leer un archivo trae solo ese archivo. `index.html` dice «ahora carga `flutter_bootstrap.js`», el marco lo busca y no lo encuentra, porque nadie lo sirve. La pantalla se queda en blanco.
+
+Con `misterio.html` del paso 2 sí funciona, porque todo el juego está dentro de ese único archivo: no pide nada más.
+
+## Paso 2 · `evalua`: ejecutar un texto
+
+### Añadir la biblioteca `http`
+
+1. A la izquierda, abrir **`pubspec.yaml`**.
+2. Debajo de `material_ui:`, añadir `http:` a la misma altura:
+
+```yaml
+  material_ui:
+  http:
+```
+
+3. Pulsar **Pub get** y esperar a que la consola diga `Changed 3 dependencies!`.
+
+### El código
+
+1. Volver a **`main.dart`** y dejarlo así:
+
+```dart
+import 'dart:js_interop';
+import 'dart:js_interop_unsafe';
+
+import 'package:flutter/widgets.dart';
+import 'package:http/http.dart' as http;
+
+const direccion =
+    'https://raw.githubusercontent.com/mrpiay/NTFOR_DAM2627_PMDM/main/2026_12_14-18/actividades/misterio.html';
+
+void main() async {
+  final codigo = await http.read(Uri.parse(direccion));
+  runApp(
+    HtmlElementView.fromTagName(
+      tagName: 'iframe',
+      onElementCreated: (marco) {
+        (marco as JSObject)['srcdoc'] = codigo.toJS;
+      },
+    ),
+  );
+}
+```
+
+2. Pulsar **Run**: sale el mismo juego.
+
+| Código | Qué hace |
+|---|---|
+| `await http.read(…)` | Descarga [`misterio.html`](misterio.html) del repositorio (`raw`) y lo guarda en `codigo`, que es un `String`. Aquí no hace falta GitHub Pages: el archivo se lee como texto |
+| `marco['srcdoc'] = codigo` | Le da al marco **el texto**, y el navegador lo ejecuta |
+
+### Verlo con un texto propio
+
+1. Cambiar la línea `final codigo = …` por esta:
+
+```dart
+  final codigo = '<h1>Hola</h1><script>document.write(2 + 3 * 4)</script>';
+```
+
+2. Pulsar **Run**: salen `Hola` y `14`. La cuenta estaba dentro de un texto y el navegador la ha hecho.
+
+## Qué cambia de una a otra
+
+| | `descarga` | `evalua` |
+|---|---|---|
+| Lo que hay en GitHub | Flutter compilado: una carpeta con muchos archivos | Un solo archivo de texto, con HTML y JavaScript |
+| El lenguaje del juego | Dart | JavaScript |
+| Para cambiar el juego | Se cambia el código, se vuelve a compilar y se sube | Se cambia el texto en GitHub |
+
+**¿Por qué el texto no está en Dart?** Porque Dart se compila antes de ejecutarse y el navegador no lo entiende. JavaScript sí: es el lenguaje que el navegador lee y ejecuta directamente.
+
+## Paso 3 · El código de la app misterio
+
+Es la app de Flutter que ejecuta `descarga`: este código, compilado con `flutter build web` y publicado en GitHub Pages. También funciona pegado en el `main.dart` de DartPad:
+
+```dart
+import 'package:material_ui/material_ui.dart';
+
+void main() => runApp(const Misterio());
+
+class Misterio extends StatelessWidget {
+  const Misterio({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return MaterialApp(
+      home: Scaffold(body: const Center(child: Parejas())),
+    );
+  }
+}
+
+// El juego: guarda las cartas y dibuja el tablero
+class Parejas extends StatefulWidget {
+  const Parejas({super.key});
+
+  @override
+  State<Parejas> createState() => _ParejasState();
+}
+
+class _ParejasState extends State<Parejas> {
+  final cartas = ['🚀', '🚀', '🐧', '🐧', '🎮', '🎮', '🍕', '🍕'];
+  final vistas = <int>[]; // las posiciones de las cartas destapadas
+  int primera = -1; // la primera carta del intento, o -1 si no hay
+  int intentos = 0;
+  bool esperando = false;
+
+  @override
+  void initState() {
+    super.initState();
+    cartas.shuffle();
+    cartas.insert(4, ''); // el centro no es una carta
+  }
+
+  Future<void> tocar(int i) async {
+    if (esperando || i == 4 || vistas.contains(i)) return;
+    setState(() => vistas.add(i));
+
+    // Es la primera de las dos: se recuerda
+    if (primera == -1) {
+      primera = i;
+      return;
+    }
+    // Es la segunda: un intento más
+    final otra = primera;
+    primera = -1;
+    setState(() => intentos++);
+
+    // No son iguales: se tapan al cabo de un segundo
+    if (cartas[i] != cartas[otra]) {
+      esperando = true;
+      await Future.delayed(const Duration(seconds: 1));
+      setState(() {
+        vistas.remove(i);
+        vistas.remove(otra);
+      });
+      esperando = false;
+    }
+  }
+
+  // Una casilla: el contador, en el centro, o una carta
+  Widget casilla(int i) {
+    var texto = vistas.contains(i) ? cartas[i] : '';
+    var color = vistas.contains(i) ? Colors.white : Colors.indigo;
+    if (i == 4) {
+      texto = '$intentos';
+      color = vistas.length == 8 ? Colors.green : Colors.amber;
+    }
+    return GestureDetector(
+      onTap: () => tocar(i),
+      child: Container(
+        width: 80,
+        height: 80,
+        margin: const EdgeInsets.all(4),
+        alignment: Alignment.center,
+        color: color,
+        child: Text(texto, style: const TextStyle(fontSize: 40)),
+      ),
+    );
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Column(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        for (var fila = 0; fila < 3; fila++)
+          Row(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              for (var columna = 0; columna < 3; columna++)
+                casilla(fila * 3 + columna),
+            ],
+          ),
+      ],
+    );
+  }
+}
+```
+
+| Código | Qué hace |
+|---|---|
+| `cartas` | Los 8 emojis, barajados. En la posición 4, la del centro, va el contador |
+| `vistas` | Las posiciones destapadas. Con las 8, el centro se pone verde |
+| `primera` | Recuerda la primera carta, para compararla con la segunda |
+| `esperando` | Mientras se ven dos cartas distintas, no se puede tocar otra |
+| `await Future.delayed(…)` | Espera un segundo sin congelar la app |
+| `casilla(fila * 3 + columna)` | Pasa de fila y columna a una posición de 0 a 8 |
+
+## Quién usa Flutter
+
+La web de Flutter enseña [apps de empresas reales](https://flutter.dev/showcase): Toyota, BMW, Google Pay o talabat, de pedidos a domicilio.

@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="es">
+<meta charset="utf-8">
+<style>
+  body { display: grid; grid-template-columns: repeat(3, 80px); gap: 8px; place-content: center; height: 95vh; }
+  button { height: 80px; font-size: 40px; border: 0; background: indigo; }
+  button.vista { background: lavender; }
+  #centro { background: gold; }
+</style>
+<body>
+<script>
+  const cartas = ['🚀', '🚀', '🐧', '🐧', '🎮', '🎮', '🍕', '🍕'];
+  cartas.sort(() => Math.random() - 0.5); // baraja
+  cartas.splice(4, 0, 0); // el centro es el contador
+
+  let primera = null; // la primera carta del intento
+  let intentos = 0;
+  let esperando = false;
+
+  function tapar(carta) {
+    carta.textContent = '';
+    carta.className = '';
+  }
+
+  function tocar(carta, emoji) {
+    if (esperando || carta.className === 'vista') return;
+    carta.textContent = emoji;
+    carta.className = 'vista';
+
+    // Es la primera de las dos: se recuerda
+    if (primera === null) {
+      primera = carta;
+      return;
+    }
+    // Es la segunda: un intento más
+    const otra = primera;
+    primera = null;
+    intentos++;
+    centro.textContent = intentos;
+
+    // No son iguales: se tapan al cabo de un segundo
+    if (carta.textContent !== otra.textContent) {
+      esperando = true;
+      setTimeout(() => {
+        tapar(carta);
+        tapar(otra);
+        esperando = false;
+      }, 1000);
+    } else if (document.querySelectorAll('.vista').length === 8) {
+      centro.style.background = 'limegreen';
+    }
+  }
+
+  // Las 9 casillas
+  cartas.forEach((emoji, i) => {
+    const casilla = document.createElement('button');
+    if (i === 4) {
+      casilla.id = 'centro';
+      casilla.textContent = intentos;
+    } else {
+      casilla.onclick = () => tocar(casilla, emoji);
+    }
+    document.body.append(casilla);
+  });
+</script>
+</body>
+</html>
