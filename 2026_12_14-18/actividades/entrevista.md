@@ -61,6 +61,12 @@ void main() {
 
 3. Pulsar **Run** y descubrir el misterio.
 
+| Import | Para qué |
+|---|---|
+| `package:flutter/widgets.dart` | Los widgets básicos de Flutter: `runApp` y `HtmlElementView`. No hace falta `material_ui`, porque no hay botones ni `Scaffold` |
+| `dart:js_interop` | Para hablar con el navegador: `JSObject` y `.toJS` |
+| `dart:js_interop_unsafe` | Para cambiar una propiedad de un objeto del navegador por su nombre, como en `marco['src']`. Se llama *unsafe* porque Dart no comprueba si ese nombre existe |
+
 | Código | Qué hace |
 |---|---|
 | `direccion` | Dónde está la app: la carpeta `misterio` del repositorio, publicada con GitHub Pages |
@@ -100,6 +106,8 @@ Con `misterio.html` del paso 2 sí funciona, porque todo el juego está dentro d
 
 3. Pulsar **Pub get** y esperar a que la consola diga `Changed 3 dependencies!`.
 
+`dart:` viene con Dart; `package:` es una biblioteca de fuera, que hay que añadir en `pubspec.yaml` y descargar con **Pub get**. Por eso `http` necesita este paso y `dart:js_interop` no. Si falta, sale el error `Target of URI doesn't exist: 'package:http/http.dart'`.
+
 ### El código
 
 1. Volver a **`main.dart`** y dejarlo así:
@@ -128,6 +136,10 @@ void main() async {
 ```
 
 2. Pulsar **Run**: sale el mismo juego.
+
+| Import | Para qué |
+|---|---|
+| `package:http/http.dart` as `http` | Descargar de Internet. `as http` hace que sus funciones se escriban `http.read` |
 
 | Código | Qué hace |
 |---|---|
