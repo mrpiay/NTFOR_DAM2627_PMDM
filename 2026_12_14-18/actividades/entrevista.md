@@ -92,6 +92,18 @@ Además, una app de Flutter compilada no es un solo archivo, sino una carpeta: `
 
 Con `misterio.html` del paso 2 sí funciona, porque todo el juego está dentro de ese único archivo: no pide nada más.
 
+### Otra app con la misma maestra
+
+1. En `direccion`, cambiar `misterio` por `logic`:
+
+```dart
+const direccion = 'https://mrpiay.github.io/NTFOR_DAM2627_PMDM/logic/';
+```
+
+2. Pulsar **Run**: sale la app de puertas lógicas.
+
+La app maestra no sabe qué app muestra: solo tiene una dirección. Vale cualquier app de Flutter compilada para web y publicada en GitHub Pages, también la de un repositorio propio.
+
 ## Paso 2 · `evalua`: ejecutar un texto
 
 ### Añadir la biblioteca `http`
