@@ -295,6 +295,58 @@ class _ParejasState extends State<Parejas> {
 | `await Future.delayed(…)` | Espera un segundo sin congelar la app |
 | `casilla(fila * 3 + columna)` | Pasa de fila y columna a una posición de 0 a 8 |
 
+## Paso 4 · `interpreta`: el texto en Dart, en el emulador
+
+`evalua` ejecuta un texto con HTML y JavaScript. Con la biblioteca **`flutter_eval`**, una app también puede ejecutar un texto con **código Flutter**: lo compila y lo interpreta mientras funciona. En DartPad no funciona, porque `flutter_eval` no funciona en el navegador. En Android sí.
+
+El texto es [`misterio.dart`](misterio.dart): el código del paso 3, con una sola diferencia, `import 'package:flutter/material.dart'`, que es el que conoce `flutter_eval`.
+
+1. En una terminal, en la carpeta de los proyectos de Flutter:
+
+```
+flutter create interpreta
+cd interpreta
+flutter pub add http flutter_eval
+```
+
+2. Abrir la carpeta `interpreta` en Android Studio y sustituir todo `lib/main.dart` por esto:
+
+```dart
+import 'package:flutter/widgets.dart';
+import 'package:flutter_eval/flutter_eval.dart';
+import 'package:http/http.dart' as http;
+
+const direccion =
+    'https://raw.githubusercontent.com/mrpiay/NTFOR_DAM2627_PMDM/main/2026_12_14-18/actividades/misterio.dart';
+
+void main() async {
+  final codigo = await http.read(
+    Uri.parse(direccion),
+  ); // un texto con código Flutter
+  runApp(
+    CompilerWidget(
+      packages: {
+        'misterio': {'main.dart': codigo},
+      },
+      library: 'package:misterio/main.dart',
+      function: 'Misterio.',
+    ),
+  );
+}
+```
+
+3. Elegir el emulador y pulsar ▶. Tras el logo de Flutter, el juego tarda unos segundos en salir: es el tiempo de compilar el texto.
+
+| Código | Qué hace |
+|---|---|
+| `http.read(…)` | Descarga `misterio.dart` como texto |
+| `CompilerWidget` | El widget de `flutter_eval` que compila el texto y muestra lo que dibuja |
+| `packages` | El texto, como si fuera el archivo `main.dart` de un paquete llamado `misterio` |
+| `library` | El archivo donde está lo que se ejecuta |
+| `function: 'Misterio.'` | Qué se ejecuta: el punto final indica el constructor de la clase `Misterio` |
+
+`flutter_eval` admite la mayoría de los widgets de uso común, pero no todos. Si el texto usa uno que no conoce, no compila.
+
 ## Quién usa Flutter
 
 La web de Flutter enseña [apps de empresas reales](https://flutter.dev/showcase): Toyota, BMW, Google Pay o talabat, de pedidos a domicilio.
