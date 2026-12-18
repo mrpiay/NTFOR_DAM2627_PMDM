@@ -37,7 +37,7 @@ Con `srcdoc` no hay ese límite, porque no se pide nada a ninguna web: la app ma
 ## Paso 1 · `descarga`: ejecutar una app ya compilada
 
 1. Abrir [dartpad.dev](https://dartpad.dev). Sale una app de ejemplo, en `main.dart`.
-2. Pulsar dentro del código, **Ctrl + A**, y escribir esto encima:
+2. Pulsar dentro del código, **Ctrl + A**, y escribir esto encima. Los comentarios (`//`) explican cada parte y no hace falta escribirlos:
 
 ```dart
 import 'dart:js_interop';
@@ -45,13 +45,17 @@ import 'dart:js_interop_unsafe';
 
 import 'package:flutter/widgets.dart';
 
+// Dónde está la app misterio, ya compilada
 const direccion = 'https://mrpiay.github.io/NTFOR_DAM2627_PMDM/misterio/';
 
 void main() {
+  // La app entera es un solo widget: una pieza de HTML dentro de Flutter
   runApp(
     HtmlElementView.fromTagName(
-      tagName: 'iframe',
+      tagName: 'iframe', // la pieza es un marco
+      // Flutter llama a esta función cuando ya ha creado el marco
       onElementCreated: (marco) {
+        // Qué página abre el marco
         (marco as JSObject)['src'] = direccion.toJS;
       },
     ),
@@ -67,13 +71,14 @@ void main() {
 | `dart:js_interop` | Para hablar con el navegador: `JSObject` y `.toJS` |
 | `dart:js_interop_unsafe` | Para cambiar una propiedad de un objeto del navegador por su nombre, como en `marco['src']`. Se llama *unsafe* porque Dart no comprueba si ese nombre existe |
 
-| Código | Qué hace |
-|---|---|
-| `direccion` | Dónde está la app: la carpeta `misterio` del repositorio, publicada con GitHub Pages |
-| `HtmlElementView.fromTagName` | Un widget que mete una pieza de HTML dentro de la app de Flutter |
-| `'iframe'` | La pieza: un marco que muestra otra página |
-| `marco['src'] = direccion` | Le dice al marco **qué página** abrir |
-| `as JSObject` y `.toJS` | El marco es del navegador, que habla JavaScript. Pasan de Dart a JavaScript |
+**Qué pasa al pulsar Run**
+
+1. `runApp` muestra un único widget, que ocupa toda la pantalla: `HtmlElementView`.
+2. Flutter crea en la página un `<iframe>` vacío.
+3. Con el marco ya creado, Flutter llama a `onElementCreated` y se lo pasa como `marco`.
+4. Para Dart, `marco` es un `Object` cualquiera. `as JSObject` le dice que es un objeto del navegador, y así se puede usar `['src']`.
+5. `direccion.toJS` convierte el `String` de Dart en un texto de JavaScript, y se guarda en `src`.
+6. El marco abre esa dirección: GitHub Pages le sirve la app misterio y el navegador la ejecuta.
 
 ### La web app, servida desde GitHub Pages
 
@@ -122,7 +127,7 @@ La app maestra no sabe qué app muestra: solo tiene una dirección. Vale cualqui
 
 ### El código
 
-1. Volver a **`main.dart`** y dejarlo así:
+1. Volver a **`main.dart`** y dejarlo así. Los comentarios no hace falta escribirlos:
 
 ```dart
 import 'dart:js_interop';
@@ -131,15 +136,19 @@ import 'dart:js_interop_unsafe';
 import 'package:flutter/widgets.dart';
 import 'package:http/http.dart' as http;
 
+// Dónde está el texto con el código del juego
 const direccion =
     'https://raw.githubusercontent.com/mrpiay/NTFOR_DAM2627_PMDM/main/2026_12_14-18/actividades/misterio.html';
 
 void main() async {
+  // Descarga el texto y espera a tenerlo antes de seguir
   final codigo = await http.read(Uri.parse(direccion));
   runApp(
     HtmlElementView.fromTagName(
-      tagName: 'iframe',
+      tagName: 'iframe', // la pieza es un marco
+      // Flutter llama a esta función cuando ya ha creado el marco
       onElementCreated: (marco) {
+        // El código de la página que muestra el marco
         (marco as JSObject)['srcdoc'] = codigo.toJS;
       },
     ),
@@ -153,10 +162,13 @@ void main() async {
 |---|---|
 | `package:http/http.dart` as `http` | Descargar de Internet. `as http` hace que sus funciones se escriban `http.read` |
 
-| Código | Qué hace |
-|---|---|
-| `await http.read(…)` | Descarga [`misterio.html`](misterio.html) del repositorio (`raw`) y lo guarda en `codigo`, que es un `String`. Aquí no hace falta GitHub Pages: el archivo se lee como texto |
-| `marco['srcdoc'] = codigo` | Le da al marco **el texto**, y el navegador lo ejecuta |
+**Qué pasa al pulsar Run**
+
+1. `http.read` descarga [`misterio.html`](misterio.html) del repositorio (`raw`). Aquí no hace falta GitHub Pages: el archivo se lee como texto.
+2. `await` espera a que termine la descarga, y el texto queda en `codigo`, un `String`. Mientras tanto, la pantalla está vacía.
+3. Con el texto ya en `codigo`, `runApp` muestra el `HtmlElementView` y Flutter crea el `<iframe>`, como en el paso 1.
+4. En `onElementCreated`, el texto va a `srcdoc` en lugar de una dirección a `src`.
+5. El navegador lee el texto como si fuera una página, y ejecuta su HTML y su JavaScript: el juego.
 
 ### Verlo con un texto propio
 
@@ -309,27 +321,29 @@ cd interpreta
 flutter pub add http flutter_eval
 ```
 
-2. Abrir la carpeta `interpreta` en Android Studio y sustituir todo `lib/main.dart` por esto:
+2. Abrir la carpeta `interpreta` en Android Studio y sustituir todo `lib/main.dart` por esto. Los comentarios no hace falta escribirlos:
 
 ```dart
 import 'package:flutter/widgets.dart';
 import 'package:flutter_eval/flutter_eval.dart';
 import 'package:http/http.dart' as http;
 
+// Dónde está el texto con el código Flutter del juego
 const direccion =
     'https://raw.githubusercontent.com/mrpiay/NTFOR_DAM2627_PMDM/main/2026_12_14-18/actividades/misterio.dart';
 
 void main() async {
-  final codigo = await http.read(
-    Uri.parse(direccion),
-  ); // un texto con código Flutter
+  // Descarga el texto y espera a tenerlo antes de seguir
+  final codigo = await http.read(Uri.parse(direccion));
+  // CompilerWidget compila el texto y dibuja lo que el texto dibuja
   runApp(
     CompilerWidget(
+      // El texto, como el main.dart de un paquete llamado misterio
       packages: {
         'misterio': {'main.dart': codigo},
       },
-      library: 'package:misterio/main.dart',
-      function: 'Misterio.',
+      library: 'package:misterio/main.dart', // el archivo que se ejecuta
+      function: 'Misterio.', // el constructor de la clase Misterio
     ),
   );
 }
@@ -338,13 +352,13 @@ void main() async {
 3. Borrar la carpeta `test`. Trae una prueba de ejemplo que busca la clase `MyApp`, que ya no existe, y Android Studio la marca en rojo.
 4. Elegir el emulador y pulsar ▶. Tras el logo de Flutter, el juego tarda unos segundos en salir: es el tiempo de compilar el texto.
 
-| Código | Qué hace |
-|---|---|
-| `http.read(…)` | Descarga `misterio.dart` como texto |
-| `CompilerWidget` | El widget de `flutter_eval` que compila el texto y muestra lo que dibuja |
-| `packages` | El texto, como si fuera el archivo `main.dart` de un paquete llamado `misterio` |
-| `library` | El archivo donde está lo que se ejecuta |
-| `function: 'Misterio.'` | Qué se ejecuta: el punto final indica el constructor de la clase `Misterio` |
+**Qué pasa al pulsar ▶**
+
+1. `http.read` descarga [`misterio.dart`](misterio.dart) como texto, y `await` espera a tenerlo en `codigo`.
+2. `runApp` muestra un único widget: `CompilerWidget`, de `flutter_eval`.
+3. `CompilerWidget` toma el texto como si fuera el archivo `main.dart` de un paquete llamado `misterio` (`packages`) y lo compila. Es el tiempo de espera tras el logo de Flutter.
+4. Busca en ese archivo (`library`) el constructor de la clase `Misterio` (`function: 'Misterio.'`, con el punto final) y lo ejecuta.
+5. `Misterio` es una app de Flutter con su `MaterialApp`, y `CompilerWidget` dibuja lo que dibuja: el juego.
 
 `flutter_eval` admite la mayoría de los widgets de uso común, pero no todos. Si el texto usa uno que no conoce, no compila.
 
