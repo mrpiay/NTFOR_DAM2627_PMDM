@@ -500,20 +500,29 @@ En `descarga`, `evalua` e `interpreta`, añadir esta línea justo debajo de la p
 En la terminal, en las carpetas `misterio`, `descarga` y `evalua`:
 
 ```
-flutter build apk
+flutter build apk --split-per-abi
 ```
 
 En la carpeta `interpreta`:
 
 ```
-flutter build apk --no-tree-shake-icons
+flutter build apk --split-per-abi --no-tree-shake-icons
 ```
 
-Cada una tarda unos minutos y deja la APK en `build/app/outputs/flutter-apk/app-release.apk`.
+Cada proyecto tarda unos minutos y deja en `build/app/outputs/flutter-apk/` tres APK, una por tipo de procesador:
+
+| APK | Procesador | Dónde se usa |
+|---|---|---|
+| `app-arm64-v8a-release.apk` | ARM de 64 bits | Casi todos los móviles actuales |
+| `app-armeabi-v7a-release.apk` | ARM de 32 bits | Móviles antiguos |
+| `app-x86_64-release.apk` | Intel o AMD | El emulador |
+
+Para el móvil, la de **`arm64-v8a`**.
 
 | Parte | Qué hace |
 |---|---|
 | `build apk` | Crea la APK final |
+| `--split-per-abi` | Crea una APK por tipo de procesador. Sin esta opción, crea una sola APK con los tres dentro, y ocupa el triple: el móvil solo usa uno |
 | `--no-tree-shake-icons` | Conserva todos los iconos de Flutter. Sin esta opción, Flutter quita los que el código no usa y da el error `Avoid non-constant invocations of IconData`: no puede saber qué iconos pedirá el texto que descarga `interpreta` |
 
 ### Instalarlas en el móvil
@@ -528,12 +537,12 @@ Hay dos formas.
 4. En la terminal, en la carpeta de cada proyecto:
 
 ```
-flutter install
+flutter install --use-application-binary=build/app/outputs/flutter-apk/app-arm64-v8a-release.apk
 ```
 
 **Sin cable**
 
-1. Pasar cada `app-release.apk` al móvil: por correo, en una nube o copiándola con el cable. Las cuatro se llaman igual: antes, renombrarlas a `misterio.apk`, `descarga.apk`, `evalua.apk` e `interpreta.apk`.
+1. Pasar la `app-arm64-v8a-release.apk` de cada proyecto al móvil: por correo, en una nube o copiándola con el cable. Las cuatro se llaman igual: antes, renombrarlas a `misterio.apk`, `descarga.apk`, `evalua.apk` e `interpreta.apk`.
 2. Abrirla en el móvil. Android pide permiso para instalar apps de ese origen, la aplicación desde la que se abre: permitirlo.
 3. Pulsar **Instalar**. Si sale un aviso de Play Protect por ser una app desconocida, elegir instalar de todos modos.
 
