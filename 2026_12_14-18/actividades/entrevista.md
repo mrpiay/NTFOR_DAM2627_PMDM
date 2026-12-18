@@ -362,36 +362,161 @@ void main() async {
 
 `flutter_eval` admite la mayoría de los widgets de uso común, pero no todos. Si el texto usa uno que no conoce, no compila.
 
-## Paso 5 · La APK, en un móvil real
+## Paso 5 · Las APK, en un móvil real
 
-El ▶ del emulador instala una versión de prueba. Para un móvil real se crea la **APK** final, el archivo que instala Android.
+El ▶ del emulador instala una versión de prueba. Para un móvil real se crea la **APK** final, el archivo que instala Android. Las APK de Flutter funcionan desde Android 7.
+
+Son cuatro APK: el juego y las tres apps maestras.
+
+| APK | Qué lleva dentro | Qué hace al abrirla | Internet |
+|---|---|---|---|
+| `misterio` | El juego, compilado | Muestra el juego, como cualquier app instalada | No |
+| `descarga` | Un WebView | Abre la app misterio compilada para la web, servida desde GitHub Pages | Sí |
+| `evalua` | Un WebView | Descarga `misterio.html` como texto y el WebView lo ejecuta | Sí |
+| `interpreta` | `flutter_eval` | Descarga `misterio.dart` como texto, lo compila y lo dibuja | Sí |
+
+Solo `misterio` lleva el juego dentro. Las apps maestras lo descargan cada vez que se abren: si cambia el juego en el repositorio, muestran el nuevo sin reinstalar nada.
+
+### `misterio` para Android
+
+1. En una terminal, en la carpeta de los proyectos de Flutter:
+
+```
+flutter create misterio
+```
+
+2. Abrir la carpeta `misterio` en Android Studio y sustituir todo `lib/main.dart` por el código del paso 3, el mismo de DartPad. El proyecto ya trae `material_ui`.
+3. Borrar la carpeta `test`, como en el paso 4.
+
+### DartPad y el móvil: la misma idea, piezas distintas
+
+En DartPad, la app funciona **dentro del navegador** y usa sus piezas: el marco `<iframe>`. En el móvil no hay navegador alrededor: la app tiene que llevar uno dentro, el **WebView**, de la biblioteca `webview_flutter`. Por eso `descarga` y `evalua` no sirven tal cual en el móvil, aunque hagan lo mismo: mostrar una web.
+
+| | DartPad (navegador) | Móvil (Android) |
+|---|---|---|
+| Lo que muestra la web | Un `<iframe>`, con `HtmlElementView` | Un WebView, con `WebViewWidget` |
+| Biblioteca | `dart:js_interop`, que habla con el navegador | `webview_flutter` |
+| `descarga`: abrir una dirección | `marco['src'] = direccion` | `loadRequest(Uri.parse(direccion))` |
+| `evalua`: ejecutar un texto | `marco['srcdoc'] = codigo` | `loadHtmlString(codigo)` |
+| `interpreta`: ejecutar código Flutter | No funciona: `flutter_eval` no funciona en el navegador | `CompilerWidget`, como en el paso 4 |
+
+### `descarga` para Android
+
+1. En una terminal, en la carpeta de los proyectos de Flutter:
+
+```
+flutter create descarga
+cd descarga
+flutter pub add webview_flutter
+```
+
+2. Abrir la carpeta `descarga` en Android Studio y sustituir todo `lib/main.dart` por esto. Los comentarios no hace falta escribirlos:
+
+```dart
+import 'package:flutter/widgets.dart';
+import 'package:webview_flutter/webview_flutter.dart';
+
+// Dónde está la app misterio, ya compilada
+const direccion = 'https://mrpiay.github.io/NTFOR_DAM2627_PMDM/misterio/';
+
+void main() {
+  // Prepara Flutter para hablar con Android antes de runApp
+  WidgetsFlutterBinding.ensureInitialized();
+  // El controlador dice al WebView qué hacer
+  final controlador = WebViewController()
+    // Deja que la página ejecute su JavaScript
+    ..setJavaScriptMode(JavaScriptMode.unrestricted)
+    // Qué página abre: la dirección
+    ..loadRequest(Uri.parse(direccion));
+  // La app entera es un solo widget: el WebView, un navegador dentro de la app
+  runApp(WebViewWidget(controller: controlador));
+}
+```
+
+3. Borrar la carpeta `test`, como en el paso 4.
+
+| Código | Qué hace |
+|---|---|
+| `WidgetsFlutterBinding.ensureInitialized()` | El WebView es una pieza de Android. Flutter tiene que estar listo para hablar con Android antes de crearlo, y antes de `runApp` aún no lo está |
+| `WebViewController()` | El controlador: le dice al WebView qué hacer |
+| `..` | Llama a varios métodos seguidos del mismo objeto, el controlador |
+| `setJavaScriptMode(JavaScriptMode.unrestricted)` | Deja que la página ejecute su JavaScript. Sin esto, el WebView no lo ejecuta y el juego no funciona |
+| `loadRequest(Uri.parse(direccion))` | Abre la dirección, como `src` |
+| `WebViewWidget(controller: controlador)` | El widget que muestra en pantalla lo que carga el controlador |
+
+### `evalua` para Android
+
+1. En una terminal, en la carpeta de los proyectos de Flutter:
+
+```
+flutter create evalua
+cd evalua
+flutter pub add http webview_flutter
+```
+
+2. Abrir la carpeta `evalua` en Android Studio y sustituir todo `lib/main.dart` por esto. Los comentarios no hace falta escribirlos:
+
+```dart
+import 'package:flutter/widgets.dart';
+import 'package:http/http.dart' as http;
+import 'package:webview_flutter/webview_flutter.dart';
+
+// Dónde está el texto con el código del juego
+const direccion =
+    'https://raw.githubusercontent.com/mrpiay/NTFOR_DAM2627_PMDM/main/2026_12_14-18/actividades/misterio.html';
+
+void main() async {
+  // Prepara Flutter para hablar con Android antes de runApp
+  WidgetsFlutterBinding.ensureInitialized();
+  // Descarga el texto y espera a tenerlo antes de seguir
+  final codigo = await http.read(Uri.parse(direccion));
+  // El controlador dice al WebView qué hacer
+  final controlador = WebViewController()
+    // Deja que la página ejecute su JavaScript
+    ..setJavaScriptMode(JavaScriptMode.unrestricted)
+    // El código de la página que muestra el WebView
+    ..loadHtmlString(codigo);
+  // La app entera es un solo widget: el WebView, un navegador dentro de la app
+  runApp(WebViewWidget(controller: controlador));
+}
+```
+
+3. Borrar la carpeta `test`, como en el paso 4.
+
+Es `descarga` con dos cambios: primero `http.read` descarga el texto, como en el paso 2, y luego `loadHtmlString(codigo)` le da al WebView el texto, como `srcdoc`.
 
 ### El permiso de Internet
 
-La versión de prueba tiene acceso a Internet sin pedirlo. La APK final, no: hay que pedirlo en `android/app/src/main/AndroidManifest.xml`. Sin él, `http.read` falla y la pantalla queda vacía.
+La versión de prueba tiene acceso a Internet sin pedirlo. La APK final, no: hay que pedirlo en `android/app/src/main/AndroidManifest.xml`. Sin él, la app no descarga nada y la pantalla queda vacía.
 
-Añadir esta línea justo debajo de la primera, `<manifest …>`:
+En `descarga`, `evalua` e `interpreta`, añadir esta línea justo debajo de la primera, `<manifest …>`:
 
 ```xml
     <uses-permission android:name="android.permission.INTERNET"/>
 ```
 
-### Crear la APK
+### Crear las APK
 
-En la terminal, en la carpeta `interpreta`:
+En la terminal, en las carpetas `misterio`, `descarga` y `evalua`:
+
+```
+flutter build apk
+```
+
+En la carpeta `interpreta`:
 
 ```
 flutter build apk --no-tree-shake-icons
 ```
 
-Tarda unos minutos y deja la APK en `build/app/outputs/flutter-apk/app-release.apk`.
+Cada una tarda unos minutos y deja la APK en `build/app/outputs/flutter-apk/app-release.apk`.
 
 | Parte | Qué hace |
 |---|---|
 | `build apk` | Crea la APK final |
-| `--no-tree-shake-icons` | Conserva todos los iconos de Flutter. Sin esta opción, Flutter quita los que el código no usa y da el error `Avoid non-constant invocations of IconData`: no puede saber qué iconos pedirá el texto que se descarga |
+| `--no-tree-shake-icons` | Conserva todos los iconos de Flutter. Sin esta opción, Flutter quita los que el código no usa y da el error `Avoid non-constant invocations of IconData`: no puede saber qué iconos pedirá el texto que descarga `interpreta` |
 
-### Instalarla en el móvil
+### Instalarlas en el móvil
 
 Hay dos formas.
 
@@ -400,7 +525,7 @@ Hay dos formas.
 1. En el móvil, en **Ajustes → Información del teléfono**, pulsar 7 veces **Número de compilación**. Aparece **Opciones de desarrollador**.
 2. En **Opciones de desarrollador**, activar **Depuración USB**.
 3. Conectar el móvil al equipo con el cable y aceptar en el móvil el aviso de depuración.
-4. En la terminal, en la carpeta `interpreta`:
+4. En la terminal, en la carpeta de cada proyecto:
 
 ```
 flutter install
@@ -408,11 +533,11 @@ flutter install
 
 **Sin cable**
 
-1. Pasar `app-release.apk` al móvil: por correo, en una nube o copiándola con el cable.
+1. Pasar cada `app-release.apk` al móvil: por correo, en una nube o copiándola con el cable. Las cuatro se llaman igual: antes, renombrarlas a `misterio.apk`, `descarga.apk`, `evalua.apk` e `interpreta.apk`.
 2. Abrirla en el móvil. Android pide permiso para instalar apps de ese origen, la aplicación desde la que se abre: permitirlo.
 3. Pulsar **Instalar**. Si sale un aviso de Play Protect por ser una app desconocida, elegir instalar de todos modos.
 
-La app aparece como **interpreta**. Al abrirla descarga el juego, lo compila y lo muestra, como en el emulador.
+En el móvil aparecen **misterio**, **descarga**, **evalua** e **interpreta**. Las cuatro muestran el juego de parejas.
 
 ## Quién usa Flutter
 
