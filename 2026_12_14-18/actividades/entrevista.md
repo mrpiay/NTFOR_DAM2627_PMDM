@@ -362,6 +362,58 @@ void main() async {
 
 `flutter_eval` admite la mayoría de los widgets de uso común, pero no todos. Si el texto usa uno que no conoce, no compila.
 
+## Paso 5 · La APK, en un móvil real
+
+El ▶ del emulador instala una versión de prueba. Para un móvil real se crea la **APK** final, el archivo que instala Android.
+
+### El permiso de Internet
+
+La versión de prueba tiene acceso a Internet sin pedirlo. La APK final, no: hay que pedirlo en `android/app/src/main/AndroidManifest.xml`. Sin él, `http.read` falla y la pantalla queda vacía.
+
+Añadir esta línea justo debajo de la primera, `<manifest …>`:
+
+```xml
+    <uses-permission android:name="android.permission.INTERNET"/>
+```
+
+### Crear la APK
+
+En la terminal, en la carpeta `interpreta`:
+
+```
+flutter build apk --no-tree-shake-icons
+```
+
+Tarda unos minutos y deja la APK en `build/app/outputs/flutter-apk/app-release.apk`.
+
+| Parte | Qué hace |
+|---|---|
+| `build apk` | Crea la APK final |
+| `--no-tree-shake-icons` | Conserva todos los iconos de Flutter. Sin esta opción, Flutter quita los que el código no usa y da el error `Avoid non-constant invocations of IconData`: no puede saber qué iconos pedirá el texto que se descarga |
+
+### Instalarla en el móvil
+
+Hay dos formas.
+
+**Con cable**
+
+1. En el móvil, en **Ajustes → Información del teléfono**, pulsar 7 veces **Número de compilación**. Aparece **Opciones de desarrollador**.
+2. En **Opciones de desarrollador**, activar **Depuración USB**.
+3. Conectar el móvil al equipo con el cable y aceptar en el móvil el aviso de depuración.
+4. En la terminal, en la carpeta `interpreta`:
+
+```
+flutter install
+```
+
+**Sin cable**
+
+1. Pasar `app-release.apk` al móvil: por correo, en una nube o copiándola con el cable.
+2. Abrirla en el móvil. Android pide permiso para instalar apps de ese origen, la aplicación desde la que se abre: permitirlo.
+3. Pulsar **Instalar**. Si sale un aviso de Play Protect por ser una app desconocida, elegir instalar de todos modos.
+
+La app aparece como **interpreta**. Al abrirla descarga el juego, lo compila y lo muestra, como en el emulador.
+
 ## Quién usa Flutter
 
 La web de Flutter enseña [apps de empresas reales](https://flutter.dev/showcase): Toyota, BMW, Google Pay o talabat, de pedidos a domicilio.
