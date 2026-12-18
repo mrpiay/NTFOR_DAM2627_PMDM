@@ -299,7 +299,7 @@ class _ParejasState extends State<Parejas> {
 
 `evalua` ejecuta un texto con HTML y JavaScript. Con la biblioteca **`flutter_eval`**, una app también puede ejecutar un texto con **código Flutter**: lo compila y lo interpreta mientras funciona. En DartPad no funciona, porque `flutter_eval` no funciona en el navegador. En Android sí.
 
-El texto es [`misterio.dart`](misterio.dart): el código del paso 3, con una sola diferencia, `import 'package:flutter/material.dart'`, que es el que conoce `flutter_eval`.
+El texto es [`misterio.dart`](misterio.dart), el mismo juego del paso 3. Solo cambia la primera línea: `import 'package:flutter/material.dart'` en lugar de `material_ui`. Es el nombre antiguo de la misma biblioteca de widgets, y es el único que conoce `flutter_eval`.
 
 1. En una terminal, en la carpeta de los proyectos de Flutter:
 
@@ -335,7 +335,8 @@ void main() async {
 }
 ```
 
-3. Elegir el emulador y pulsar ▶. Tras el logo de Flutter, el juego tarda unos segundos en salir: es el tiempo de compilar el texto.
+3. Borrar la carpeta `test`. Trae una prueba de ejemplo que busca la clase `MyApp`, que ya no existe, y Android Studio la marca en rojo.
+4. Elegir el emulador y pulsar ▶. Tras el logo de Flutter, el juego tarda unos segundos en salir: es el tiempo de compilar el texto.
 
 | Código | Qué hace |
 |---|---|
